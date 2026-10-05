@@ -1,0 +1,110 @@
+instance_id,repo,base_commit,title,num_files,primary_file,total_lines,lines_added,lines_deleted
+fastapi_15661,fastapi/fastapi,ee22a4b8ca46dcce26c8c183afc4992a888d8be2,👷 Automate release preparation,1,scripts/prepare_release.py,216,216,0
+fastapi_15588,fastapi/fastapi,cb83b83dcf78eab4ea17d504db5abcda705fbdc4,♻️ Validate Server Sent Event fields to avoid applications from sending broken data,1,fastapi/sse.py,23,18,5
+fastapi_15589,fastapi/fastapi,22b02e26f9e8c7e32bd8266e2b0ebe8bb3a0db2b,♻️ Do not accept underscore headers when using `convert_underscores=True` (the default),1,fastapi/dependencies/utils.py,4,4,0
+fastapi_15030,fastapi/fastapi,48d58ae3b6ef4ded5a4794618c00345667256d98,✨ Add support for Server Sent Events,9,docs_src/server_sent_events/tutorial002_py310.py,560,525,35
+fastapi_14964,fastapi/fastapi,bc06e4296d588f39f38c7ac2fc96d3913c565962,🗑️ Deprecate `ORJSONResponse` and `UJSONResponse`,1,fastapi/responses.py,52,44,8
+fastapi_15023,fastapi/fastapi,c0836dc1b7f4ba91e9563c8c4ccd0ebe655bc914,📝 Update docs for responses and new stream with `yield`,1,docs_src/stream_data/tutorial002_py310.py,26,18,8
+fastapi_14986,fastapi/fastapi,2f9c914d440e99fe8b62646b51e4d24c5bcd858b,♻️ Refactor logic to handle OpenAPI and Swagger UI escaping data,2,fastapi/openapi/docs.py,34,25,9
+requests_7505,psf/requests,6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6,Add hasattr checks for remaining protocol isinstance checks,2,src/requests/models.py,16,9,7
+requests_7502,psf/requests,661970d171d9c3e12e4c789c4768db647d8c4da0,Fix `_encode_files` detection for `__getattr__`-based file wrappers,1,src/requests/models.py,4,3,1
+requests_7433,psf/requests,0b401c76b6e80a4eecf3c690085b2553f6e261ca,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers,1,src/requests/models.py,6,3,3
+requests_7427,psf/requests,b684dcb9bbf3aa557d1238e72062c4a29737dd1c,Port bpo-39057 to Requests,1,src/requests/utils.py,6,4,2
+requests_7315,psf/requests,6360477c52303c9445b45fa8744b02d05a2f0905,Preserve leading slashes in request path_url,1,src/requests/adapters.py,2,0,2
+requests_7328,psf/requests,cbce031327be4f1b4b5fd041ff4dcaa8efa2ce53,Prevent Response self-reference in redirect history,1,src/requests/sessions.py,3,1,2
+requests_7309,psf/requests,7407309c8a8a73aa2f4337184025d440bbedab7a,Fix malformed value parsing for Content-Type,1,src/requests/utils.py,15,6,9
+requests_7205,psf/requests,1b40fdd004bfc8ba5301bcf8a6908264e9b6b877,Fix empty netrc entry usage,1,src/requests/utils.py,2,1,1
+rich_4070,Textualize/rich,fc41075a3206d2a5fd846c6f41c4d2becab814fa,perf: reduce Console and RichHandler import time by deferring unused imports,9,rich/syntax.py,128,71,57
+rich_4077,Textualize/rich,58ac15120fe254886c10d6253667733c83604cb4,proxy isatty,1,rich/file_proxy.py,3,3,0
+rich_4079,Textualize/rich,19c67b9a3479841e9133bea94607c89ee931d3fc,Inline table code,1,rich/markdown.py,7,4,3
+rich_4076,Textualize/rich,9cb198944f8184df92217efc8b20d3fffa4b4fa0,preserve newlines,1,rich/ansi.py,6,3,3
+rich_4075,Textualize/rich,1fc7cb210ae52eb099df39818ddb9569e5b14c7b,empty with end,1,rich/console.py,15,12,3
+rich_4006,Textualize/rich,27701029082052c6541031b6f139097230253900,fix for infinite loop in split_graphemes,1,rich/cells.py,45,33,12
+fastapi_14258,fastapi/fastapi,e94028ab60d18080810910352bc9129e8046c92d,✨ Show a clear error on attempt to include router into itself,1,fastapi/routing.py,4,4,0
+fastapi_14851,fastapi/fastapi,8e50c55fd90c4433ddc9096ff439da9498a8314a,"♻️ Re-implement `on_event` in FastAPI for compatibility with the next Starlette, while keeping backwards compatibility",1,fastapi/routing.py,157,153,4
+fastapi_13920,fastapi/fastapi,0dd42b746e17d33a74ea267a62eace9ccdccf345,✨ Add support for PEP695 `TypeAliasType`,1,fastapi/dependencies/utils.py,4,4,0
+fastapi_14794,fastapi/fastapi,464c359bb03f7ba72330198cc9f44df36194837d,✨ Allow `Response` type hint as dependency annotation,1,fastapi/dependencies/utils.py,5,3,2
+fastapi_14786,fastapi/fastapi,eacbce24c9d299c6a28110d9fc8ac50f53cddb08,🐛 Strip whitespaces from `Authorization` header credentials,1,fastapi/security/utils.py,2,1,1
+fastapi_14479,fastapi/fastapi,2b212ddd7604891d42e2ffbafe764c334230bdb7,🚸 Improve error message for invalid query parameter type annotations,1,fastapi/dependencies/utils.py,2,1,1
+fastapi_14463,fastapi/fastapi,f2687dc1bb01f4cb62eee90e656b61c38c2aaf6a,🐛 Fix OpenAPI duplication of `anyOf` refs for app-level responses with specified `content` and `model` as `Union`,1,fastapi/openapi/utils.py,3,2,1
+fastapi_12942,fastapi/fastapi,27c0f7e75fc0ce26ca75295d455eb36f0ca033d3,🐛 Fix tagged discriminated union not recognized as body field,1,fastapi/_compat.py,3,3,0
+fastapi_14099,fastapi/fastapi,861b22c40897a03d2d7e5926923d962121ed5e2e,"🐛 Fix support for `StreamingResponse`s with dependencies with `yield` or `UploadFile`s, close after the response is done",5,fastapi/routing.py,477,346,131
+fastapi_14609,fastapi/fastapi,1b3bea8b6be2220cc1544653ea785d2134fcb35b,➖ Drop support for `pydantic.v1`,20,fastapi/param_functions.py,2047,192,1855
+fastapi_14372,fastapi/fastapi,566e3157a5517784c741dbf36e39687af326fe90,"♻️ Make the result of `Depends()` and `Security()` hashable, as a workaround for other tools interacting with these inte",2,fastapi/dependencies/utils.py,7,4,3
+fastapi_14349,fastapi/fastapi,eaf611f9ee56de4f16c837d4f487a4b9fca507c4,"🐛 Fix handling of JSON Schema attributes named ""$ref""",1,fastapi/_compat/v2.py,12,6,6
+fastapi_14512,fastapi/fastapi,1fcec88ad2df4541b6a81c4786c4d039dc745e1e,🐛 Fix support for tagged union with discriminator inside of `Annotated` with `Body()`,1,fastapi/_compat/v2.py,52,48,4
+fastapi_14487,fastapi/fastapi,4a98a66778987648d2195155c9cbe0824d67b02a,"📝 Update docs about re-raising validation errors, do not include string as is to not leak information",1,docs_src/handling_errors/tutorial004.py,7,5,2
+fastapi_11355,fastapi/fastapi,811fa898752e7f5697733a2958ff79ad8dfb5276,🐛 Fix evaluating stringified annotations in Python 3.10,1,fastapi/dependencies/utils.py,11,9,2
+fastapi_14485,fastapi/fastapi,60699f306b67dc1f4918ebea17f04d7a48cda645,"🐛 Fix support for `if TYPE_CHECKING`,  non-evaluated stringified annotations",1,fastapi/dependencies/utils.py,19,13,6
+fastapi_14482,fastapi/fastapi,71a17b5932e38bcf798fcd05c5bb384e6d4db5bf,🐛 Fix handling arbitrary types when using `arbitrary_types_allowed=True`,1,fastapi/_compat/v2.py,32,25,7
+fastapi_14306,fastapi/fastapi,08b09e5236e315b6f10265ed229f130d4befb4ea,🚸  Improve tracebacks by adding endpoint metadata,2,fastapi/routing.py,137,121,16
+fastapi_14458,fastapi/fastapi,516169428d2fa189d34318ebc469a082c49c1189,🐛 Fix using class (not instance) dependency that has `__call__` method,1,fastapi/dependencies/models.py,7,6,1
+fastapi_14459,fastapi/fastapi,eb1d50479ba0ac873e4ffa08a824b1d822ca3a17,"🐛 Fix OAuth2 scopes in OpenAPI in extra corner cases, parent dependency with scopes, sub-dependency security scheme with",3,fastapi/dependencies/utils.py,71,49,22
+fastapi_14448,fastapi/fastapi,c57ac7bdf3613798c94caceff562a41fa16d4a2d,"🐛 Fix support for functools wraps and partial combined, for async and regular functions and classes in path operations a",2,fastapi/dependencies/utils.py,106,82,24
+fastapi_14455,fastapi/fastapi,603df6e36f59cc4a3e189f506b8f36d1e816c3ac,"🐛 Fix OpenAPI security scheme OAuth2 scopes declaration, deduplicate security schemes with different scopes",1,fastapi/openapi/utils.py,13,11,2
+fastapi_9753,fastapi/fastapi,aee8e78078e8a7f2736d3cab7a1cb7197356951c,✨ Allow using dependables with `functools.partial()`,1,fastapi/dependencies/models.py,7,5,2
+fastapi_14430,fastapi/fastapi,cff2236dacb7aedcaf2d2de0873cfbc9bb2b897a,🐛 Fix optional sequence handling with new union syntax from Python 3.10,1,fastapi/_compat/v2.py,4,2,2
+fastapi_9555,fastapi/fastapi,4976568fc7cb7501729d8f84d946cde1e91299cd,✨ Handle wrapped dependencies,1,fastapi/dependencies/models.py,22,14,8
+fastapi_14361,fastapi/fastapi,5265c4f5cb4d8fb4fb5015bccf1a6de8f3fc6044,"🐛 Avoid accessing non-existing ""$ref"" key for Pydantic v2 compat remapping",1,fastapi/_compat/v2.py,2,1,1
+fastapi_13207,fastapi/fastapi,5126e099bdda51f261fd5a101b5f914991d31897,🐛 Fix OpenAPI schema support for computed fields when using `separate_input_output_schemas=False`,1,fastapi/_compat/v2.py,14,12,2
+fastapi_14356,fastapi/fastapi,6cf40df24d1d199fd25d034fc87fcae284fc23a2,🐛 Fix parsing extra non-body parameter list,1,fastapi/dependencies/utils.py,11,9,2
+fastapi_5624,fastapi/fastapi,c6487ed632056e450d844846a1b63be551a3cbc6,🐛 Fix hierarchical security scope propagation,1,fastapi/dependencies/utils.py,4,3,1
+fastapi_14419,fastapi/fastapi,63d7a2b9978258d13dfc22664e60fc2110d30e20,🐛 Cache dependencies that don't use scopes and don't have sub-dependencies with scopes,2,fastapi/dependencies/utils.py,62,42,20
+fastapi_14301,fastapi/fastapi,972a967d5d3fa24d450637c36c6b7ad1f1d8c1b6,"🐛 Fix `Depends(func, scope='function')` for top level (parameterless) dependencies",1,fastapi/dependencies/utils.py,5,4,1
+fastapi_14266,fastapi/fastapi,2cf04ee30db9df2db04a5b1e0d2c625dfbf1a211,🐛 Fix security schemes in OpenAPI when added at the top level app,1,fastapi/dependencies/utils.py,18,8,10
+fastapi_14246,fastapi/fastapi,7132a690461c2367f22556eb87c2b5eb7d9cfb45,🐛 Fix separation of schemas with nested models introduced in 0.119.0,1,fastapi/_compat/v2.py,28,24,4
+fastapi_14186,fastapi/fastapi,6e49dc029541aaa896fa63c47647ccd3f066df67,🐛 Fix internal Pydantic v1 compatibility (warnings) for Python 3.14 and Pydantic 2.12.1,10,fastapi/_compat/__init__.py,364,266,98
+fastapi_9425,fastapi/fastapi,0bdc3ca3732e3742e094bea2b320e9774659ac38,✨  Allow `None` as return type for bodiless responses,1,fastapi/dependencies/utils.py,2,2,0
+fastapi_13713,fastapi/fastapi,5c1f87c56387a96dbdddb2b1c4ec9ba48dcebc4e,✨ Add OpenAPI `external_docs` parameter to `FastAPI`,2,fastapi/openapi/utils.py,31,31,0
+fastapi_14077,fastapi/fastapi,16d75d90eb96976a57b94cc24e4018859cd54c4d,"⬆️ Upgrade Starlette supported version range to >=0.40.0,<0.49.0",3,fastapi/exception_handlers.py,11,5,6
+rich_3718,Textualize/rich,7d36119f8378b36129502c3281a7faffef837e02,fix(panel): fix title missing panel background,1,rich/panel.py,7,3,4
+rich_3934,Textualize/rich,6764b24739b580c0c32ff5ef0b971ed4cfcf4f75,empty live,2,rich/live_render.py,20,17,3
+rich_3953,Textualize/rich,1d402e0c59f8765e420a5a4440eb2fca7465d1ae,Fix ZWJ and edge cases,1,rich/cells.py,26,16,10
+rich_3944,Textualize/rich,36fe3f7ca9becca4777861d5e6e625f5a4a37545,fix fonts,1,rich/cells.py,2,1,1
+rich_3942,Textualize/rich,c595fa95068dd2c5095d25446b2f0571bc0b3995,Update to markdown styles,2,rich/default_styles.py,70,43,27
+rich_3938,Textualize/rich,05ff970926cbd0b5d0acb6fc18cdbd1fc971e582,fix background style with soft wrap,2,rich/console.py,45,40,5
+rich_3894,Textualize/rich,4d6d631a3d2deddf8405522d4b8c976a6d35726c,Handle unusual __qualname__ in inspect,1,rich/_inspect.py,4,4,0
+rich_3935,Textualize/rich,fe55a131c2780fa856464ad04d7d6dc8a1079b72,fix for padding width,1,rich/table.py,16,13,3
+rich_3905,Textualize/rich,96dd4b60e3a7c647c43a85ad375afa690b3bb85b,Update progress.py,1,rich/progress.py,7,4,3
+rich_3930,Textualize/rich,53757bc234cf18977cade41a5b64f3abaccb0b85,Handle graphemes,26,rich/cells.py,12714,12170,544
+fastapi_14791,fastapi/fastapi,08924400c2c75533685148b029defcf6913f1def,🐛 Update `ValidationError` schema to include `input` and `ctx`,1,fastapi/openapi/utils.py,2,2,0
+fastapi_15800,fastapi/fastapi,f1d750fddad90e2faad6c3cc5c85c7687b787e89,"✨ Add support for `app.frontend(""/"", directory=""dist"")` and `router.frontend(""/"", directory=""dist"")`",8,fastapi/routing.py,654,649,5
+fastapi_15785,fastapi/fastapi,202b2d2f5f331db9102b5dbcef071a9e09bed10e,✨ Add `iter_route_contexts()` for advanced use cases that used to use `router.routes` (e.g. Jupyverse),2,fastapi/routing.py,81,66,15
+fastapi_14371,fastapi/fastapi,3fe6522aaed4d36d6a38175a4a8137ee0fc62451,🐛 Fix parameter aliases,4,fastapi/dependencies/utils.py,62,46,16
+fastapi_14605,fastapi/fastapi,6b53786f626db95a42fd0f66afd360bab161f4b1,🔊 Add a custom `FastAPIDeprecationWarning`,7,fastapi/params.py,44,28,16
+fastapi_15763,fastapi/fastapi,9a9c4ad5d06f5fe8ee6775a5aeaa2f83c854f263,"🐛 Fix bug, allow empty path in path operation in prefixless router",1,fastapi/routing.py,13,10,3
+fastapi_14583,fastapi/fastapi,6513d4daa16a536d17743de6a292f49bd06388a4,🔊 Add deprecation warnings when using `pydantic.v1`,2,fastapi/dependencies/utils.py,24,24,0
+fastapi_15745,fastapi/fastapi,016ab760faba1813ba235d5582a014a58bd2f417,♻️ Refactor internals to preserve `APIRouter` and `APIRoute` instances,4,docs_src/path_operation_advanced_configuration/tutorial002_py310.py,1230,939,291
+fastapi_14297,fastapi/fastapi,3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2,🐛 Fix optional sequence handling in `serialize sequence value` with Pydantic V2,1,fastapi/_compat/v2.py,7,7,0
+fastapi_13537,fastapi/fastapi,3b4b5ab8c819dce27fbaf0aa0a9c74b7f3255ec0,"🐛 Fix support for form values with empty strings interpreted as missing (`None` if that's the default), for compatibilit",1,fastapi/dependencies/utils.py,3,2,1
+fastapi_14953,fastapi/fastapi,d2c17b603d2f986d5f3800d3bf24acba8e1f485b,"♻️ Fix JSON Schema for bytes, use `""contentMediaType"": ""application/octet-stream""` instead of `""format"": ""binary""`",4,fastapi/_compat/v2.py,104,102,2
+fastapi_14616,fastapi/fastapi,54f8aeeb9a15e4d5a12401ec5549840966df0087,🐛 Fix using `Json[list[str]]` type (issue #10997),1,fastapi/dependencies/utils.py,12,10,2
+fastapi_11194,fastapi/fastapi,a7f2dbe976bf72703376f0cd04487bfc4a849f83,🐛 Fix validation error when `File` is declared after `Form` parameter,1,fastapi/dependencies/utils.py,7,3,4
+requests_6757,psf/requests,0e322af87745eff34caffe4df68456ebc20d9068,Test on urllib3 1.26.x,2,src/requests/utils.py,17,16,1
+requests_6644,psf/requests,382fc2c0c6c0ef0874bc65bc1175f97c073e5086,Trim excess leading path separators,1,src/requests/adapters.py,3,3,0
+requests_6592,psf/requests,0b4d494192de489701d3a2e32acef8fb5d3f042e,"""TOO_EARLY"" type definition for status code 425",1,src/requests/status_codes.py,2,1,1
+rich_3180,Textualize/rich,e76f3c3ea78481342e21a7b3328075462ab69c2b,Fix double-width characters disappearing when wrapping,2,rich/_wrap.py,127,89,38
+rich_3486,Textualize/rich,d0de442c08df8793c5ff36d9ad322ca5c47fc38c,report fine grained error locations,3,rich/default_styles.py,98,74,24
+rich_3468,Textualize/rich,ae15db600976a7999d21653002f338d0761b180c,handle broken pipe,1,rich/console.py,42,36,6
+rich_3782,Textualize/rich,3b70db5a2997de191f7db3e422dbe4da35ca1c95,Syntax padding,1,rich/syntax.py,29,24,5
+rich_3772,Textualize/rich,2809954800af15b4027364cebf82390fe23dc194,Fix traceback recursion,1,rich/traceback.py,45,29,16
+rich_3296,Textualize/rich,fde5d6eee3b0437eaecdcbf6f8b11aeab3a5d503,fix(syntax): include padding with background color override,1,rich/syntax.py,4,1,3
+rich_3676,Textualize/rich,2b5d648b2c62960deb6439f4204ed8fa6eb3cf7b,Notes,2,rich/default_styles.py,13,12,1
+rich_3521,Textualize/rich,66074922edabeac684434b4d87ee994fb97b0627,Segment.split_cells fix,1,rich/segment.py,35,16,19
+rich_3506,Textualize/rich,4101991898ee7a09fe1706daca24af5e1e054862,fix split cells,1,rich/segment.py,17,15,2
+rich_3480,Textualize/rich,9ec419154102acce7363e3958bec6c261864d7fb,fix infinite loop in append,1,rich/text.py,4,2,2
+rich_3472,Textualize/rich,b6f2f7aa5b27f612f391cd28212aff51ad0d42d1,fix for missing field in dataclass,1,rich/pretty.py,4,3,1
+rich_3454,Textualize/rich,e1e6d745f670ff3df6b8f47377c0a4006cb74066,Fix [BUG] @ breaks highlighting in hyperlink #3327,1,rich/highlighter.py,2,1,1
+rich_3471,Textualize/rich,e2a982d5ea747f0deb7f78e8eaa5b4be7d9194cf,Fixed exception in append_tokens,1,rich/text.py,1,1,0
+rich_3470,Textualize/rich,0ba607dc080c9f102b5ae5346bcdb70d6e9c969d,Fix record and capture,1,rich/console.py,2,1,1
+rich_3469,Textualize/rich,c478588f3c228a4e86741a057c42b452d7bc6bce,fix superfluous space,1,rich/markdown.py,2,1,1
+rich_3052,Textualize/rich,7a168a27c5097805b3bafa495f35e3955004ff4a,Case insensitive prompt choices,1,rich/prompt.py,34,29,5
+rich_2943,Textualize/rich,610fd75c433c3dfcd9c296e8b91363979127b9fa,Clear hashed cache when clearing meta.,1,rich/style.py,2,1,1
+rich_2725,Textualize/rich,577def22dd83b999c5937cb2bf2ed49600943325,fix table rendering order of box elements,1,rich/table.py,10,5,5
+rich_3130,Textualize/rich,720800e6930d85ad027b1e9bd0cbb96b5e994ce3,Fix markdown table rendering issue with inline styles/links,1,rich/markdown.py,12,5,7
+rich_3043,Textualize/rich,8a616de8e25db3c93abaaa220c493d80878de69d,Fix the HTML export template,1,rich/_export_format.py,2,1,1
+rich_3067,Textualize/rich,1ad6f73a4d1d3b40ac3f879feccfaad66412bd1d,Allow tilde in URL (fixes #3057),1,rich/highlighter.py,2,1,1
+rich_3006,Textualize/rich,0c8bb032ad3b54a32fdb8a43f5ab457c8cd6dcb1,Fixed issue with custom classes (fixes #2875),1,rich/repr.py,2,1,1
+rich_3064,Textualize/rich,01b85ac116c4635b6ddb8b488be8254be6df2a84,fix for markdown table,1,rich/markdown.py,17,8,9
+rich_3063,Textualize/rich,368e8ad77c95a6bef8f9d332039091d1417296bc,Fix escaping trailing backslash,1,rich/markup.py,4,3,1
+rich_3061,Textualize/rich,aca9467ec6a482b3bed1ba7d2e3de72271c5f817,Extend tabs with styles,1,rich/text.py,91,67,24

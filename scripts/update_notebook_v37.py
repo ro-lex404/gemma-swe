@@ -1,0 +1,169 @@
+import json
+from pathlib import Path
+
+nb_path = Path("notebooks/getting-started-gemma-4-developer-agent.ipynb")
+with open(nb_path, "r", encoding="utf-8") as f:
+    nb = json.load(f)
+
+# Cell 4 Code with all 3 fixes (post-reproducer ban on test searching, tool syntax guardrails, error phrasing)
+cell_4_code = '''from swegemma.models import load_tasks
+
+candidate_data_dirs = [
+    Path('/kaggle/input/competitions/gemma-4-developer-agent'),
+    Path('/kaggle/input/gemma-4-developer-agent'),
+    *Path('/kaggle/input').glob('*gemma-4-developer-agent*'),
+]
+DATA_DIR = next((d for d in candidate_data_dirs if (d / 'tasks.jsonl').exists()), Path('/kaggle/input/competitions/gemma-4-developer-agent'))
+
+WORKING_DIR = Path('/kaggle/working')
+WORKING_DIR.mkdir(parents=True, exist_ok=True)
+
+# Copy sample_submission to a writable directory for customization and packaging
+SAMPLE_SUBMISSION_SRC = DATA_DIR / 'sample_submission'
+AGENT_DIR = WORKING_DIR / 'sample_submission'
+if AGENT_DIR.exists():
+    shutil.rmtree(AGENT_DIR)
+    time.sleep(0.5)
+shutil.copytree(SAMPLE_SUBMISSION_SRC, AGENT_DIR)
+
+# 1. Update sampling configuration
+(AGENT_DIR / 'configs' / 'sampling.yaml').write_text(
+    'temperature: 0.1\\n'
+    'top_p: 0.95\\n'
+    'max_output_tokens: 4096\\n'
+    'thinking_config:\\n'
+    '  thinking_budget: 2048\\n'
+    '  include_thoughts: true\\n',
+    encoding='utf-8',
+)
+
+# 2. Update evaluation configuration (25 turns, 50 tool calls, 480s / 8.0 minutes timeout)
+(AGENT_DIR / 'eval_config.yaml').write_text(
+    'evaluation:\\n'
+    '  timeout_seconds: 480\\n'
+    '  max_time_minutes: 8.0\\n'
+    '  max_turns: 25\\n'
+    '  max_tool_calls: 50\\n',
+    encoding='utf-8',
+)
+
+# 3. Align Subagent YAML with run_command enabled (name: code_analyzer)
+SUB_AGENTS_DIR = AGENT_DIR / 'sub_agents'
+SUB_AGENTS_DIR.mkdir(parents=True, exist_ok=True)
+(SUB_AGENTS_DIR / 'code_analyzer.yaml').write_text(
+    'name: code_analyzer\\n'
+    'description: Specialized read-only code analysis agent. Finds the exact files, functions, and root cause.\\n'
+    'model: gemma-4-31b-it-qat-w4a16-ct\\n'
+    'adapter: tool_lora\\n'
+    'instruction: !include ../prompts/analyzer.md\\n'
+    'tools:\\n'
+    '  - run_command\\n'
+    '  - read_file\\n'
+    '  - search_similar_code\\n'
+    '  - get_code_neighbors\\n'
+    '  - get_code_subgraph\\n'
+    'generate_content_config: !include ../configs/sampling.yaml\\n',
+    encoding='utf-8',
+)
+
+# 4. Inject Structured Analyzer Prompt (prompts/analyzer.md)
+ANALYZER_PROMPT = """You are an expert read-only code analysis and fault localization agent.
+
+## YOUR MISSION
+Given a software issue description, identify the exact root cause, target file(s), and function/line numbers where the bug or missing functionality is located.
+
+## INVESTIGATION PROTOCOL
+1. **Turn 1 Action**: Use `run_command` with targeted `grep -rn "<keyword>" /workspace` to locate definitions and usages rapidly. If querying pre-computed code graphs, pass exact symbol names only (e.g. `ServerSentEvent`).
+2. **Turn 2 Action**: Call `read_file(filepath=..., start_line=..., end_line=...)` targeting the specific function or class definition. Keep line ranges under 80 lines.
+3. **Structured Diagnostic Report**: When concluding, output a thorough technical diagnosis containing:
+   - **Target File**: Exact relative path under `/workspace/`.
+   - **Target Symbol & Line Range**: Function/class name and line numbers.
+   - **Faulty Code Snippet**: Quote the exact lines responsible for the failure.
+   - **Root Cause Analysis**: Detailed technical explanation of the failure mechanism.
+   - **Recommended Fix**: Concrete guidance on what logic needs to be changed.
+Do NOT attempt to write patches or modify files. Return your diagnosis to the root coder.
+"""
+
+(AGENT_DIR / 'prompts' / 'analyzer.md').write_text(ANALYZER_PROMPT, encoding='utf-8')
+
+# 5. Inject Root Coder Prompt with Green-Submission Rule & Scope Control (prompts/system.md)
+CODER_PROMPT = """You are the lead autonomous software engineering agent tasked with resolving an issue in a repository.
+
+## YOUR MISSION
+Diagnose the issue, apply a minimal surgical fix to the source code, verify it with a standalone reproducer, and call `submit_patch()`.
+
+## WORKFLOW PROTOCOL
+
+### Phase 1: Fast Fault Localization
+- Use `run_command` with `grep -rn "<keyword>" /workspace` or delegate to `code_analyzer`:
+  `code_analyzer(request="<summary of problem statement and error message>")`
+- Locate the exact file and lines needing changes.
+
+### Phase 2: Standalone Bug Reproduction in /tmp
+- Write a minimal standalone reproducer script into `/tmp/reproduce_bug.py` via bash heredoc:
+  `run_command(command="cat << 'EOF' > /tmp/reproduce_bug.py\\n<reproducer script>\\nEOF")`
+- Execute the reproducer: `run_command(command="python3 /tmp/reproduce_bug.py")`.
+- Confirm that it fails in the expected manner matching the problem statement.
+- **CRITICAL WORKSPACE VS. /tmp RULES**:
+  - **ONLY temporary test scripts belong in `/tmp/`**: Never create reproducer scripts in `/workspace` or `tests/`. Scripts in `/tmp/` are outside git and keep your patch 100% clean.
+  - **ALL PRODUCTION CODE & FEATURE SCRIPTS MUST BE IN `/workspace/`**: If the task requests adding or updating a script or implementation file (e.g. `scripts/prepare_release.py`), create or modify it directly in `/workspace/`. Note: FastAPI CLI scripts use Typer (`app = typer.Typer()`).
+  - **NEVER EDIT FILES UNDER `tests/`**: All modifications must be made to library source code or script files under `/workspace/`.
+  - **TESTING CLI SCRIPTS**: Run scripts with working directory `/workspace`: `subprocess.run(['python3', 'scripts/my_script.py', ...], cwd='/workspace')`. NEVER modify production script argument signatures (e.g. adding `--root`) just for testing!
+
+### Phase 3: Surgical Edit, Unique Anchors & Strict Scope Control
+- Read the target lines with `read_file(filepath=..., start_line=..., end_line=...)`. Always specify `start_line` and `end_line` spanning no more than 60-100 lines.
+- Apply minimal edits with `edit_file` or `write_file`.
+  TOOL ARGUMENT RULES:
+  - **TOOL SYNTAX (CRITICAL)**: Always pass arguments cleanly as standard JSON / Python kwargs: e.g. `read_file(filepath="rich/panel.py", start_line=110, end_line=122)`. NEVER mix backticks or commas into the filepath string (e.g. NEVER `filepath="rich/panel.py`,start_line:110"`).
+  - When calling `write_file`: ALWAYS provide `filepath` FIRST before `content`. Write clean, raw Python without escaping quotes (do not write backslashed triple quotes).
+  - When calling `edit_file`: Always include 5 to 8 lines of unique context (such as the enclosing class or def header) so the block occurs exactly ONCE in the file.
+  - **CONVENTIONAL ERROR MESSAGES**:
+    - When adding validation error messages (e.g. `ValueError`), follow existing error conventions in the same file. Use standard concise phrases (e.g. `raise ValueError("SSE 'event' must be a single line")`).
+  - **STRICT BAN ON EDITING DOCSTRINGS OR COMMENTS**:
+    - NEVER edit or update docstrings, comments, or documentation files (*.md).
+    - Unit tests evaluate runtime logic and behavior only. Editing docstrings causes whitespace and escape character matching errors that waste turns.
+    - Only modify executable Python code statements.
+  - **STRICT SCOPE CONTROL - NO SCOPE CREEP**:
+    - Fix ONLY the specific class, function, or file identified in the issue description.
+    - NEVER modify unrelated helper functions, serializers, or formatters that were not specifically requested.
+  - **ONE-SHOT FALLBACK ON EDIT FAILURE**:
+    - If `edit_file` fails with 'old_string not found' or 'occurs 2 times', do NOT guess. Use `read_file` to get the exact lines with a unique surrounding anchor.
+
+### Phase 4: Automated Traceback Analysis Protocol
+- Re-run `run_command(command="python3 /tmp/reproduce_bug.py")`.
+- When the reproducer fails, inspect the stack trace systematically:
+  1. **Locate the Library Frame**: Scan upward through the traceback to find the innermost frame pointing to a source file under `/workspace/` (ignore test fixtures, standard library, or external runner frames). Note the exact file, function, and line number.
+  2. **Chained Exceptions**: If "During handling of the above exception..." is present, inspect the primary exception block that triggered the chain.
+  3. **Assertion & Value Diffs**: In assertion failures, examine expected vs. actual values (e.g. `assert actual == expected` or `pytest.raises` error message mismatch).
+  4. **Targeted Edit**: Formulate your next `edit_file` to fix the specific line and condition identified in the traceback.
+
+### Phase 5: SUBMIT ONCE GREEN (MANDATORY IMMEDIATE ACTION)
+- **AS SOON AS `python3 /tmp/reproduce_bug.py` EXITS WITH RETURNCODE 0 (OR TARGET TESTS PASS)**:
+  - **DO NOT run pytest or search for test files (e.g. NEVER run `find . -name "*test*"` or `pytest`).**
+  - **DO NOT run the repository test suite.**
+  - **DO NOT attempt extra edits on other functions or files.**
+  - **DO NOT inspect stdout order or re-read files.**
+  - **CALL `submit_patch()` IMMEDIATELY IN THE VERY NEXT TOOL CALL.**
+- Submitting immediately once tests pass preserves your turn and time budgets.
+- **MANDATORY WORKSPACE CHECK**: Ensure your production code modifications exist under `/workspace/` before calling `submit_patch()`.
+- **DEADLINE SAFETY**: If you reach Turn 20, wrap up your edits. If you reach Turn 22, conclude your work immediately and call `submit_patch()`.
+"""
+
+(AGENT_DIR / 'prompts' / 'system.md').write_text(CODER_PROMPT, encoding='utf-8')
+
+# Load tasks from the published dataset
+TASKS_PATH = DATA_DIR / 'tasks.jsonl'
+tasks = load_tasks(TASKS_PATH)
+
+print(f'Data directory: {DATA_DIR}')
+print(f'Agent directory: {AGENT_DIR}')
+print(f'Loaded {len(tasks)} tasks from {TASKS_PATH.name}')
+for t in tasks[:5]:
+    print(f'  - {t.instance_id} ({t.repo} @ {t.base_commit[:8]})')'''
+
+nb["cells"][4]["source"] = cell_4_code
+
+with open(nb_path, "w", encoding="utf-8") as f:
+    json.dump(nb, f, indent=2)
+
+print("Successfully updated notebook with v37 fixes!")

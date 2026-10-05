@@ -1,0 +1,21 @@
+instance_id,repo,base_commit,title,num_files,primary_file,total_lines,lines_added,lines_deleted
+fastapi_14962,fastapi/fastapi,1e78a36b7310003f0ff634627d8a7bc53c6ccdee,"✨ Serialize JSON response with Pydantic (in Rust), when there's a Pydantic return type or response model",3,fastapi/_compat/v2.py,55,49,6
+fastapi_15280,fastapi/fastapi,6ee87478d821171139264cd9cd17cbd2232934ce,✨ Add support for `@app.vibe()`,2,fastapi/applications.py,72,71,1
+fastapi_14978,fastapi/fastapi,94a1ee749e63591e6e275b726a66e07a25f6c407,🔒️ Add `strict_content_type` checking for JSON requests,3,docs_src/strict_content_type/tutorial001_py310.py,82,81,1
+fastapi_14873,fastapi/fastapi,cd31576d5704b6aef1bdadc43770238cd88aad2b,🐛 Fix `on_startup` and `on_shutdown` parameters of `APIRouter`,1,fastapi/routing.py,21,11,10
+fastapi_14492,fastapi/fastapi,a456e92a21d5b94a67d6d0fd070218df09444443,📝 Fix example of license identifier in documentation,1,docs_src/metadata/tutorial001_1_py39.py,2,1,1
+fastapi_5077,fastapi/fastapi,930b27e5fa32ce150ddcea61f0c913435ae71c83,✨ Add support for wrapped functions (e.g. `@functools.wraps()`) used with forward references,1,fastapi/dependencies/utils.py,6,4,2
+fastapi_14360,fastapi/fastapi,eead41bf4cf8587b4d86091dd3eabbb85796e717,🐛 Fix Query\Header\Cookie parameter model alias,1,fastapi/dependencies/utils.py,3,1,2
+fastapi_14262,fastapi/fastapi,425a4c5bb1d1a8e00007e82e5188fc4d30585767,"✨ Add support for dependencies with scopes, support `scope=""request""` for dependencies with `yield` that exit before the",10,docs_src/dependencies/tutorial008e_an.py,266,196,70
+rich_3882,Textualize/rich,4d6d631a3d2deddf8405522d4b8c976a6d35726c,Fix raw markup printed on prompt errors sometimes,1,rich/prompt.py,2,1,1
+httpx_3672,encode/httpx,4acf5c2c37714cc63b5cf71b3e284fca83c90311,Server connection handling.,7,src/ahttpx/_parsers.py,79,57,22
+fastapi_14303,fastapi/fastapi,740ec2787b25e59f7aa9e3df1db09d4489c22718,🐛 Fix parsing extra `Form` parameter list,1,fastapi/dependencies/utils.py,8,6,2
+fastapi_13786,fastapi/fastapi,e2354a0a063f2fcb890ec568f1a98e136a39fd25,🐛 Use `401` status code in security classes when credentials are missing,11,docs_src/security/tutorial003_py310.py,259,176,83
+requests_6629,psf/requests,7a13c041dbef42f9f3feb14110f02626f6892e9a,Fix #6628 - JSONDecodeError are not deserializable,1,src/requests/exceptions.py,10,10,0
+requests_6589,psf/requests,7a13c041dbef42f9f3feb14110f02626f6892e9a,Enhance `super_len` to count encoded bytes for str,1,src/requests/utils.py,3,3,0
+rich_3777,Textualize/rich,49117ced6648a432d85951f72dce777038f6ce09,TTY_INTERACTIVE env var,2,rich/console.py,13,12,1
+rich_3675,Textualize/rich,edc6b0a39b6df1c0e26d409bb5c5eda7149b2de6,TTY_COMPATIBLE,2,rich/console.py,41,28,13
+rich_3518,Textualize/rich,5ba9cb56e68dcdf2db50c214d8f1412c8a50761b,fix(table): highlight columns added by add_row,1,rich/table.py,2,1,1
+rich_3535,Textualize/rich,0f2f51b872d14588de3a65968f5cdde6fb5694a3,Regex error,2,rich/segment.py,8,7,1
+rich_3278,Textualize/rich,4c5d305bb902ce97011666ada19e48d0b27b49e1,Strip problematic private escape sequences,1,rich/ansi.py,1,1,0
+rich_3105,Textualize/rich,9f620dc50c0008c35e9f8493f198e6e593574a70,Fix #3104,1,rich/_export_format.py,2,1,1

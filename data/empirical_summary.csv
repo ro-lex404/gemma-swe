@@ -1,0 +1,9 @@
+run_id,instance_id,repo,resolved,exit_code,patch_chars,tool_calls,duration_s,outcome,diagnosis
+Run_4,fastapi_15588,fastapi/fastapi,True,0,1324,13,395.0,RESOLVED,"Pydantic SSE validation cleanly resolved, smoke test passed."
+Run_4,fastapi_15589,fastapi/fastapi,False,-1,0,24,501.2,TIMEOUT_ANALYSIS_PARALYSIS,Spent 24 turns grepping utils.py and params.py without attempting edits; 0 patch chars.
+Run_4,requests_7505,psf/requests,False,1,1924,23,409.1,BUDGET_EXCEEDED,"Edited _types.py and models.py lines 164 & 241, but hit 25 turns at line 644."
+Run_4,rich_3718,Textualize/rich,True,0,767,9,237.9,RESOLVED,"Textbook run: 9 tool calls, 3.9 minutes, panel background styling fixed."
+Run_5_Diverse,fastapi_15588,fastapi/fastapi,False,1,1181,19,364.3,REGRESSION_BY_DELETION,"Agent replaced _check_id_no_null with _check_sse_field_valid, accidentally deleting null byte check."
+Run_5_Diverse,fastapi_14794,fastapi/fastapi,True,0,791,8,230.3,RESOLVED,"Textbook run: 8 tool calls, 3.8 minutes, Response dependency annotation fixed."
+Run_5_Diverse,requests_7505,psf/requests,False,1,1857,24,370.5,BUDGET_EXCEEDED_REDUNDANT_INSPECTION,"Correct logic, but burned 5 turns re-sedding lines it already had in context, hitting Turn 25."
+Run_5_Diverse,rich_3718,Textualize/rich,True,0,767,12,178.1,RESOLVED,"Flawless pass in <3 minutes (178s), verified panel background fix."

@@ -1,0 +1,11 @@
+name: code_analyzer
+description: Specialized read-only code analysis agent. Given an issue description, it uses graph search and targeted reading to identify the exact target file, symbol, and line numbers responsible for the issue, returning a clear diagnostic report.
+model: gemma-4-31b-it-qat-w4a16-ct
+instruction: !include ../prompts/analyzer.md
+tools:
+  - run_command
+  - read_file
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+generate_content_config: !include ../configs/sampling.yaml

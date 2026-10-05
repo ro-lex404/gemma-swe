@@ -1,0 +1,26 @@
+# ADK Agent Configuration for Google - The Gemma 4 Developer Agent Competition
+name: gemma_developer_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: main_lora
+description: Autonomous software engineering agent
+
+# Generation parameters (temperature 0.0, top_p 0.95, max_output_tokens 4096)
+generate_content_config: !include configs/sampling.yaml
+
+# System instructions
+instruction: !include prompts/system.md
+
+# Predefined harness tools and specialized subagents enabled for this agent
+tools:
+  - agent_tool:
+      config_path: sub_agents/code_analyzer.yaml
+      skip_summarization: true
+  - run_command
+  - submit_patch
+  - get_status
+  - read_file
+  - edit_file
+  - write_file
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph

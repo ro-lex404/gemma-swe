@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.safetensors
+results_latest/
+.ipynb_checkpoints/

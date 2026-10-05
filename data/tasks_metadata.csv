@@ -1,0 +1,130 @@
+index,instance_id,repo,archetype,size_category,num_files,total_lines,lines_added,lines_deleted,has_async,primary_file,title
+0,fastapi_15661,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),1,216,216,0,False,scripts/prepare_release.py,👷 Automate release preparation
+1,fastapi_15588,fastapi/fastapi,CLI / Standalone Script,Medium (21-50 lines),1,23,18,5,False,fastapi/sse.py,♻️ Validate Server Sent Event fields to avoid applications from sending broken d
+2,fastapi_15589,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,4,4,0,False,fastapi/dependencies/utils.py,♻️ Do not accept underscore headers when using `convert_underscores=True` (the d
+3,fastapi_15030,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),9,560,525,35,True,docs_src/server_sent_events/tutorial004_py310.py,✨ Add support for Server Sent Events
+4,fastapi_14962,fastapi/fastapi,Input Validation & Defensive Guards,Large (>50 lines),3,55,49,6,True,fastapi/routing.py,"✨ Serialize JSON response with Pydantic (in Rust), when there's a Pydantic retur"
+5,fastapi_15280,fastapi/fastapi,Input Validation & Defensive Guards,Large (>50 lines),2,72,71,1,True,fastapi/applications.py,✨ Add support for `@app.vibe()`
+6,fastapi_14964,fastapi/fastapi,Terminal UI / Visual Rendering,Large (>50 lines),1,52,44,8,False,fastapi/responses.py,🗑️ Deprecate `ORJSONResponse` and `UJSONResponse`
+7,fastapi_15023,fastapi/fastapi,Protocol Duck-Typing / Streaming,Medium (21-50 lines),1,26,18,8,True,docs_src/stream_data/tutorial002_py310.py,📝 Update docs for responses and new stream with `yield`
+8,fastapi_14986,fastapi/fastapi,CLI / Standalone Script,Medium (21-50 lines),2,34,25,9,True,fastapi/applications.py,♻️ Refactor logic to handle OpenAPI and Swagger UI escaping data
+9,fastapi_14978,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),3,82,81,1,True,fastapi/applications.py,🔒️ Add `strict_content_type` checking for JSON requests
+10,requests_7505,psf/requests,Protocol Duck-Typing / Streaming,Small (11-20 lines),2,16,9,7,False,src/requests/_types.py,Add hasattr checks for remaining protocol isinstance checks
+11,requests_7502,psf/requests,Protocol Duck-Typing / Streaming,Micro (<=10 lines),1,4,3,1,False,src/requests/models.py,Fix `_encode_files` detection for `__getattr__`-based file wrappers
+12,requests_7433,psf/requests,Protocol Duck-Typing / Streaming,Micro (<=10 lines),1,6,3,3,False,src/requests/models.py,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers
+13,requests_7427,psf/requests,Protocol Duck-Typing / Streaming,Micro (<=10 lines),1,6,4,2,False,src/requests/utils.py,Port bpo-39057 to Requests
+14,requests_7315,psf/requests,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,0,2,False,src/requests/adapters.py,Preserve leading slashes in request path_url
+15,requests_7328,psf/requests,HTTP Transport & Networking,Micro (<=10 lines),1,3,1,2,False,src/requests/sessions.py,Prevent Response self-reference in redirect history
+16,requests_7309,psf/requests,HTTP Transport & Networking,Small (11-20 lines),1,15,6,9,False,src/requests/utils.py,Fix malformed value parsing for Content-Type
+17,requests_7205,psf/requests,HTTP Transport & Networking,Micro (<=10 lines),1,2,1,1,False,src/requests/utils.py,Fix empty netrc entry usage
+18,rich_4070,Textualize/rich,Terminal UI / Visual Rendering,Large (>50 lines),9,128,71,57,False,rich/segment.py,perf: reduce Console and RichHandler import time by deferring unused imports
+19,rich_4077,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,3,3,0,False,rich/file_proxy.py,proxy isatty
+20,rich_4079,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,7,4,3,False,rich/markdown.py,Inline table code
+21,rich_4076,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,6,3,3,False,rich/ansi.py,preserve newlines
+22,rich_4075,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),1,15,12,3,False,rich/console.py,empty with end
+23,rich_4006,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,45,33,12,False,rich/cells.py,fix for infinite loop in split_graphemes
+24,fastapi_14258,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,4,4,0,False,fastapi/routing.py,✨ Show a clear error on attempt to include router into itself
+25,fastapi_14851,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),1,157,153,4,True,fastapi/routing.py,"♻️ Re-implement `on_event` in FastAPI for compatibility with the next Starlette,"
+26,fastapi_14873,fastapi/fastapi,Routing & Dependency Injection,Medium (21-50 lines),1,21,11,10,True,fastapi/routing.py,🐛 Fix `on_startup` and `on_shutdown` parameters of `APIRouter`
+27,fastapi_13920,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,4,4,0,False,fastapi/dependencies/utils.py,✨ Add support for PEP695 `TypeAliasType`
+28,fastapi_14794,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,5,3,2,False,fastapi/dependencies/utils.py,✨ Allow `Response` type hint as dependency annotation
+29,fastapi_14786,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,2,1,1,False,fastapi/security/utils.py,🐛 Strip whitespaces from `Authorization` header credentials
+30,fastapi_14492,fastapi/fastapi,General Bugfix,Micro (<=10 lines),1,2,1,1,False,docs_src/metadata/tutorial001_1_py39.py,📝 Fix example of license identifier in documentation
+31,fastapi_14479,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,2,1,1,True,fastapi/dependencies/utils.py,🚸 Improve error message for invalid query parameter type annotations
+32,fastapi_14463,fastapi/fastapi,CLI / Standalone Script,Micro (<=10 lines),1,3,2,1,False,fastapi/openapi/utils.py,🐛 Fix OpenAPI duplication of `anyOf` refs for app-level responses with specified
+33,fastapi_12942,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,3,3,0,True,fastapi/_compat.py,🐛 Fix tagged discriminated union not recognized as body field
+34,fastapi_14099,fastapi/fastapi,Protocol Duck-Typing / Streaming,Large (>50 lines),5,477,346,131,True,fastapi/applications.py,🐛 Fix support for `StreamingResponse`s with dependencies with `yield` or `Upload
+35,fastapi_14609,fastapi/fastapi,Terminal UI / Visual Rendering,Large (>50 lines),20,2047,192,1855,True,fastapi/openapi/utils.py,➖ Drop support for `pydantic.v1`
+36,fastapi_14372,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),2,7,4,3,False,fastapi/params.py,"♻️ Make the result of `Depends()` and `Security()` hashable, as a workaround for"
+37,fastapi_14349,fastapi/fastapi,HTTP Transport & Networking,Small (11-20 lines),1,12,6,6,False,fastapi/_compat/v2.py,"🐛 Fix handling of JSON Schema attributes named ""$ref"""
+38,fastapi_14512,fastapi/fastapi,Input Validation & Defensive Guards,Large (>50 lines),1,52,48,4,False,fastapi/_compat/v2.py,🐛 Fix support for tagged union with discriminator inside of `Annotated` with `Bo
+39,fastapi_14487,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,7,5,2,True,docs_src/handling_errors/tutorial004.py,"📝 Update docs about re-raising validation errors, do not include string as is to"
+40,fastapi_11355,fastapi/fastapi,CLI / Standalone Script,Small (11-20 lines),1,11,9,2,False,fastapi/dependencies/utils.py,🐛 Fix evaluating stringified annotations in Python 3.10
+41,fastapi_14485,fastapi/fastapi,HTTP Transport & Networking,Small (11-20 lines),1,19,13,6,False,fastapi/dependencies/utils.py,"🐛 Fix support for `if TYPE_CHECKING`,  non-evaluated stringified annotations"
+42,fastapi_14482,fastapi/fastapi,Input Validation & Defensive Guards,Medium (21-50 lines),1,32,25,7,False,fastapi/_compat/v2.py,🐛 Fix handling arbitrary types when using `arbitrary_types_allowed=True`
+43,fastapi_14306,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),2,137,121,16,True,fastapi/routing.py,🚸  Improve tracebacks by adding endpoint metadata
+44,fastapi_14458,fastapi/fastapi,HTTP Transport & Networking,Micro (<=10 lines),1,7,6,1,False,fastapi/dependencies/models.py,🐛 Fix using class (not instance) dependency that has `__call__` method
+45,fastapi_14459,fastapi/fastapi,Terminal UI / Visual Rendering,Large (>50 lines),3,71,49,22,False,fastapi/openapi/utils.py,"🐛 Fix OAuth2 scopes in OpenAPI in extra corner cases, parent dependency with sco"
+46,fastapi_14448,fastapi/fastapi,HTTP Transport & Networking,Large (>50 lines),2,106,82,24,True,fastapi/dependencies/models.py,"🐛 Fix support for functools wraps and partial combined, for async and regular fu"
+47,fastapi_14455,fastapi/fastapi,HTTP Transport & Networking,Small (11-20 lines),1,13,11,2,False,fastapi/openapi/utils.py,"🐛 Fix OpenAPI security scheme OAuth2 scopes declaration, deduplicate security sc"
+48,fastapi_9753,fastapi/fastapi,HTTP Transport & Networking,Micro (<=10 lines),1,7,5,2,True,fastapi/dependencies/models.py,✨ Allow using dependables with `functools.partial()`
+49,fastapi_14430,fastapi/fastapi,HTTP Transport & Networking,Micro (<=10 lines),1,4,2,2,False,fastapi/_compat/v2.py,🐛 Fix optional sequence handling with new union syntax from Python 3.10
+50,fastapi_5077,fastapi/fastapi,HTTP Transport & Networking,Micro (<=10 lines),1,6,4,2,False,fastapi/dependencies/utils.py,✨ Add support for wrapped functions (e.g. `@functools.wraps()`) used with forwar
+51,fastapi_9555,fastapi/fastapi,Routing & Dependency Injection,Medium (21-50 lines),1,22,14,8,True,fastapi/dependencies/models.py,✨ Handle wrapped dependencies
+52,fastapi_14361,fastapi/fastapi,General Bugfix,Micro (<=10 lines),1,2,1,1,False,fastapi/_compat/v2.py,"🐛 Avoid accessing non-existing ""$ref"" key for Pydantic v2 compat remapping"
+53,fastapi_13207,fastapi/fastapi,Input Validation & Defensive Guards,Small (11-20 lines),1,14,12,2,False,fastapi/_compat/v2.py,🐛 Fix OpenAPI schema support for computed fields when using `separate_input_outp
+54,fastapi_14360,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,3,1,2,False,fastapi/dependencies/utils.py,🐛 Fix Query\Header\Cookie parameter model alias
+55,fastapi_14356,fastapi/fastapi,CLI / Standalone Script,Small (11-20 lines),1,11,9,2,True,fastapi/dependencies/utils.py,🐛 Fix parsing extra non-body parameter list
+56,fastapi_5624,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,4,3,1,False,fastapi/dependencies/utils.py,🐛 Fix hierarchical security scope propagation
+57,fastapi_14419,fastapi/fastapi,Routing & Dependency Injection,Large (>50 lines),2,62,42,20,True,fastapi/dependencies/models.py,🐛 Cache dependencies that don't use scopes and don't have sub-dependencies with 
+58,fastapi_14301,fastapi/fastapi,Routing & Dependency Injection,Micro (<=10 lines),1,5,4,1,False,fastapi/dependencies/utils.py,"🐛 Fix `Depends(func, scope='function')` for top level (parameterless) dependenci"
+59,fastapi_14262,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),10,266,196,70,True,docs_src/dependencies/tutorial008e_an.py,"✨ Add support for dependencies with scopes, support `scope=""request""` for depend"
+60,fastapi_14266,fastapi/fastapi,Routing & Dependency Injection,Small (11-20 lines),1,18,8,10,False,fastapi/dependencies/utils.py,🐛 Fix security schemes in OpenAPI when added at the top level app
+61,fastapi_14246,fastapi/fastapi,Input Validation & Defensive Guards,Medium (21-50 lines),1,28,24,4,False,fastapi/_compat/v2.py,🐛 Fix separation of schemas with nested models introduced in 0.119.0
+62,fastapi_14186,fastapi/fastapi,Terminal UI / Visual Rendering,Large (>50 lines),10,364,266,98,False,fastapi/_compat/may_v1.py,🐛 Fix internal Pydantic v1 compatibility (warnings) for Python 3.14 and Pydantic
+63,fastapi_9425,fastapi/fastapi,General Bugfix,Micro (<=10 lines),1,2,2,0,False,fastapi/dependencies/utils.py,✨  Allow `None` as return type for bodiless responses
+64,fastapi_13713,fastapi/fastapi,HTTP Transport & Networking,Medium (21-50 lines),2,31,31,0,False,fastapi/applications.py,✨ Add OpenAPI `external_docs` parameter to `FastAPI`
+65,fastapi_14077,fastapi/fastapi,Input Validation & Defensive Guards,Small (11-20 lines),3,11,5,6,True,fastapi/exception_handlers.py,"⬆️ Upgrade Starlette supported version range to >=0.40.0,<0.49.0"
+66,rich_3718,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,7,3,4,False,rich/panel.py,fix(panel): fix title missing panel background
+67,rich_3934,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),2,20,17,3,False,rich/live.py,empty live
+68,rich_3953,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,26,16,10,False,rich/cells.py,Fix ZWJ and edge cases
+69,rich_3944,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/cells.py,fix fonts
+70,rich_3942,Textualize/rich,Terminal UI / Visual Rendering,Large (>50 lines),2,70,43,27,False,rich/markdown.py,Update to markdown styles
+71,rich_3938,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),2,45,40,5,False,rich/console.py,fix background style with soft wrap
+72,rich_3882,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/prompt.py,Fix raw markup printed on prompt errors sometimes
+73,rich_3894,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,4,4,0,False,rich/_inspect.py,Handle unusual __qualname__ in inspect
+74,rich_3935,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),1,16,13,3,False,rich/table.py,fix for padding width
+75,rich_3905,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,7,4,3,False,rich/progress.py,Update progress.py
+76,rich_3930,Textualize/rich,Terminal UI / Visual Rendering,Large (>50 lines),26,12714,12170,544,False,rich/_unicode_data/unicode7-0-0.py,Handle graphemes
+77,httpx_3672,encode/httpx,CLI / Standalone Script,Large (>50 lines),7,79,57,22,True,src/httpx/_pool.py,Server connection handling.
+78,fastapi_14791,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,2,2,0,False,fastapi/openapi/utils.py,🐛 Update `ValidationError` schema to include `input` and `ctx`
+79,fastapi_15800,fastapi/fastapi,Terminal UI / Visual Rendering,Large (>50 lines),8,654,649,5,True,docs_src/frontend/tutorial001_py310.py,"✨ Add support for `app.frontend(""/"", directory=""dist"")` and `router.frontend(""/"""
+80,fastapi_15785,fastapi/fastapi,Routing & Dependency Injection,Large (>50 lines),2,81,66,15,False,fastapi/openapi/utils.py,✨ Add `iter_route_contexts()` for advanced use cases that used to use `router.ro
+81,fastapi_14371,fastapi/fastapi,Input Validation & Defensive Guards,Large (>50 lines),4,62,46,16,True,fastapi/openapi/utils.py,🐛 Fix parameter aliases
+82,fastapi_14605,fastapi/fastapi,Input Validation & Defensive Guards,Medium (21-50 lines),7,44,28,16,False,fastapi/openapi/utils.py,🔊 Add a custom `FastAPIDeprecationWarning`
+83,fastapi_15763,fastapi/fastapi,Routing & Dependency Injection,Small (11-20 lines),1,13,10,3,False,fastapi/routing.py,"🐛 Fix bug, allow empty path in path operation in prefixless router"
+84,fastapi_14583,fastapi/fastapi,General Bugfix,Medium (21-50 lines),2,24,24,0,False,fastapi/routing.py,🔊 Add deprecation warnings when using `pydantic.v1`
+85,fastapi_15745,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),4,1230,939,291,True,fastapi/applications.py,♻️ Refactor internals to preserve `APIRouter` and `APIRoute` instances
+86,fastapi_14297,fastapi/fastapi,CLI / Standalone Script,Micro (<=10 lines),1,7,7,0,True,fastapi/_compat/v2.py,🐛 Fix optional sequence handling in `serialize sequence value` with Pydantic V2
+87,fastapi_14303,fastapi/fastapi,CLI / Standalone Script,Micro (<=10 lines),1,8,6,2,True,fastapi/dependencies/utils.py,🐛 Fix parsing extra `Form` parameter list
+88,fastapi_13537,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,3,2,1,True,fastapi/dependencies/utils.py,🐛 Fix support for form values with empty strings interpreted as missing (`None` 
+89,fastapi_14953,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),4,104,102,2,False,scripts/playwright/json_base64_bytes/image01.py,"♻️ Fix JSON Schema for bytes, use `""contentMediaType"": ""application/octet-stream"
+90,fastapi_13786,fastapi/fastapi,CLI / Standalone Script,Large (>50 lines),11,259,176,83,True,fastapi/security/open_id_connect_url.py,🐛 Use `401` status code in security classes when credentials are missing
+91,fastapi_14616,fastapi/fastapi,CLI / Standalone Script,Small (11-20 lines),1,12,10,2,False,fastapi/dependencies/utils.py,🐛 Fix using `Json[list[str]]` type (issue #10997)
+92,fastapi_11194,fastapi/fastapi,Input Validation & Defensive Guards,Micro (<=10 lines),1,7,3,4,True,fastapi/dependencies/utils.py,🐛 Fix validation error when `File` is declared after `Form` parameter
+93,requests_6757,psf/requests,CLI / Standalone Script,Small (11-20 lines),2,17,16,1,False,src/requests/utils.py,Test on urllib3 1.26.x
+94,requests_6629,psf/requests,HTTP Transport & Networking,Micro (<=10 lines),1,10,10,0,False,src/requests/exceptions.py,Fix #6628 - JSONDecodeError are not deserializable
+95,requests_6644,psf/requests,Protocol Duck-Typing / Streaming,Micro (<=10 lines),1,3,3,0,False,src/requests/adapters.py,Trim excess leading path separators
+96,requests_6589,psf/requests,Protocol Duck-Typing / Streaming,Micro (<=10 lines),1,3,3,0,False,src/requests/utils.py,Enhance `super_len` to count encoded bytes for str
+97,requests_6592,psf/requests,HTTP Transport & Networking,Micro (<=10 lines),1,2,1,1,False,src/requests/status_codes.py,"""TOO_EARLY"" type definition for status code 425"
+98,rich_3180,Textualize/rich,Terminal UI / Visual Rendering,Large (>50 lines),2,127,89,38,False,rich/_wrap.py,Fix double-width characters disappearing when wrapping
+99,rich_3486,Textualize/rich,Terminal UI / Visual Rendering,Large (>50 lines),3,98,74,24,False,rich/traceback.py,report fine grained error locations
+100,rich_3777,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),2,13,12,1,False,rich/console.py,TTY_INTERACTIVE env var
+101,rich_3468,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,42,36,6,False,rich/console.py,handle broken pipe
+102,rich_3782,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,29,24,5,False,rich/syntax.py,Syntax padding
+103,rich_3772,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,45,29,16,False,rich/traceback.py,Fix traceback recursion
+104,rich_3296,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,4,1,3,False,rich/syntax.py,fix(syntax): include padding with background color override
+105,rich_3675,Textualize/rich,CLI / Standalone Script,Medium (21-50 lines),2,41,28,13,False,rich/console.py,TTY_COMPATIBLE
+106,rich_3676,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),2,13,12,1,False,rich/traceback.py,Notes
+107,rich_3518,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/table.py,fix(table): highlight columns added by add_row
+108,rich_3535,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),2,8,7,1,False,rich/cells.py,Regex error
+109,rich_3521,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,35,16,19,False,rich/segment.py,Segment.split_cells fix
+110,rich_3506,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),1,17,15,2,False,rich/segment.py,fix split cells
+111,rich_3480,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,4,2,2,False,rich/text.py,fix infinite loop in append
+112,rich_3472,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,4,3,1,False,rich/pretty.py,fix for missing field in dataclass
+113,rich_3454,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/highlighter.py,Fix [BUG] @ breaks highlighting in hyperlink #3327
+114,rich_3471,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,1,1,0,False,rich/text.py,Fixed exception in append_tokens
+115,rich_3470,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/console.py,Fix record and capture
+116,rich_3469,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/markdown.py,fix superfluous space
+117,rich_3052,Textualize/rich,Terminal UI / Visual Rendering,Medium (21-50 lines),1,34,29,5,False,rich/prompt.py,Case insensitive prompt choices
+118,rich_3278,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,1,1,0,False,rich/ansi.py,Strip problematic private escape sequences
+119,rich_2943,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/style.py,Clear hashed cache when clearing meta.
+120,rich_2725,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,10,5,5,False,rich/table.py,fix table rendering order of box elements
+121,rich_3105,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/_export_format.py,Fix #3104
+122,rich_3130,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),1,12,5,7,False,rich/markdown.py,Fix markdown table rendering issue with inline styles/links
+123,rich_3043,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/_export_format.py,Fix the HTML export template
+124,rich_3067,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/highlighter.py,Allow tilde in URL (fixes #3057)
+125,rich_3006,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,2,1,1,False,rich/repr.py,Fixed issue with custom classes (fixes #2875)
+126,rich_3064,Textualize/rich,Terminal UI / Visual Rendering,Small (11-20 lines),1,17,8,9,False,rich/markdown.py,fix for markdown table
+127,rich_3063,Textualize/rich,Terminal UI / Visual Rendering,Micro (<=10 lines),1,4,3,1,False,rich/markup.py,Fix escaping trailing backslash
+128,rich_3061,Textualize/rich,Terminal UI / Visual Rendering,Large (>50 lines),1,91,67,24,False,rich/text.py,Extend tabs with styles

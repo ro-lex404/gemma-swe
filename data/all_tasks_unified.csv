@@ -1,0 +1,630 @@
+source,instance_id,repo,difficulty,num_files,total_lines,prob_words,title
+competition_local,fastapi_15661,fastapi/fastapi,unknown,1,216,172,👷 Automate release preparation
+competition_local,fastapi_15588,fastapi/fastapi,unknown,1,23,323,♻️ Validate Server Sent Event fields to avoid applications from sending broken d
+competition_local,fastapi_15589,fastapi/fastapi,unknown,1,4,206,♻️ Do not accept underscore headers when using `convert_underscores=True` (the d
+competition_local,fastapi_15030,fastapi/fastapi,unknown,9,560,26,✨ Add support for Server Sent Events
+competition_local,fastapi_14962,fastapi/fastapi,unknown,3,55,34,"✨ Serialize JSON response with Pydantic (in Rust), when there's a Pydantic retur"
+competition_local,fastapi_15280,fastapi/fastapi,unknown,2,72,10,✨ Add support for `@app.vibe()`
+competition_local,fastapi_14964,fastapi/fastapi,unknown,1,52,42,🗑️ Deprecate `ORJSONResponse` and `UJSONResponse`
+competition_local,fastapi_15023,fastapi/fastapi,unknown,1,26,20,📝 Update docs for responses and new stream with `yield`
+competition_local,fastapi_14986,fastapi/fastapi,unknown,2,34,166,♻️ Refactor logic to handle OpenAPI and Swagger UI escaping data
+competition_local,fastapi_14978,fastapi/fastapi,unknown,3,82,14,🔒️ Add `strict_content_type` checking for JSON requests
+competition_local,requests_7505,psf/requests,unknown,2,16,84,Add hasattr checks for remaining protocol isinstance checks
+competition_local,requests_7502,psf/requests,unknown,1,4,7,Fix `_encode_files` detection for `__getattr__`-based file wrappers
+competition_local,requests_7433,psf/requests,unknown,1,6,59,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers
+competition_local,requests_7427,psf/requests,unknown,1,6,54,Port bpo-39057 to Requests
+competition_local,requests_7315,psf/requests,unknown,1,2,89,Preserve leading slashes in request path_url
+competition_local,requests_7328,psf/requests,unknown,1,3,84,Prevent Response self-reference in redirect history
+competition_local,requests_7309,psf/requests,unknown,1,15,62,Fix malformed value parsing for Content-Type
+competition_local,requests_7205,psf/requests,unknown,1,2,104,Fix empty netrc entry usage
+competition_local,rich_4070,Textualize/rich,unknown,9,128,459,perf: reduce Console and RichHandler import time by deferring unused imports
+competition_local,rich_4077,Textualize/rich,unknown,1,3,4,proxy isatty
+competition_local,rich_4079,Textualize/rich,unknown,1,7,5,Inline table code
+competition_local,rich_4076,Textualize/rich,unknown,1,6,4,preserve newlines
+competition_local,rich_4075,Textualize/rich,unknown,1,15,12,empty with end
+competition_local,rich_4006,Textualize/rich,unknown,1,45,9,fix for infinite loop in split_graphemes
+competition_local,fastapi_14258,fastapi/fastapi,unknown,1,4,50,✨ Show a clear error on attempt to include router into itself
+competition_local,fastapi_14851,fastapi/fastapi,unknown,1,157,64,"♻️ Re-implement `on_event` in FastAPI for compatibility with the next Starlette,"
+competition_local,fastapi_14873,fastapi/fastapi,unknown,1,21,58,🐛 Fix `on_startup` and `on_shutdown` parameters of `APIRouter`
+competition_local,fastapi_13920,fastapi/fastapi,unknown,1,4,26,✨ Add support for PEP695 `TypeAliasType`
+competition_local,fastapi_14794,fastapi/fastapi,unknown,1,5,101,✨ Allow `Response` type hint as dependency annotation
+competition_local,fastapi_14786,fastapi/fastapi,unknown,1,2,259,🐛 Strip whitespaces from `Authorization` header credentials
+competition_local,fastapi_14492,fastapi/fastapi,unknown,1,2,26,📝 Fix example of license identifier in documentation
+competition_local,fastapi_14479,fastapi/fastapi,unknown,1,2,226,🚸 Improve error message for invalid query parameter type annotations
+competition_local,fastapi_14463,fastapi/fastapi,unknown,1,3,772,🐛 Fix OpenAPI duplication of `anyOf` refs for app-level responses with specified
+competition_local,fastapi_12942,fastapi/fastapi,unknown,1,3,157,🐛 Fix tagged discriminated union not recognized as body field
+competition_local,fastapi_14099,fastapi/fastapi,unknown,5,477,95,🐛 Fix support for `StreamingResponse`s with dependencies with `yield` or `Upload
+competition_local,fastapi_14609,fastapi/fastapi,unknown,20,2047,23,➖ Drop support for `pydantic.v1`
+competition_local,fastapi_14372,fastapi/fastapi,unknown,2,7,184,"♻️ Make the result of `Depends()` and `Security()` hashable, as a workaround for"
+competition_local,fastapi_14349,fastapi/fastapi,unknown,1,12,20,"🐛 Fix handling of JSON Schema attributes named ""$ref"""
+competition_local,fastapi_14512,fastapi/fastapi,unknown,1,52,30,🐛 Fix support for tagged union with discriminator inside of `Annotated` with `Bo
+competition_local,fastapi_14487,fastapi/fastapi,unknown,1,7,34,"📝 Update docs about re-raising validation errors, do not include string as is to"
+competition_local,fastapi_11355,fastapi/fastapi,unknown,1,11,41,🐛 Fix evaluating stringified annotations in Python 3.10
+competition_local,fastapi_14485,fastapi/fastapi,unknown,1,19,23,"🐛 Fix support for `if TYPE_CHECKING`,  non-evaluated stringified annotations"
+competition_local,fastapi_14482,fastapi/fastapi,unknown,1,32,20,🐛 Fix handling arbitrary types when using `arbitrary_types_allowed=True`
+competition_local,fastapi_14306,fastapi/fastapi,unknown,2,137,314,🚸  Improve tracebacks by adding endpoint metadata
+competition_local,fastapi_14458,fastapi/fastapi,unknown,1,7,78,🐛 Fix using class (not instance) dependency that has `__call__` method
+competition_local,fastapi_14459,fastapi/fastapi,unknown,3,71,115,"🐛 Fix OAuth2 scopes in OpenAPI in extra corner cases, parent dependency with sco"
+competition_local,fastapi_14448,fastapi/fastapi,unknown,2,106,192,"🐛 Fix support for functools wraps and partial combined, for async and regular fu"
+competition_local,fastapi_14455,fastapi/fastapi,unknown,1,13,32,"🐛 Fix OpenAPI security scheme OAuth2 scopes declaration, deduplicate security sc"
+competition_local,fastapi_9753,fastapi/fastapi,unknown,1,7,91,✨ Allow using dependables with `functools.partial()`
+competition_local,fastapi_14430,fastapi/fastapi,unknown,1,4,36,🐛 Fix optional sequence handling with new union syntax from Python 3.10
+competition_local,fastapi_5077,fastapi/fastapi,unknown,1,6,344,✨ Add support for wrapped functions (e.g. `@functools.wraps()`) used with forwar
+competition_local,fastapi_9555,fastapi/fastapi,unknown,1,22,359,✨ Handle wrapped dependencies
+competition_local,fastapi_14361,fastapi/fastapi,unknown,1,2,14,"🐛 Avoid accessing non-existing ""$ref"" key for Pydantic v2 compat remapping"
+competition_local,fastapi_13207,fastapi/fastapi,unknown,1,14,39,🐛 Fix OpenAPI schema support for computed fields when using `separate_input_outp
+competition_local,fastapi_14360,fastapi/fastapi,unknown,1,3,122,🐛 Fix Query\Header\Cookie parameter model alias
+competition_local,fastapi_14356,fastapi/fastapi,unknown,1,11,202,🐛 Fix parsing extra non-body parameter list
+competition_local,fastapi_5624,fastapi/fastapi,unknown,1,4,9,🐛 Fix hierarchical security scope propagation
+competition_local,fastapi_14419,fastapi/fastapi,unknown,2,62,81,🐛 Cache dependencies that don't use scopes and don't have sub-dependencies with 
+competition_local,fastapi_14301,fastapi/fastapi,unknown,1,5,83,"🐛 Fix `Depends(func, scope='function')` for top level (parameterless) dependenci"
+competition_local,fastapi_14262,fastapi/fastapi,unknown,10,266,364,"✨ Add support for dependencies with scopes, support `scope=""request""` for depend"
+competition_local,fastapi_14266,fastapi/fastapi,unknown,1,18,30,🐛 Fix security schemes in OpenAPI when added at the top level app
+competition_local,fastapi_14246,fastapi/fastapi,unknown,1,28,30,🐛 Fix separation of schemas with nested models introduced in 0.119.0
+competition_local,fastapi_14186,fastapi/fastapi,unknown,10,364,127,🐛 Fix internal Pydantic v1 compatibility (warnings) for Python 3.14 and Pydantic
+competition_local,fastapi_9425,fastapi/fastapi,unknown,1,2,39,✨  Allow `None` as return type for bodiless responses
+competition_local,fastapi_13713,fastapi/fastapi,unknown,2,31,110,✨ Add OpenAPI `external_docs` parameter to `FastAPI`
+competition_local,fastapi_14077,fastapi/fastapi,unknown,3,11,79,"⬆️ Upgrade Starlette supported version range to >=0.40.0,<0.49.0"
+competition_local,rich_3718,Textualize/rich,unknown,1,7,125,fix(panel): fix title missing panel background
+competition_local,rich_3934,Textualize/rich,unknown,2,20,4,empty live
+competition_local,rich_3953,Textualize/rich,unknown,1,26,9,Fix ZWJ and edge cases
+competition_local,rich_3944,Textualize/rich,unknown,1,2,4,fix fonts
+competition_local,rich_3942,Textualize/rich,unknown,2,70,8,Update to markdown styles
+competition_local,rich_3938,Textualize/rich,unknown,2,45,8,fix background style with soft wrap
+competition_local,rich_3882,Textualize/rich,unknown,1,2,107,Fix raw markup printed on prompt errors sometimes
+competition_local,rich_3894,Textualize/rich,unknown,1,4,306,Handle unusual __qualname__ in inspect
+competition_local,rich_3935,Textualize/rich,unknown,1,16,6,fix for padding width
+competition_local,rich_3905,Textualize/rich,unknown,1,7,272,Update progress.py
+competition_local,rich_3930,Textualize/rich,unknown,26,12714,197,Handle graphemes
+competition_local,httpx_3672,encode/httpx,unknown,7,79,33,Server connection handling.
+competition_local,fastapi_14791,fastapi/fastapi,unknown,1,2,81,🐛 Update `ValidationError` schema to include `input` and `ctx`
+competition_local,fastapi_15800,fastapi/fastapi,unknown,8,654,197,"✨ Add support for `app.frontend(""/"", directory=""dist"")` and `router.frontend(""/"""
+competition_local,fastapi_15785,fastapi/fastapi,unknown,2,81,204,✨ Add `iter_route_contexts()` for advanced use cases that used to use `router.ro
+competition_local,fastapi_14371,fastapi/fastapi,unknown,4,62,43,🐛 Fix parameter aliases
+competition_local,fastapi_14605,fastapi/fastapi,unknown,7,44,23,🔊 Add a custom `FastAPIDeprecationWarning`
+competition_local,fastapi_15763,fastapi/fastapi,unknown,1,13,182,"🐛 Fix bug, allow empty path in path operation in prefixless router"
+competition_local,fastapi_14583,fastapi/fastapi,unknown,2,24,14,🔊 Add deprecation warnings when using `pydantic.v1`
+competition_local,fastapi_15745,fastapi/fastapi,unknown,4,1230,682,♻️ Refactor internals to preserve `APIRouter` and `APIRoute` instances
+competition_local,fastapi_14297,fastapi/fastapi,unknown,1,7,141,🐛 Fix optional sequence handling in `serialize sequence value` with Pydantic V2
+competition_local,fastapi_14303,fastapi/fastapi,unknown,1,8,319,🐛 Fix parsing extra `Form` parameter list
+competition_local,fastapi_13537,fastapi/fastapi,unknown,1,3,273,🐛 Fix support for form values with empty strings interpreted as missing (`None` 
+competition_local,fastapi_14953,fastapi/fastapi,unknown,4,104,224,"♻️ Fix JSON Schema for bytes, use `""contentMediaType"": ""application/octet-stream"
+competition_local,fastapi_13786,fastapi/fastapi,unknown,11,259,710,🐛 Use `401` status code in security classes when credentials are missing
+competition_local,fastapi_14616,fastapi/fastapi,unknown,1,12,164,🐛 Fix using `Json[list[str]]` type (issue #10997)
+competition_local,fastapi_11194,fastapi/fastapi,unknown,1,7,101,🐛 Fix validation error when `File` is declared after `Form` parameter
+competition_local,requests_6757,psf/requests,unknown,2,17,47,Test on urllib3 1.26.x
+competition_local,requests_6629,psf/requests,unknown,1,10,126,Fix #6628 - JSONDecodeError are not deserializable
+competition_local,requests_6644,psf/requests,unknown,1,3,48,Trim excess leading path separators
+competition_local,requests_6589,psf/requests,unknown,1,3,42,Enhance `super_len` to count encoded bytes for str
+competition_local,requests_6592,psf/requests,unknown,1,2,38,"""TOO_EARLY"" type definition for status code 425"
+competition_local,rich_3180,Textualize/rich,unknown,2,127,189,Fix double-width characters disappearing when wrapping
+competition_local,rich_3486,Textualize/rich,unknown,3,98,14,report fine grained error locations
+competition_local,rich_3777,Textualize/rich,unknown,2,13,54,TTY_INTERACTIVE env var
+competition_local,rich_3468,Textualize/rich,unknown,1,42,15,handle broken pipe
+competition_local,rich_3782,Textualize/rich,unknown,1,29,4,Syntax padding
+competition_local,rich_3772,Textualize/rich,unknown,1,45,7,Fix traceback recursion
+competition_local,rich_3296,Textualize/rich,unknown,1,4,105,fix(syntax): include padding with background color override
+competition_local,rich_3675,Textualize/rich,unknown,2,41,12,TTY_COMPATIBLE
+competition_local,rich_3676,Textualize/rich,unknown,2,13,5,Notes
+competition_local,rich_3518,Textualize/rich,unknown,1,2,107,fix(table): highlight columns added by add_row
+competition_local,rich_3535,Textualize/rich,unknown,2,8,31,Regex error
+competition_local,rich_3521,Textualize/rich,unknown,1,35,4,Segment.split_cells fix
+competition_local,rich_3506,Textualize/rich,unknown,1,17,9,fix split cells
+competition_local,rich_3480,Textualize/rich,unknown,1,4,7,fix infinite loop in append
+competition_local,rich_3472,Textualize/rich,unknown,1,4,8,fix for missing field in dataclass
+competition_local,rich_3454,Textualize/rich,unknown,1,2,136,Fix [BUG] @ breaks highlighting in hyperlink #3327
+competition_local,rich_3471,Textualize/rich,unknown,1,1,6,Fixed exception in append_tokens
+competition_local,rich_3470,Textualize/rich,unknown,1,2,6,Fix record and capture
+competition_local,rich_3469,Textualize/rich,unknown,1,2,5,fix superfluous space
+competition_local,rich_3052,Textualize/rich,unknown,1,34,126,Case insensitive prompt choices
+competition_local,rich_3278,Textualize/rich,unknown,1,1,165,Strip problematic private escape sequences
+competition_local,rich_2943,Textualize/rich,unknown,1,2,81,Clear hashed cache when clearing meta.
+competition_local,rich_2725,Textualize/rich,unknown,1,10,212,fix table rendering order of box elements
+competition_local,rich_3105,Textualize/rich,unknown,1,2,81,Fix #3104
+competition_local,rich_3130,Textualize/rich,unknown,1,12,147,Fix markdown table rendering issue with inline styles/links
+competition_local,rich_3043,Textualize/rich,unknown,1,2,50,Fix the HTML export template
+competition_local,rich_3067,Textualize/rich,unknown,1,2,100,Allow tilde in URL (fixes #3057)
+competition_local,rich_3006,Textualize/rich,unknown,1,2,112,Fixed issue with custom classes (fixes #2875)
+competition_local,rich_3064,Textualize/rich,unknown,1,17,6,fix for markdown table
+competition_local,rich_3063,Textualize/rich,unknown,1,4,6,Fix escaping trailing backslash
+competition_local,rich_3061,Textualize/rich,unknown,1,91,50,Extend tabs with styles
+swe_bench_verified,astropy__astropy-12907,astropy/astropy,15 min - 1 hour,1,2,158,Modeling's `separability_matrix` does not compute separability correctly for nes
+swe_bench_verified,astropy__astropy-13033,astropy/astropy,15 min - 1 hour,1,14,377,TimeSeries: misleading exception when required column check fails.
+swe_bench_verified,astropy__astropy-13236,astropy/astropy,15 min - 1 hour,1,7,323,Consider removing auto-transform of structured column into NdarrayMixin
+swe_bench_verified,astropy__astropy-13398,astropy/astropy,1-4 hours,3,215,659,A direct approach to ITRS to Observed transformations that stays within the ITRS
+swe_bench_verified,astropy__astropy-13453,astropy/astropy,15 min - 1 hour,1,2,1016,"ASCII table output to HTML does not support supplied ""formats"""
+swe_bench_verified,astropy__astropy-13579,astropy/astropy,1-4 hours,1,4,621,Inconsistent behavior of `world_to_pixel` in `SlicedLowLevelWCS` 
+swe_bench_verified,astropy__astropy-13977,astropy/astropy,15 min - 1 hour,1,95,455,Should `Quantity.__array_ufunc__()` return `NotImplemented` instead of raising `
+swe_bench_verified,astropy__astropy-14096,astropy/astropy,15 min - 1 hour,1,6,109,Subclassed SkyCoord gives misleading attribute access message
+swe_bench_verified,astropy__astropy-14182,astropy/astropy,15 min - 1 hour,1,41,189,Please support header rows in RestructuredText output
+swe_bench_verified,astropy__astropy-14309,astropy/astropy,<15 min fix,1,5,488,IndexError: tuple index out of range in identify_format (io.registry)
+swe_bench_verified,astropy__astropy-14365,astropy/astropy,15 min - 1 hour,1,4,202,ascii.qdp Table format assumes QDP commands are upper case
+swe_bench_verified,astropy__astropy-14369,astropy/astropy,1-4 hours,2,65,281,Incorrect units read from MRT (CDS format) files with astropy.table
+swe_bench_verified,astropy__astropy-14508,astropy/astropy,15 min - 1 hour,1,24,358,`io.fits.Card` may use a string representation of floats that is larger than nec
+swe_bench_verified,astropy__astropy-14539,astropy/astropy,15 min - 1 hour,1,2,183,`io.fits.FITSDiff` may sometimes report differences between identical files
+swe_bench_verified,astropy__astropy-14598,astropy/astropy,15 min - 1 hour,1,4,308,Inconsistency in double single-quote ('') management in FITS Card
+swe_bench_verified,astropy__astropy-14995,astropy/astropy,<15 min fix,1,4,357,"In v5.3, NDDataRef mask propagation fails when one of the operand does not have "
+swe_bench_verified,astropy__astropy-7166,astropy/astropy,<15 min fix,1,10,18,InheritDocstrings metaclass doesn't work for properties
+swe_bench_verified,astropy__astropy-7336,astropy/astropy,<15 min fix,1,2,200,units.quantity_input decorator fails for constructors with type hinted return va
+swe_bench_verified,astropy__astropy-7606,astropy/astropy,15 min - 1 hour,1,10,103,Unit equality comparison with None raises TypeError for UnrecognizedUnit
+swe_bench_verified,astropy__astropy-7671,astropy/astropy,15 min - 1 hour,1,9,190,minversion failures
+swe_bench_verified,astropy__astropy-8707,astropy/astropy,15 min - 1 hour,2,75,120,Header.fromstring does not accept Python 3 bytes
+swe_bench_verified,astropy__astropy-8872,astropy/astropy,15 min - 1 hour,1,11,111,float16 quantities get upgraded to float64 automatically
+swe_bench_verified,django__django-10097,django/django,<15 min fix,1,2,388,Make URLValidator reject invalid characters in the username and password
+swe_bench_verified,django__django-10554,django/django,1-4 hours,2,11,245,Union queryset with ordering breaks on ordering with derived querysets
+swe_bench_verified,django__django-10880,django/django,<15 min fix,1,2,42,Query syntax error with condition and distinct combination
+swe_bench_verified,django__django-10914,django/django,<15 min fix,1,2,151,Set default FILE_UPLOAD_PERMISSION to 0o644.
+swe_bench_verified,django__django-10973,django/django,15 min - 1 hour,1,37,51,Use subprocess.run and PGPASSWORD for client in postgres backend
+swe_bench_verified,django__django-10999,django/django,<15 min fix,1,7,56,Fix parse_duration() for some negative durations
+swe_bench_verified,django__django-11066,django/django,<15 min fix,1,2,213,RenameContentType._rename() doesn't save the content type on the correct databas
+swe_bench_verified,django__django-11087,django/django,15 min - 1 hour,1,30,717,Optimize .delete() to use only required fields.
+swe_bench_verified,django__django-11095,django/django,15 min - 1 hour,1,6,59,add ModelAdmin.get_inlines() hook to allow set inlines based on the request or m
+swe_bench_verified,django__django-11099,django/django,<15 min fix,1,4,121,UsernameValidator allows trailing newline in usernames
+swe_bench_verified,django__django-11119,django/django,<15 min fix,1,2,45,Engine.render_to_string() should honor the autoescape attribute
+swe_bench_verified,django__django-11133,django/django,<15 min fix,1,2,110,HttpResponse doesn't handle memoryview objects
+swe_bench_verified,django__django-11138,django/django,1-4 hours,4,69,437,TIME_ZONE value in DATABASES settings is not used when making dates timezone-awa
+swe_bench_verified,django__django-11141,django/django,15 min - 1 hour,1,10,119,Allow migrations directories without __init__.py files
+swe_bench_verified,django__django-11149,django/django,15 min - 1 hour,1,56,106,Admin inlines for auto-created ManyToManyFields are editable if the user only ha
+swe_bench_verified,django__django-11163,django/django,<15 min fix,1,2,59,model_to_dict() should return an empty dict for an empty list of fields.
+swe_bench_verified,django__django-11179,django/django,<15 min fix,1,1,42,delete() on instances of models without any dependencies doesn't clear PKs.
+swe_bench_verified,django__django-11206,django/django,15 min - 1 hour,1,8,91,utils.numberformat.format renders small decimals in exponential notation.
+swe_bench_verified,django__django-11211,django/django,15 min - 1 hour,1,4,112,Prefetch related is not working when used GFK for model that uses UUID field as 
+swe_bench_verified,django__django-11239,django/django,<15 min fix,1,12,117,Add support for postgresql client certificates and key to dbshell.
+swe_bench_verified,django__django-11265,django/django,15 min - 1 hour,1,11,263,Using exclude on annotated FilteredRelation doesn't work
+swe_bench_verified,django__django-11276,django/django,15 min - 1 hour,1,26,146,Use Python stdlib html.escape() to in django.utils.html.escape()
+swe_bench_verified,django__django-11292,django/django,15 min - 1 hour,1,11,63,Add --skip-checks option to management commands.
+swe_bench_verified,django__django-11299,django/django,<15 min fix,1,2,339,CheckConstraint with OR operator generates incorrect SQL on SQLite and Oracle.
+swe_bench_verified,django__django-11333,django/django,15 min - 1 hour,2,10,202,Optimization: Multiple URLResolvers may be unintentionally be constructed by cal
+swe_bench_verified,django__django-11400,django/django,1-4 hours,3,26,88,Ordering problem in admin.RelatedFieldListFilter and admin.RelatedOnlyFieldListF
+swe_bench_verified,django__django-11433,django/django,<15 min fix,1,7,82,Allow `cleaned_data` to overwrite fields' default values.
+swe_bench_verified,django__django-11451,django/django,<15 min fix,1,2,249,ModelBackend.authenticate() shouldn't make a database query when username is Non
+swe_bench_verified,django__django-11477,django/django,15 min - 1 hour,1,2,35,translate_url() creates an incorrect URL when optional named groups are missing 
+swe_bench_verified,django__django-11490,django/django,<15 min fix,1,1,44,Composed queries cannot change the list of columns with values()/values_list().
+swe_bench_verified,django__django-11532,django/django,15 min - 1 hour,5,26,250,Email messages crash on non-ASCII domain when email encoding is non-unicode.
+swe_bench_verified,django__django-11551,django/django,15 min - 1 hour,1,42,792,admin.E108 is raised on fields accessible only via instance.
+swe_bench_verified,django__django-11555,django/django,<15 min fix,1,3,115,order_by() a parent model crash when Meta.ordering contains expressions.
+swe_bench_verified,django__django-11603,django/django,<15 min fix,1,2,62,Add DISTINCT support for Avg and Sum aggregates.
+swe_bench_verified,django__django-11728,django/django,15 min - 1 hour,1,22,69,simplify_regexp() doesn't replace trailing groups.
+swe_bench_verified,django__django-11734,django/django,15 min - 1 hour,3,10,87,OuterRef in exclude() or ~Q() uses wrong model.
+swe_bench_verified,django__django-11740,django/django,15 min - 1 hour,1,5,219,Change uuid field to FK does not create dependency
+swe_bench_verified,django__django-11749,django/django,15 min - 1 hour,1,10,160,call_command fails when argument of required mutually exclusive group is passed 
+swe_bench_verified,django__django-11790,django/django,15 min - 1 hour,1,4,27,AuthenticationForm's username field doesn't set maxlength HTML attribute.
+swe_bench_verified,django__django-11815,django/django,15 min - 1 hour,1,7,244,Migrations uses value of enum object instead of its name.
+swe_bench_verified,django__django-11820,django/django,<15 min fix,1,8,40,"models.E015 is raised when Meta.ordering contains ""pk"" of a related field."
+swe_bench_verified,django__django-11848,django/django,15 min - 1 hour,1,10,102,django.utils.http.parse_http_date two digit year check is incorrect
+swe_bench_verified,django__django-11880,django/django,<15 min fix,1,1,136,Form Field’s __deepcopy__ does not (deep)copy the error messages.
+swe_bench_verified,django__django-11885,django/django,1-4 hours,2,130,199,Combine fast delete queries
+swe_bench_verified,django__django-11951,django/django,<15 min fix,1,3,66,bulk_create batch_size param overrides the compatible batch size calculation
+swe_bench_verified,django__django-11964,django/django,<15 min fix,1,8,238,The value of a TextChoices/IntegerChoices field has a differing type
+swe_bench_verified,django__django-11999,django/django,15 min - 1 hour,1,8,66,Cannot override get_FOO_display() in Django 2.2+.
+swe_bench_verified,django__django-12039,django/django,15 min - 1 hour,1,12,155,Use proper whitespace in CREATE INDEX statements
+swe_bench_verified,django__django-12050,django/django,15 min - 1 hour,1,19,52,Query.resolve_lookup_value coerces value of type list to tuple
+swe_bench_verified,django__django-12125,django/django,<15 min fix,1,2,181,makemigrations produces incorrect path for inner classes
+swe_bench_verified,django__django-12143,django/django,15 min - 1 hour,1,4,173,Possible data loss in admin changeform view when using regex special characters 
+swe_bench_verified,django__django-12155,django/django,15 min - 1 hour,2,23,119,docutils reports an error rendering view docstring when the first line is not em
+swe_bench_verified,django__django-12193,django/django,<15 min fix,1,4,104,SplitArrayField with BooleanField always has widgets checked after the first Tru
+swe_bench_verified,django__django-12209,django/django,<15 min fix,1,1,173,Change in behaviour when saving a model instance with an explcit pk value if the
+swe_bench_verified,django__django-12262,django/django,15 min - 1 hour,1,2,144,Custom template tags raise TemplateSyntaxError when keyword-only arguments with 
+swe_bench_verified,django__django-12273,django/django,15 min - 1 hour,1,3,106,Resetting primary key for a child model doesn't work.
+swe_bench_verified,django__django-12276,django/django,<15 min fix,1,6,73,FileInput shouldn't display required attribute when initial data exists.
+swe_bench_verified,django__django-12304,django/django,<15 min fix,1,1,85,Enumeration Types are not usable in templates.
+swe_bench_verified,django__django-12308,django/django,<15 min fix,1,5,69,JSONField are not properly displayed in admin when they are readonly.
+swe_bench_verified,django__django-12325,django/django,1-4 hours,2,8,86,pk setup for MTI to parent get confused by multiple OneToOne references.
+swe_bench_verified,django__django-12406,django/django,15 min - 1 hour,2,17,124,ModelForm RadioSelect widget for foreign keys should not present a blank option 
+swe_bench_verified,django__django-12419,django/django,<15 min fix,1,2,86,Add secure default SECURE_REFERRER_POLICY / Referrer-policy header
+swe_bench_verified,django__django-12663,django/django,15 min - 1 hour,1,3,228,Using SimpleLazyObject with a nested subquery annotation fails.
+swe_bench_verified,django__django-12708,django/django,1-4 hours,1,7,156,Migration crashes deleting an index_together if there is a unique_together on th
+swe_bench_verified,django__django-12713,django/django,15 min - 1 hour,1,30,30,Allow overridding widget in formfield_for_manytomany().
+swe_bench_verified,django__django-12741,django/django,<15 min fix,2,9,40,Simplify signature of `DatabaseOperations.execute_sql_flush()`
+swe_bench_verified,django__django-12754,django/django,15 min - 1 hour,1,10,117,FieldError when migrating field to new model subclass.
+swe_bench_verified,django__django-12774,django/django,15 min - 1 hour,1,12,115,Allow QuerySet.in_bulk() for fields with total UniqueConstraints.
+swe_bench_verified,django__django-12858,django/django,15 min - 1 hour,1,4,84,models.E015 is raised when ordering uses lookups that are not transforms.
+swe_bench_verified,django__django-12965,django/django,15 min - 1 hour,1,2,349,Model.objects.all().delete() subquery usage performance regression
+swe_bench_verified,django__django-13012,django/django,15 min - 1 hour,1,3,164,Constant expressions of an ExpressionWrapper object are incorrectly placed at th
+swe_bench_verified,django__django-13023,django/django,<15 min fix,1,2,81,DecimalField.to_python() raises TypeError on dict values.
+swe_bench_verified,django__django-13028,django/django,15 min - 1 hour,1,5,239,Queryset raises NotSupportedError when RHS has filterable=False attribute.
+swe_bench_verified,django__django-13033,django/django,15 min - 1 hour,1,7,437,"Self referencing foreign key doesn't correctly order by a relation ""_id"" field."
+swe_bench_verified,django__django-13089,django/django,<15 min fix,1,9,124,cache.backends.db._cull sometimes fails with 'NoneType' object is not subscripta
+swe_bench_verified,django__django-13109,django/django,<15 min fix,1,2,220,ForeignKey.validate() should validate using the base manager.
+swe_bench_verified,django__django-13112,django/django,<15 min fix,1,6,164,makemigrations crashes for ForeignKey with mixed-case app name.
+swe_bench_verified,django__django-13121,django/django,15 min - 1 hour,4,70,82,durations-only expressions doesn't work on SQLite and MySQL
+swe_bench_verified,django__django-13128,django/django,1-4 hours,1,43,36,make temporal subtraction work without ExpressionWrapper
+swe_bench_verified,django__django-13158,django/django,15 min - 1 hour,1,3,131,QuerySet.none() on combined queries returns all results.
+swe_bench_verified,django__django-13195,django/django,15 min - 1 hour,3,22,333,HttpResponse.delete_cookie() should preserve cookie's samesite.
+swe_bench_verified,django__django-13212,django/django,1-4 hours,2,44,61,Make validators include the provided value in ValidationError
+swe_bench_verified,django__django-13279,django/django,15 min - 1 hour,1,9,59,Session data cannot be decoded during the transition to Django 3.1.
+swe_bench_verified,django__django-13297,django/django,<15 min fix,1,5,159,TemplateView.get_context_data()'s kwargs returns SimpleLazyObjects that causes a
+swe_bench_verified,django__django-13315,django/django,15 min - 1 hour,1,12,47,limit_choices_to on a ForeignKey can render duplicate options in formfield
+swe_bench_verified,django__django-13343,django/django,15 min - 1 hour,1,4,170,FileField with a callable storage does not deconstruct properly
+swe_bench_verified,django__django-13344,django/django,1-4 hours,3,32,159,Coroutine passed to the first middleware's process_response() instead of HttpRes
+swe_bench_verified,django__django-13346,django/django,15 min - 1 hour,1,25,83,"On MySQL, Oracle, and SQLite, __in lookup doesn't work on key transforms."
+swe_bench_verified,django__django-13363,django/django,<15 min fix,1,4,212,Add support for tzinfo parameter to TruncDate() and TruncTime().
+swe_bench_verified,django__django-13401,django/django,15 min - 1 hour,1,26,189,Abstract model field should not be equal across models
+swe_bench_verified,django__django-13406,django/django,<15 min fix,1,2,315,Queryset with values()/values_list() crashes when recreated from a pickled query
+swe_bench_verified,django__django-13410,django/django,<15 min fix,1,11,164,Bug in posix implementation of django/core/files/locks.py
+swe_bench_verified,django__django-13417,django/django,<15 min fix,1,7,134,QuerySet.ordered property is incorrect for GROUP BY queries on models with Meta.
+swe_bench_verified,django__django-13449,django/django,1-4 hours,1,12,535,Lag() with DecimalField crashes on SQLite.
+swe_bench_verified,django__django-13512,django/django,<15 min fix,2,5,60,Admin doesn't display properly unicode chars in JSONFields.
+swe_bench_verified,django__django-13513,django/django,15 min - 1 hour,1,44,120,debug error view doesn't respect exc.__suppress_context__ (PEP 415)
+swe_bench_verified,django__django-13516,django/django,15 min - 1 hour,1,4,83,flush() on self.stdout/stderr management commands doesn't work.
+swe_bench_verified,django__django-13551,django/django,<15 min fix,1,10,88,Changing user's email could invalidate password reset tokens
+swe_bench_verified,django__django-13568,django/django,15 min - 1 hour,1,5,97,Skip auth.E003 system check for USERNAME_FIELD with total UniqueConstraints.
+swe_bench_verified,django__django-13569,django/django,15 min - 1 hour,1,3,245,order_by('?') unexpectedly breaking queryset aggregation
+swe_bench_verified,django__django-13590,django/django,15 min - 1 hour,1,6,132,Upgrading 2.2>3.0 causes named tuples used as arguments to __range to error.
+swe_bench_verified,django__django-13658,django/django,15 min - 1 hour,1,7,153,ManagementUtility instantiates CommandParser without passing already-computed pr
+swe_bench_verified,django__django-13670,django/django,15 min - 1 hour,1,4,109,dateformat.y() doesn't support years < 1000.
+swe_bench_verified,django__django-13741,django/django,<15 min fix,1,15,144,Set disabled prop on ReadOnlyPasswordHashField
+swe_bench_verified,django__django-13786,django/django,15 min - 1 hour,1,6,92,squashmigrations does not unset model options when optimizing CreateModel and Al
+swe_bench_verified,django__django-13794,django/django,<15 min fix,1,6,50,add filter is unable to concatenate strings with lazy string
+swe_bench_verified,django__django-13807,django/django,<15 min fix,1,11,161,loaddata crashes on SQLite when table names are SQL keywords.
+swe_bench_verified,django__django-13809,django/django,15 min - 1 hour,1,9,49,Add --skip-checks option to the runserver command.
+swe_bench_verified,django__django-13810,django/django,15 min - 1 hour,1,6,331,MiddlewareNotUsed leaves undesired side effects when loading middleware in ASGI 
+swe_bench_verified,django__django-13820,django/django,15 min - 1 hour,1,14,318,Permit migrations in non-namespace packages that don't have __file__
+swe_bench_verified,django__django-13821,django/django,<15 min fix,1,6,84,Drop support for SQLite < 3.9.0
+swe_bench_verified,django__django-13837,django/django,1-4 hours,1,10,251,Allow autoreloading of `python -m pkg_other_than_django runserver`
+swe_bench_verified,django__django-13925,django/django,15 min - 1 hour,1,5,468,models.W042 is raised on inherited manually specified primary key.
+swe_bench_verified,django__django-13933,django/django,<15 min fix,1,6,158,ModelChoiceField does not provide value of invalid choice when raising Validatio
+swe_bench_verified,django__django-13964,django/django,15 min - 1 hour,1,2,243,Saving parent object after setting on child leads to data loss for parents with 
+swe_bench_verified,django__django-14007,django/django,1-4 hours,1,21,165,Database converters (from_db_value) not called for returning_fields on insert
+swe_bench_verified,django__django-14011,django/django,1-4 hours,2,24,263,LiveServerTestCase's ThreadedWSGIServer doesn't close database connections after
+swe_bench_verified,django__django-14017,django/django,15 min - 1 hour,1,2,136,Q(...) & Exists(...) raises a TypeError
+swe_bench_verified,django__django-14034,django/django,15 min - 1 hour,1,14,159,MultiValueField ignores a required value of a sub field
+swe_bench_verified,django__django-14053,django/django,15 min - 1 hour,1,19,372,HashedFilesMixin's post_process() yields multiple times for the same file
+swe_bench_verified,django__django-14089,django/django,<15 min fix,1,3,46,Allow calling reversed() on an OrderedSet
+swe_bench_verified,django__django-14122,django/django,15 min - 1 hour,1,11,62,Meta.ordering fields must not be included in GROUP BY clause
+swe_bench_verified,django__django-14140,django/django,15 min - 1 hour,1,12,141,Combining Q() objects with boolean expressions crashes.
+swe_bench_verified,django__django-14155,django/django,15 min - 1 hour,1,13,76,ResolverMatch.__repr__() doesn't handle functools.partial() nicely.
+swe_bench_verified,django__django-14170,django/django,15 min - 1 hour,2,38,195,"Query optimization in YearLookup breaks filtering by ""__iso_year"""
+swe_bench_verified,django__django-14238,django/django,15 min - 1 hour,1,2,207,DEFAULT_AUTO_FIELD subclass check fails for subclasses of BigAutoField and Small
+swe_bench_verified,django__django-14311,django/django,15 min - 1 hour,1,9,79,Allow autoreloading of `python -m custom_module runserver`
+swe_bench_verified,django__django-14315,django/django,<15 min fix,2,5,45,database client runshell doesn't respect os.environ values in some cases
+swe_bench_verified,django__django-14349,django/django,15 min - 1 hour,1,3,218,URLValidator tests failing on Python versions patched for bpo-43882
+swe_bench_verified,django__django-14351,django/django,15 min - 1 hour,1,9,698,Q object __or__ appears to get all dunder related's default columns and queryset
+swe_bench_verified,django__django-14373,django/django,<15 min fix,1,4,32,DateFormat.Y() is not zero-padded.
+swe_bench_verified,django__django-14376,django/django,<15 min fix,2,13,79,"MySQL backend uses deprecated ""db"" and ""passwd"" kwargs."
+swe_bench_verified,django__django-14404,django/django,<15 min fix,1,5,34,catch_all_view() does not support FORCE_SCRIPT_NAME.
+swe_bench_verified,django__django-14434,django/django,15 min - 1 hour,1,8,29,Statement created by _create_unique_sql makes references_column always false
+swe_bench_verified,django__django-14493,django/django,<15 min fix,1,1,121,ManifestStaticFilesStorage crashes with max_post_process_passes = 0.
+swe_bench_verified,django__django-14500,django/django,15 min - 1 hour,1,5,40,Squashed migration is not marked as unapplied
+swe_bench_verified,django__django-14534,django/django,<15 min fix,1,2,194,BoundWidget.id_for_label ignores id set by ChoiceWidget.options
+swe_bench_verified,django__django-14539,django/django,<15 min fix,1,5,36,urlize() does not handle html escaped string and trailing punctuation correctly
+swe_bench_verified,django__django-14559,django/django,15 min - 1 hour,1,6,54,Include number of rows matched in bulk_update() return value
+swe_bench_verified,django__django-14580,django/django,<15 min fix,1,2,183,Missing import statement in generated migration (NameError: name 'models' is not
+swe_bench_verified,django__django-14608,django/django,<15 min fix,1,7,100,Add `nonform` CSS class for non form errors in FormSets
+swe_bench_verified,django__django-14631,django/django,1-4 hours,2,65,207,BaseForm's _clean_fields() and changed_data should access values via BoundField
+swe_bench_verified,django__django-14672,django/django,15 min - 1 hour,1,2,520,Missing call `make_hashable` on `through_fields` in `ManyToManyRel`
+swe_bench_verified,django__django-14725,django/django,15 min - 1 hour,1,13,66,Provide a way for model formsets to disallow new object creation
+swe_bench_verified,django__django-14752,django/django,<15 min fix,1,12,295,Refactor AutocompleteJsonView to support extra fields in autocomplete response
+swe_bench_verified,django__django-14765,django/django,<15 min fix,1,7,92,ProjectState.__init__() can assume its real_apps argument is a set
+swe_bench_verified,django__django-14771,django/django,15 min - 1 hour,1,5,124,Auto-reloader should pass -X options (for cpython implementation)
+swe_bench_verified,django__django-14787,django/django,<15 min fix,1,2,90,method_decorator() should preserve wrapper assignments
+swe_bench_verified,django__django-14792,django/django,<15 min fix,1,7,204,Reverse time zone conversion in Trunc()/Extract() database functions.
+swe_bench_verified,django__django-14855,django/django,<15 min fix,1,6,146,Wrong URL generated by get_admin_url for readonly field in custom Admin Site
+swe_bench_verified,django__django-14915,django/django,<15 min fix,1,3,125,ModelChoiceIteratorValue is not hashable.
+swe_bench_verified,django__django-14999,django/django,<15 min fix,1,11,41,RenameModel with db_table should be a noop.
+swe_bench_verified,django__django-15022,django/django,15 min - 1 hour,1,4,139,Unnecessary joins in admin changelist query
+swe_bench_verified,django__django-15037,django/django,15 min - 1 hour,1,8,86,Foreign key to a specific field is not handled in inspectdb
+swe_bench_verified,django__django-15098,django/django,15 min - 1 hour,1,2,330,Internationalisation didn't support language locale containing both script and r
+swe_bench_verified,django__django-15103,django/django,15 min - 1 hour,2,17,69,Make the element_id argument of json_script optional
+swe_bench_verified,django__django-15104,django/django,<15 min fix,1,2,455,KeyError with migration autodetector and FK field with hardcoded reference
+swe_bench_verified,django__django-15127,django/django,<15 min fix,1,11,38,LEVEL_TAGS not updated when using @override_settings
+swe_bench_verified,django__django-15128,django/django,1-4 hours,1,28,360,Query.change_aliases raises an AssertionError
+swe_bench_verified,django__django-15161,django/django,15 min - 1 hour,1,6,68,Use simplified paths for deconstruct of expressions
+swe_bench_verified,django__django-15252,django/django,15 min - 1 hour,1,8,243,MigrationRecorder does not obey db_router allow_migrate rules
+swe_bench_verified,django__django-15268,django/django,1-4 hours,1,13,124,Optimize multiple AlterFooTogether operations into one
+swe_bench_verified,django__django-15277,django/django,<15 min fix,1,3,396,Micro-optimisation for Value._resolve_output_field (by modifying CharField.__ini
+swe_bench_verified,django__django-15278,django/django,15 min - 1 hour,1,13,112,Adding nullable OneToOneField crashes on SQLite.
+swe_bench_verified,django__django-15280,django/django,15 min - 1 hour,1,5,293,"Deferred fields incorrect when following prefetches back to the ""parent"" object"
+swe_bench_verified,django__django-15315,django/django,<15 min fix,1,6,136,Model Field.__hash__() should be immutable.
+swe_bench_verified,django__django-15368,django/django,<15 min fix,1,4,153,bulk_update() does not work with plain F('...') expressions.
+swe_bench_verified,django__django-15375,django/django,15 min - 1 hour,1,4,178,aggregate() with 'default' after annotate() crashes.
+swe_bench_verified,django__django-15380,django/django,<15 min fix,1,2,143,Migration autodetector crashes when renaming a model and field.
+swe_bench_verified,django__django-15382,django/django,15 min - 1 hour,1,19,51,filter on exists-subquery with empty queryset removes whole WHERE block
+swe_bench_verified,django__django-15467,django/django,<15 min fix,1,4,84,ModelAdmin with defined radio_fields override empty_label
+swe_bench_verified,django__django-15499,django/django,<15 min fix,1,13,30,Optimize CreateModel + AlterModelManagers to CreateModel
+swe_bench_verified,django__django-15503,django/django,1-4 hours,1,26,189,"has_key, has_keys, and has_any_keys JSONField() lookups don't handle numeric key"
+swe_bench_verified,django__django-15525,django/django,15 min - 1 hour,1,4,366,loaddata fails on non-default database when natural keys uses foreign keys.
+swe_bench_verified,django__django-15554,django/django,15 min - 1 hour,1,47,160,Using multiple FilteredRelation with different filters but for same relation is 
+swe_bench_verified,django__django-15561,django/django,15 min - 1 hour,2,35,57,AlterField operation should be noop when adding/changing choices on SQLite.
+swe_bench_verified,django__django-15563,django/django,15 min - 1 hour,2,25,175,Wrong behavior on queryset update when multiple inheritance
+swe_bench_verified,django__django-15569,django/django,<15 min fix,1,1,56,RegisterLookupMixin._unregister_lookup() should clear the lookup cache.
+swe_bench_verified,django__django-15572,django/django,<15 min fix,1,4,143,Django 3.2.4+ autoreload breaks on empty string in TEMPLATES DIRS.
+swe_bench_verified,django__django-15629,django/django,1-4 hours,4,42,247,Errors with db_collation – no propagation to foreignkeys
+swe_bench_verified,django__django-15695,django/django,15 min - 1 hour,1,3,94,RenameIndex() crashes when unnamed index is moving backward and forward.
+swe_bench_verified,django__django-15731,django/django,15 min - 1 hour,1,4,147,inspect.signature() returns incorrect signature on manager methods.
+swe_bench_verified,django__django-15732,django/django,15 min - 1 hour,1,32,85,Cannot drop unique_together constraint on a single field with its own unique=Tru
+swe_bench_verified,django__django-15741,django/django,<15 min fix,1,1,42,django.utils.formats.get_format should allow lazy parameter
+swe_bench_verified,django__django-15814,django/django,15 min - 1 hour,1,1,199,QuerySet.only() after select_related() crash on proxy models.
+swe_bench_verified,django__django-15851,django/django,<15 min fix,1,2,97,dbshell additional parameters should be passed before dbname on PostgreSQL.
+swe_bench_verified,django__django-15863,django/django,<15 min fix,1,2,94,Filter floatformat drops precision in decimal numbers
+swe_bench_verified,django__django-15916,django/django,15 min - 1 hour,1,13,233,Allow ModelForm meta to specify formfield_callback.
+swe_bench_verified,django__django-15930,django/django,<15 min fix,1,5,89,Case() crashes with ~Q(pk__in=[]).
+swe_bench_verified,django__django-15957,django/django,1-4 hours,1,33,129,Prefetch objects don't work with slices
+swe_bench_verified,django__django-15973,django/django,15 min - 1 hour,1,2,412,"Defining the ""through"" model in a many-to-many field in another app causes ""Attr"
+swe_bench_verified,django__django-15987,django/django,<15 min fix,1,2,24,Fixture dirs duplicates undetected if dir is Path instance
+swe_bench_verified,django__django-16032,django/django,15 min - 1 hour,2,11,77,__in doesn't clear selected fields on the RHS when QuerySet.alias() is used afte
+swe_bench_verified,django__django-16082,django/django,15 min - 1 hour,1,1,48,Resolve output_field when combining numeric expressions with MOD operator.
+swe_bench_verified,django__django-16100,django/django,<15 min fix,1,20,42,Add transaction handling to Changelist list_editable processing.
+swe_bench_verified,django__django-16116,django/django,<15 min fix,1,9,100,makemigrations --check generating migrations is inconsistent with other uses of 
+swe_bench_verified,django__django-16136,django/django,15 min - 1 hour,1,11,204,object HttpResponseNotAllowed can't be used in 'await' expression
+swe_bench_verified,django__django-16139,django/django,<15 min fix,1,4,175,Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken
+swe_bench_verified,django__django-16145,django/django,<15 min fix,1,9,78,"`runserver 0`'s ""Starting development server at <address>"" doesn't work"
+swe_bench_verified,django__django-16255,django/django,<15 min fix,1,2,143,Sitemaps without items raise ValueError on callable lastmod.
+swe_bench_verified,django__django-16256,django/django,15 min - 1 hour,2,55,189,"acreate(), aget_or_create(), and aupdate_or_create() doesn't work as intended on"
+swe_bench_verified,django__django-16263,django/django,1-4 hours,4,93,89,Strip unused annotations from count queries
+swe_bench_verified,django__django-16315,django/django,15 min - 1 hour,2,13,150,QuerySet.bulk_create() crashes on mixed case columns in unique_fields/update_fie
+swe_bench_verified,django__django-16333,django/django,<15 min fix,1,2,65,UserCreationForm should save data from ManyToMany form fields
+swe_bench_verified,django__django-16429,django/django,<15 min fix,1,1,107,timesince() raises TypeError with USE_TZ=True and >1 month interval.
+swe_bench_verified,django__django-16454,django/django,15 min - 1 hour,1,10,216,Management command subparsers don’t retain error formatting
+swe_bench_verified,django__django-16485,django/django,15 min - 1 hour,1,2,27,"floatformat() crashes on ""0.00""."
+swe_bench_verified,django__django-16493,django/django,15 min - 1 hour,1,5,144,Callable storage on FileField fails to deconstruct when it returns default_stora
+swe_bench_verified,django__django-16502,django/django,15 min - 1 hour,1,27,216,After #26052 runserver returns response body for HTTP HEAD requests
+swe_bench_verified,django__django-16527,django/django,15 min - 1 hour,1,2,61,"""show_save_as_new"" in admin can add without this permission"
+swe_bench_verified,django__django-16560,django/django,1-4 hours,2,85,120,Allow to customize the code attribute of ValidationError raised by BaseConstrain
+swe_bench_verified,django__django-16569,django/django,<15 min fix,1,4,196,Formsets' add_fields() method fails in some circumstances if the argument index 
+swe_bench_verified,django__django-16595,django/django,<15 min fix,1,6,142,Migration optimizer does not reduce multiple AlterField
+swe_bench_verified,django__django-16612,django/django,15 min - 1 hour,1,4,62,AdminSite.catch_all_view() drops query string in redirects
+swe_bench_verified,django__django-16631,django/django,1-4 hours,2,33,130,SECRET_KEY_FALLBACKS is not used for sessions
+swe_bench_verified,django__django-16642,django/django,<15 min fix,1,2,35,"Improper guessing of Mime Type for ""br"" and ""Z"" file types"
+swe_bench_verified,django__django-16661,django/django,15 min - 1 hour,1,10,137,ModelAdmin.lookup_allowed() incorrectly raises DisallowedModelAdminLookup lookup
+swe_bench_verified,django__django-16662,django/django,15 min - 1 hour,1,5,107,Migration import ordering violates coding style and isort defaults
+swe_bench_verified,django__django-16667,django/django,15 min - 1 hour,1,2,209,SelectDateWidget can crash with OverflowError.
+swe_bench_verified,django__django-16801,django/django,<15 min fix,1,9,116,ImageField unnecessarily adds a post_init signal handler to the model
+swe_bench_verified,django__django-16819,django/django,15 min - 1 hour,1,5,14,Reduce Add/RemoveIndex migration operations.
+swe_bench_verified,django__django-16877,django/django,15 min - 1 hour,1,10,67,New template filter `escapeseq`
+swe_bench_verified,django__django-16899,django/django,<15 min fix,1,5,117,ModelAdmin: Error message for readonly_fields's check does not include the field
+swe_bench_verified,django__django-16901,django/django,15 min - 1 hour,1,7,149,"On databases lacking XOR, Q(…) ^ Q(…) ^ Q(…) wrongly interpreted as exactly-one "
+swe_bench_verified,django__django-16938,django/django,15 min - 1 hour,2,8,318,Serialization of m2m relation fails with custom manager using select_related
+swe_bench_verified,django__django-16950,django/django,15 min - 1 hour,1,8,196,Django Admin with Inlines not using UUIDField default value
+swe_bench_verified,django__django-17029,django/django,<15 min fix,1,1,95,Apps.clear_cache() does not clear get_swappable_settings_name cache.
+swe_bench_verified,django__django-17084,django/django,15 min - 1 hour,1,6,71,Cannot use aggregate over window functions since 4.2
+swe_bench_verified,django__django-17087,django/django,<15 min fix,1,2,100,Class methods from nested classes cannot be used as Field.default.
+swe_bench_verified,django__django-7530,django/django,15 min - 1 hour,1,2,64,makemigrations router.allow_migrate() calls for consistency checks use incorrect
+swe_bench_verified,django__django-9296,django/django,<15 min fix,1,4,63,Paginator just implement the __iter__ function
+swe_bench_verified,matplotlib__matplotlib-13989,matplotlib/matplotlib,<15 min fix,1,2,226,hist() no longer respects range=... when density=True
+swe_bench_verified,matplotlib__matplotlib-14623,matplotlib/matplotlib,15 min - 1 hour,3,19,126,Inverting an axis using its limits does not work for log scale
+swe_bench_verified,matplotlib__matplotlib-20488,matplotlib/matplotlib,15 min - 1 hour,1,6,248,test_huge_range_log is failing...
+swe_bench_verified,matplotlib__matplotlib-20676,matplotlib/matplotlib,<15 min fix,1,7,221,interactive SpanSelector incorrectly forces axes limits to include 0
+swe_bench_verified,matplotlib__matplotlib-20826,matplotlib/matplotlib,15 min - 1 hour,1,9,328,"ax.clear() adds extra ticks, un-hides shared-axis tick labels"
+swe_bench_verified,matplotlib__matplotlib-20859,matplotlib/matplotlib,<15 min fix,1,8,343,Adding a legend to a `SubFigure` doesn't work
+swe_bench_verified,matplotlib__matplotlib-21568,matplotlib/matplotlib,15 min - 1 hour,1,7,150,[Bug]: Datetime axis with usetex is unclear
+swe_bench_verified,matplotlib__matplotlib-22719,matplotlib/matplotlib,<15 min fix,1,4,902,[Bug]: Confusing deprecation warning when empty data passed to axis with categor
+swe_bench_verified,matplotlib__matplotlib-22865,matplotlib/matplotlib,15 min - 1 hour,1,8,158,[Bug]: Colorbar with drawedges=True and extend='both' does not draw edges at ext
+swe_bench_verified,matplotlib__matplotlib-22871,matplotlib/matplotlib,15 min - 1 hour,1,6,166,[Bug]: ConciseDateFormatter not showing year anywhere when plotting <12 months
+swe_bench_verified,matplotlib__matplotlib-23299,matplotlib/matplotlib,15 min - 1 hour,1,5,198,[Bug]: get_backend() clears figures from Gcf.figs if they were created under rc_
+swe_bench_verified,matplotlib__matplotlib-23314,matplotlib/matplotlib,15 min - 1 hour,1,2,124,[Bug]: set_visible() not working for 3d projection 
+swe_bench_verified,matplotlib__matplotlib-23412,matplotlib/matplotlib,15 min - 1 hour,1,5,230,[Bug]: offset dash linestyle has no effect in patch objects
+swe_bench_verified,matplotlib__matplotlib-23476,matplotlib/matplotlib,<15 min fix,1,3,352,[Bug]: DPI of a figure is doubled after unpickling on M1 Mac
+swe_bench_verified,matplotlib__matplotlib-24026,matplotlib/matplotlib,15 min - 1 hour,1,13,204,stackplot should not change Axes cycler
+swe_bench_verified,matplotlib__matplotlib-24149,matplotlib/matplotlib,<15 min fix,1,8,361,[Bug]: ax.bar raises for all-nan data on matplotlib 3.6.1 
+swe_bench_verified,matplotlib__matplotlib-24177,matplotlib/matplotlib,<15 min fix,1,2,238,[Bug]: ax.hist density not auto-scaled when using histtype='step'
+swe_bench_verified,matplotlib__matplotlib-24570,matplotlib/matplotlib,<15 min fix,1,4,136,[Bug]: `align` in `HPacker` is reversed
+swe_bench_verified,matplotlib__matplotlib-24627,matplotlib/matplotlib,15 min - 1 hour,1,4,59,"cla(), clf() should unset the `.axes` and `.figure` attributes of deparented art"
+swe_bench_verified,matplotlib__matplotlib-24637,matplotlib/matplotlib,15 min - 1 hour,1,2,239,AnnotationBbox gid not passed to renderer
+swe_bench_verified,matplotlib__matplotlib-24870,matplotlib/matplotlib,15 min - 1 hour,2,33,165,[ENH]: Auto-detect bool arrays passed to contour()?
+swe_bench_verified,matplotlib__matplotlib-24970,matplotlib/matplotlib,15 min - 1 hour,1,21,207,[Bug]: NumPy 1.24 deprecation warnings
+swe_bench_verified,matplotlib__matplotlib-25122,matplotlib/matplotlib,<15 min fix,1,8,106,[Bug]: Windows correction is not correct in `mlab._spectral_helper`
+swe_bench_verified,matplotlib__matplotlib-25287,matplotlib/matplotlib,<15 min fix,1,15,166,[Bug]: offsetText is colored based on tick.color instead of tick.labelcolor
+swe_bench_verified,matplotlib__matplotlib-25311,matplotlib/matplotlib,<15 min fix,1,4,101,[Bug]: Unable to pickle figure with draggable legend
+swe_bench_verified,matplotlib__matplotlib-25332,matplotlib/matplotlib,<15 min fix,1,13,105,[Bug]: Unable to pickle figure with aligned labels
+swe_bench_verified,matplotlib__matplotlib-25479,matplotlib/matplotlib,<15 min fix,2,7,583,Confusing (broken?) colormap name handling
+swe_bench_verified,matplotlib__matplotlib-25775,matplotlib/matplotlib,15 min - 1 hour,3,39,98,[ENH]: Add get/set_antialiased to Text objects
+swe_bench_verified,matplotlib__matplotlib-25960,matplotlib/matplotlib,15 min - 1 hour,1,18,88,[Bug]: wspace and hspace in subfigures not working
+swe_bench_verified,matplotlib__matplotlib-26113,matplotlib/matplotlib,<15 min fix,1,2,1202,"Inconsistent behavior of hexbins mincnt parameter, depending on C parameter"
+swe_bench_verified,matplotlib__matplotlib-26208,matplotlib/matplotlib,<15 min fix,1,2,277,[Bug]: dataLims get replaced by inf for charts with twinx if ax1 is a stackplot
+swe_bench_verified,matplotlib__matplotlib-26291,matplotlib/matplotlib,15 min - 1 hour,1,2,347,[Bug]: Error while creating inset axes using `mpl_toolkits.axes_grid1.inset_loca
+swe_bench_verified,matplotlib__matplotlib-26342,matplotlib/matplotlib,15 min - 1 hour,1,7,58,[ENH]: ContourSet.set_paths
+swe_bench_verified,matplotlib__matplotlib-26466,matplotlib/matplotlib,15 min - 1 hour,1,20,177,Updating an array passed as the xy parameter to annotate updates the anottation
+swe_bench_verified,mwaskom__seaborn-3069,mwaskom/seaborn,15 min - 1 hour,1,15,210,Nominal scale should be drawn the same way as categorical scales
+swe_bench_verified,mwaskom__seaborn-3187,mwaskom/seaborn,15 min - 1 hour,2,12,155,Wrong legend values of large ranges
+swe_bench_verified,pallets__flask-5014,pallets/flask,<15 min fix,1,3,35,Require a non-empty name for Blueprints
+swe_bench_verified,psf__requests-1142,psf/requests,<15 min fix,1,3,58,requests.get is ALWAYS sending content length
+swe_bench_verified,psf__requests-1724,psf/requests,<15 min fix,1,5,648,Unicode method names cause UnicodeDecodeError for some requests in Python 2.7.2
+swe_bench_verified,psf__requests-1766,psf/requests,<15 min fix,1,4,122,quote qop options in Digest Auth
+swe_bench_verified,psf__requests-1921,psf/requests,<15 min fix,1,2,89,Removing a default header of a session
+swe_bench_verified,psf__requests-2317,psf/requests,<15 min fix,1,4,131,method = builtin_str(method) problem
+swe_bench_verified,psf__requests-2931,psf/requests,15 min - 1 hour,1,5,26,Request with binary payload fails due to calling to_native_string
+swe_bench_verified,psf__requests-5414,psf/requests,<15 min fix,1,2,162,Getting http://.example.com raises UnicodeError
+swe_bench_verified,psf__requests-6028,psf/requests,15 min - 1 hour,1,4,151,Proxy authentication bug
+swe_bench_verified,pydata__xarray-2905,pydata/xarray,15 min - 1 hour,1,3,256,Variable.__setitem__ coercing types on objects with a values property
+swe_bench_verified,pydata__xarray-3095,pydata/xarray,15 min - 1 hour,2,49,187,REGRESSION: copy(deep=True) casts unicode indices to object
+swe_bench_verified,pydata__xarray-3151,pydata/xarray,15 min - 1 hour,1,15,294,xr.combine_by_coords raises ValueError if identical coordinates are non-monotoni
+swe_bench_verified,pydata__xarray-3305,pydata/xarray,15 min - 1 hour,2,22,176,DataArray.quantile does not honor `keep_attrs`
+swe_bench_verified,pydata__xarray-3677,pydata/xarray,15 min - 1 hour,1,1,147,Merging dataArray into dataset using dataset method fails
+swe_bench_verified,pydata__xarray-3993,pydata/xarray,1-4 hours,2,49,132,"DataArray.integrate has a 'dim' arg, but Dataset.integrate has a 'coord' arg"
+swe_bench_verified,pydata__xarray-4075,pydata/xarray,<15 min fix,1,9,263,[bug] when passing boolean weights to weighted mean
+swe_bench_verified,pydata__xarray-4094,pydata/xarray,<15 min fix,1,2,197,to_unstacked_dataset broken for single-dim variables
+swe_bench_verified,pydata__xarray-4356,pydata/xarray,<15 min fix,1,6,84,sum: min_count is not available for reduction with more than one dimensions
+swe_bench_verified,pydata__xarray-4629,pydata/xarray,<15 min fix,1,2,342,merge(combine_attrs='override') does not copy attrs but instead references attrs
+swe_bench_verified,pydata__xarray-4687,pydata/xarray,15 min - 1 hour,1,13,509,xr.where not preserving attributes
+swe_bench_verified,pydata__xarray-4695,pydata/xarray,15 min - 1 hour,1,2,432,"Naming a dimension ""method"" throws error when calling "".loc"""
+swe_bench_verified,pydata__xarray-4966,pydata/xarray,15 min - 1 hour,1,8,498,Handling of signed bytes from OPeNDAP via pydap
+swe_bench_verified,pydata__xarray-6461,pydata/xarray,<15 min fix,1,3,140,xr.where with scalar as second argument fails with keep_attrs=True
+swe_bench_verified,pydata__xarray-6599,pydata/xarray,15 min - 1 hour,1,6,445,`polyval` with timedelta64 coordinates produces wrong results
+swe_bench_verified,pydata__xarray-6721,pydata/xarray,15 min - 1 hour,1,2,830,Accessing chunks on zarr backed xarray seems to load entire array into memory
+swe_bench_verified,pydata__xarray-6744,pydata/xarray,15 min - 1 hour,1,17,208,"""center"" kwarg ignored when manually iterating over DataArrayRolling"
+swe_bench_verified,pydata__xarray-6938,pydata/xarray,15 min - 1 hour,2,24,382,`.swap_dims()` can modify original object
+swe_bench_verified,pydata__xarray-6992,pydata/xarray,>4 hours,2,123,208,index refactor: more `_coord_names` than `_variables` on Dataset
+swe_bench_verified,pydata__xarray-7229,pydata/xarray,15 min - 1 hour,1,29,361,"`xr.where(..., keep_attrs=True)` overwrites coordinate attributes"
+swe_bench_verified,pydata__xarray-7233,pydata/xarray,15 min - 1 hour,1,5,261,ds.Coarsen.construct demotes non-dimensional coordinates to variables
+swe_bench_verified,pydata__xarray-7393,pydata/xarray,15 min - 1 hour,1,6,300,stack casts int32 dtype coordinate to int64
+swe_bench_verified,pylint-dev__pylint-4551,pylint-dev/pylint,1-4 hours,4,126,100,Use Python type hints for UML generation
+swe_bench_verified,pylint-dev__pylint-4604,pylint-dev/pylint,15 min - 1 hour,2,6,98,unused-import false positive for a module used in a type comment
+swe_bench_verified,pylint-dev__pylint-4661,pylint-dev/pylint,15 min - 1 hour,2,18,133,Make pylint XDG Base Directory Specification compliant
+swe_bench_verified,pylint-dev__pylint-4970,pylint-dev/pylint,<15 min fix,1,2,91,Setting `min-similarity-lines` to `0` should stop pylint from checking duplicate
+swe_bench_verified,pylint-dev__pylint-6386,pylint-dev/pylint,15 min - 1 hour,4,15,98,Argument expected for short verbose option
+swe_bench_verified,pylint-dev__pylint-6528,pylint-dev/pylint,15 min - 1 hour,2,35,270,Pylint does not respect ignores in `--recursive=y` mode
+swe_bench_verified,pylint-dev__pylint-6903,pylint-dev/pylint,<15 min fix,1,7,305,Running pylint in Kubernetes Pod with --jobs=0 fails
+swe_bench_verified,pylint-dev__pylint-7080,pylint-dev/pylint,15 min - 1 hour,1,1,1892,`--recursive=y` ignores `ignore-paths`
+swe_bench_verified,pylint-dev__pylint-7277,pylint-dev/pylint,<15 min fix,1,5,143,`pylint` removes first item from `sys.path` when running from `runpy`.
+swe_bench_verified,pylint-dev__pylint-8898,pylint-dev/pylint,1-4 hours,3,32,341,bad-names-rgxs mangles regular expressions with commas
+swe_bench_verified,pytest-dev__pytest-10051,pytest-dev/pytest,15 min - 1 hour,1,7,134,caplog.get_records and caplog.clear conflict
+swe_bench_verified,pytest-dev__pytest-10081,pytest-dev/pytest,<15 min fix,1,5,283,unittest.TestCase.tearDown executed for classes marked with `unittest.skip` when
+swe_bench_verified,pytest-dev__pytest-10356,pytest-dev/pytest,1-4 hours,1,37,745,Consider MRO when obtaining marks for classes
+swe_bench_verified,pytest-dev__pytest-5262,pytest-dev/pytest,<15 min fix,1,4,479,_pytest.capture.EncodedFile mode should not include `b` (binary)
+swe_bench_verified,pytest-dev__pytest-5631,pytest-dev/pytest,15 min - 1 hour,1,19,202,ValueError when collecting tests that patch an array 
+swe_bench_verified,pytest-dev__pytest-5787,pytest-dev/pytest,1-4 hours,1,232,310,exception serialization should include chained exceptions
+swe_bench_verified,pytest-dev__pytest-5809,pytest-dev/pytest,<15 min fix,1,6,122,"Lexer ""python3"" in --pastebin feature causes HTTP errors"
+swe_bench_verified,pytest-dev__pytest-5840,pytest-dev/pytest,15 min - 1 hour,2,27,62,5.1.2 ImportError while loading conftest (windows import folder casing issues)
+swe_bench_verified,pytest-dev__pytest-6197,pytest-dev/pytest,1-4 hours,1,24,226,Regression in 5.2.3: pytest tries to collect random __init__.py files
+swe_bench_verified,pytest-dev__pytest-6202,pytest-dev/pytest,<15 min fix,1,3,148,'.['  replaced with '[' in the headline shown of the test report
+swe_bench_verified,pytest-dev__pytest-7205,pytest-dev/pytest,<15 min fix,1,3,393,BytesWarning when using --setup-show with bytes parameter
+swe_bench_verified,pytest-dev__pytest-7236,pytest-dev/pytest,15 min - 1 hour,1,11,241,unittest.TestCase.tearDown executed on skipped tests when running --pdb
+swe_bench_verified,pytest-dev__pytest-7324,pytest-dev/pytest,15 min - 1 hour,1,10,42,Pytest crashes the interpreter on debug build for 3.8+
+swe_bench_verified,pytest-dev__pytest-7432,pytest-dev/pytest,<15 min fix,1,3,99,skipping: --runxfail breaks pytest.mark.skip location reporting
+swe_bench_verified,pytest-dev__pytest-7490,pytest-dev/pytest,15 min - 1 hour,1,21,826,Pytest 6: Dynamically adding xfail marker in test no longer ignores failure
+swe_bench_verified,pytest-dev__pytest-7521,pytest-dev/pytest,<15 min fix,1,1,356,pytest 6.0.0rc1: capfd.readouterr() converts \r to \n
+swe_bench_verified,pytest-dev__pytest-7571,pytest-dev/pytest,15 min - 1 hour,1,4,56,caplog fixture doesn't restore log level after test
+swe_bench_verified,pytest-dev__pytest-7982,pytest-dev/pytest,<15 min fix,1,2,71,Symlinked directories not collected since pytest 6.1.0
+swe_bench_verified,pytest-dev__pytest-8399,pytest-dev/pytest,15 min - 1 hour,2,10,130,"Starting v6.2.0, unittest setUpClass fixtures are no longer ""private"""
+swe_bench_verified,scikit-learn__scikit-learn-10297,scikit-learn/scikit-learn,15 min - 1 hour,1,34,182,linear_model.RidgeClassifierCV's Parameter store_cv_values issue
+swe_bench_verified,scikit-learn__scikit-learn-10844,scikit-learn/scikit-learn,15 min - 1 hour,1,5,284,fowlkes_mallows_score returns RuntimeWarning when variables get too big
+swe_bench_verified,scikit-learn__scikit-learn-10908,scikit-learn/scikit-learn,15 min - 1 hour,1,3,250,CountVectorizer's get_feature_names raise not NotFittedError when the vocabulary
+swe_bench_verified,scikit-learn__scikit-learn-11310,scikit-learn/scikit-learn,<15 min fix,1,14,162,Retrieving time to refit the estimator in BaseSearchCV
+swe_bench_verified,scikit-learn__scikit-learn-11578,scikit-learn/scikit-learn,15 min - 1 hour,1,2,785,"For probabilistic scorers, LogisticRegressionCV(multi_class='multinomial') uses "
+swe_bench_verified,scikit-learn__scikit-learn-12585,scikit-learn/scikit-learn,<15 min fix,1,2,174,clone fails for parameters that are estimator types
+swe_bench_verified,scikit-learn__scikit-learn-12682,scikit-learn/scikit-learn,15 min - 1 hour,2,90,76,`SparseCoder` doesn't expose `max_iter` for `Lasso`
+swe_bench_verified,scikit-learn__scikit-learn-12973,scikit-learn/scikit-learn,15 min - 1 hour,1,10,241,LassoLarsIC: unintuitive copy_X behaviour
+swe_bench_verified,scikit-learn__scikit-learn-13124,scikit-learn/scikit-learn,15 min - 1 hour,1,5,1093,sklearn.model_selection.StratifiedKFold either shuffling is wrong or documentati
+swe_bench_verified,scikit-learn__scikit-learn-13135,scikit-learn/scikit-learn,<15 min fix,1,2,596,KBinsDiscretizer: kmeans fails due to unsorted bin_edges
+swe_bench_verified,scikit-learn__scikit-learn-13142,scikit-learn/scikit-learn,<15 min fix,1,10,315,GaussianMixture predict and fit_predict disagree when n_init>1
+swe_bench_verified,scikit-learn__scikit-learn-13328,scikit-learn/scikit-learn,<15 min fix,1,3,450,TypeError when supplying a boolean X to HuberRegressor fit
+swe_bench_verified,scikit-learn__scikit-learn-13439,scikit-learn/scikit-learn,<15 min fix,1,6,120,Pipeline should implement __len__
+swe_bench_verified,scikit-learn__scikit-learn-13496,scikit-learn/scikit-learn,<15 min fix,1,10,197,Expose warm_start in Isolation forest
+swe_bench_verified,scikit-learn__scikit-learn-13779,scikit-learn/scikit-learn,<15 min fix,1,2,61,Voting estimator will fail at fit if weights are passed and an estimator is None
+swe_bench_verified,scikit-learn__scikit-learn-14053,scikit-learn/scikit-learn,15 min - 1 hour,1,3,324,IndexError: list index out of range in export_text when the tree only has one fe
+swe_bench_verified,scikit-learn__scikit-learn-14087,scikit-learn/scikit-learn,15 min - 1 hour,1,9,204,IndexError thrown with LogisticRegressionCV and refit=False
+swe_bench_verified,scikit-learn__scikit-learn-14141,scikit-learn/scikit-learn,<15 min fix,1,1,26,Add joblib in show_versions
+swe_bench_verified,scikit-learn__scikit-learn-14496,scikit-learn/scikit-learn,<15 min fix,1,22,259,[BUG] Optics float min_samples NN instantiation
+swe_bench_verified,scikit-learn__scikit-learn-14629,scikit-learn/scikit-learn,15 min - 1 hour,1,24,172,AttributeError with cross_val_predict(method='predict_proba') when using MultiOu
+swe_bench_verified,scikit-learn__scikit-learn-14710,scikit-learn/scikit-learn,15 min - 1 hour,1,4,548,HistGradientBoostingClassifier does not work with string target when early stopp
+swe_bench_verified,scikit-learn__scikit-learn-14894,scikit-learn/scikit-learn,15 min - 1 hour,1,13,189,ZeroDivisionError in _sparse_fit for SVM with empty support_vectors_
+swe_bench_verified,scikit-learn__scikit-learn-14983,scikit-learn/scikit-learn,<15 min fix,1,5,110,RepeatedKFold and RepeatedStratifiedKFold do not show correct __repr__ string
+swe_bench_verified,scikit-learn__scikit-learn-15100,scikit-learn/scikit-learn,15 min - 1 hour,1,9,249,strip_accents_unicode fails to strip accents from strings that are already in NF
+swe_bench_verified,scikit-learn__scikit-learn-25102,scikit-learn/scikit-learn,1-4 hours,2,29,345,Preserving dtypes for DataFrame output by transformers that do not modify the in
+swe_bench_verified,scikit-learn__scikit-learn-25232,scikit-learn/scikit-learn,<15 min fix,1,13,191,"IterativeImputer has no parameter ""fill_value"""
+swe_bench_verified,scikit-learn__scikit-learn-25747,scikit-learn/scikit-learn,15 min - 1 hour,1,4,495,FeatureUnion not working when aggregating data and pandas transform output selec
+swe_bench_verified,scikit-learn__scikit-learn-25931,scikit-learn/scikit-learn,15 min - 1 hour,1,24,292,"X does not have valid feature names, but IsolationForest was fitted with feature"
+swe_bench_verified,scikit-learn__scikit-learn-25973,scikit-learn/scikit-learn,<15 min fix,1,12,212,Unable to pass splits to SequentialFeatureSelector
+swe_bench_verified,scikit-learn__scikit-learn-26194,scikit-learn/scikit-learn,15 min - 1 hour,1,13,140,Thresholds can exceed 1 in `roc_curve` while providing probability estimate
+swe_bench_verified,scikit-learn__scikit-learn-26323,scikit-learn/scikit-learn,15 min - 1 hour,1,4,245,`ColumnTransformer.set_output` ignores the `remainder` if it's an estimator
+swe_bench_verified,scikit-learn__scikit-learn-9288,scikit-learn/scikit-learn,15 min - 1 hour,1,7,373,KMeans gives slightly different result for n_jobs=1 vs. n_jobs > 1
+swe_bench_verified,sphinx-doc__sphinx-10323,sphinx-doc/sphinx,<15 min fix,1,4,263,Use of literalinclude prepend results in incorrect indent formatting for code ea
+swe_bench_verified,sphinx-doc__sphinx-10435,sphinx-doc/sphinx,<15 min fix,1,6,229,LaTeX: new Inline code highlighting from #10251 adds whitespace at start and end
+swe_bench_verified,sphinx-doc__sphinx-10449,sphinx-doc/sphinx,<15 min fix,1,12,567,"`autodoc_typehints = ""description""` causes autoclass to put a return type"
+swe_bench_verified,sphinx-doc__sphinx-10466,sphinx-doc/sphinx,15 min - 1 hour,1,3,272,Message.locations duplicate unnecessary
+swe_bench_verified,sphinx-doc__sphinx-10614,sphinx-doc/sphinx,15 min - 1 hour,1,11,347,inheritance-diagram 404 links with SVG
+swe_bench_verified,sphinx-doc__sphinx-10673,sphinx-doc/sphinx,15 min - 1 hour,3,26,134,"toctree contains reference to nonexisting document 'genindex', 'modindex', 'sear"
+swe_bench_verified,sphinx-doc__sphinx-11445,sphinx-doc/sphinx,15 min - 1 hour,1,14,213,Using rst_prolog removes top level headings containing a domain directive
+swe_bench_verified,sphinx-doc__sphinx-11510,sphinx-doc/sphinx,1-4 hours,1,36,544,source-read event does not modify include'd files source
+swe_bench_verified,sphinx-doc__sphinx-7440,sphinx-doc/sphinx,<15 min fix,1,4,90,glossary duplicate term with a different case
+swe_bench_verified,sphinx-doc__sphinx-7454,sphinx-doc/sphinx,<15 min fix,1,7,279,Inconsistent handling of None by `autodoc_typehints`
+swe_bench_verified,sphinx-doc__sphinx-7462,sphinx-doc/sphinx,<15 min fix,2,20,128,`IndexError: pop from empty list` for empty tuple type annotation
+swe_bench_verified,sphinx-doc__sphinx-7590,sphinx-doc/sphinx,>4 hours,3,107,66,C++ User Defined Literals not supported
+swe_bench_verified,sphinx-doc__sphinx-7748,sphinx-doc/sphinx,15 min - 1 hour,1,90,62,autodoc_docstring_signature with overloaded methods
+swe_bench_verified,sphinx-doc__sphinx-7757,sphinx-doc/sphinx,15 min - 1 hour,1,25,77,The default value for positional only argument has vanished
+swe_bench_verified,sphinx-doc__sphinx-7889,sphinx-doc/sphinx,<15 min fix,1,4,136,Autodoc extension's mock file throws TypeError for generic-typed classes.
+swe_bench_verified,sphinx-doc__sphinx-7910,sphinx-doc/sphinx,<15 min fix,1,3,148,Decorated __init__ doesn't show up in docs
+swe_bench_verified,sphinx-doc__sphinx-7985,sphinx-doc/sphinx,15 min - 1 hour,1,17,224,linkcheck could also check local (internal) links
+swe_bench_verified,sphinx-doc__sphinx-8035,sphinx-doc/sphinx,15 min - 1 hour,1,46,99,Support defining specific `:private-members:` for autodoc
+swe_bench_verified,sphinx-doc__sphinx-8056,sphinx-doc/sphinx,15 min - 1 hour,1,13,179,Render error when combining multiple input parameters in docstring
+swe_bench_verified,sphinx-doc__sphinx-8120,sphinx-doc/sphinx,15 min - 1 hour,2,9,218,locale/<language>/LC_MESSAGES/sphinx.po translation ignored
+swe_bench_verified,sphinx-doc__sphinx-8265,sphinx-doc/sphinx,15 min - 1 hour,1,18,202,docstring default arg is broken
+swe_bench_verified,sphinx-doc__sphinx-8269,sphinx-doc/sphinx,<15 min fix,1,1,146,Linkcheck should report HTTP errors instead of Anchor not found
+swe_bench_verified,sphinx-doc__sphinx-8459,sphinx-doc/sphinx,<15 min fix,1,2,160,"autodoc_type_aliases doesn't work when autodoc_typehints is set to ""description"""
+swe_bench_verified,sphinx-doc__sphinx-8475,sphinx-doc/sphinx,<15 min fix,1,4,115,Extend linkchecker GET fallback logic to handle Too Many Redirects
+swe_bench_verified,sphinx-doc__sphinx-8548,sphinx-doc/sphinx,1-4 hours,2,50,39,autodoc inherited-members won't work for inherited attributes (data members).
+swe_bench_verified,sphinx-doc__sphinx-8551,sphinx-doc/sphinx,15 min - 1 hour,2,3,246,:type: and :rtype: gives false ambiguous class lookup warnings
+swe_bench_verified,sphinx-doc__sphinx-8593,sphinx-doc/sphinx,15 min - 1 hour,2,60,92,autodoc: `:meta public:` does not effect to variables
+swe_bench_verified,sphinx-doc__sphinx-8595,sphinx-doc/sphinx,<15 min fix,1,2,90,autodoc: empty __all__ attribute is ignored
+swe_bench_verified,sphinx-doc__sphinx-8621,sphinx-doc/sphinx,<15 min fix,1,2,249,"kbd role produces incorrect HTML when compound-key separators (-, + or ^) are us"
+swe_bench_verified,sphinx-doc__sphinx-8638,sphinx-doc/sphinx,15 min - 1 hour,1,2,410,Instance variables link to other variables of the same name in the project
+swe_bench_verified,sphinx-doc__sphinx-8721,sphinx-doc/sphinx,<15 min fix,1,4,78,viewcode creates pages for epub even if `viewcode_enable_epub=False` on `make ht
+swe_bench_verified,sphinx-doc__sphinx-9229,sphinx-doc/sphinx,1-4 hours,1,17,511,Inconsistent behaviour with type alias documentation (not overwriting all the de
+swe_bench_verified,sphinx-doc__sphinx-9230,sphinx-doc/sphinx,<15 min fix,1,2,124,"Doc rendering is incorrect when :param has datatype dict(str,str)"
+swe_bench_verified,sphinx-doc__sphinx-9258,sphinx-doc/sphinx,<15 min fix,1,2,65,[RFE] Support union types specification using | (vertical bar/pipe)
+swe_bench_verified,sphinx-doc__sphinx-9281,sphinx-doc/sphinx,<15 min fix,1,7,95,Python Enum values (used to show default values in function signatures) are rend
+swe_bench_verified,sphinx-doc__sphinx-9320,sphinx-doc/sphinx,<15 min fix,1,8,144,`sphinx-quickstart` with existing conf.py doesn't exit easily
+swe_bench_verified,sphinx-doc__sphinx-9367,sphinx-doc/sphinx,<15 min fix,1,8,58,1-element tuple rendered incorrectly
+swe_bench_verified,sphinx-doc__sphinx-9461,sphinx-doc/sphinx,1-4 hours,3,52,253,Methods decorated with @classmethod and @property do not get documented.
+swe_bench_verified,sphinx-doc__sphinx-9591,sphinx-doc/sphinx,<15 min fix,1,3,227,Cross-references don't work in property's type annotations
+swe_bench_verified,sphinx-doc__sphinx-9602,sphinx-doc/sphinx,15 min - 1 hour,1,12,185,Nitpick flags Literal annotation values as missing py:class
+swe_bench_verified,sphinx-doc__sphinx-9658,sphinx-doc/sphinx,15 min - 1 hour,1,4,220,Inherited classes not correctly documented when mocked
+swe_bench_verified,sphinx-doc__sphinx-9673,sphinx-doc/sphinx,15 min - 1 hour,1,4,153,autodoc_typehints_description_target not working with Napoleon
+swe_bench_verified,sphinx-doc__sphinx-9698,sphinx-doc/sphinx,<15 min fix,1,2,105,An index entry with parens was registered for `py:method` directive with `:prope
+swe_bench_verified,sphinx-doc__sphinx-9711,sphinx-doc/sphinx,<15 min fix,1,15,229,needs_extensions checks versions using strings
+swe_bench_verified,sympy__sympy-11618,sympy/sympy,15 min - 1 hour,1,14,35,distance calculation wrong
+swe_bench_verified,sympy__sympy-12096,sympy/sympy,<15 min fix,1,2,64,evalf does not call _imp_ recursively
+swe_bench_verified,sympy__sympy-12419,sympy/sympy,15 min - 1 hour,1,10,187,Sum of the elements of an identity matrix is zero
+swe_bench_verified,sympy__sympy-12481,sympy/sympy,<15 min fix,1,8,55,`Permutation` constructor fails with non-disjoint cycles
+swe_bench_verified,sympy__sympy-12489,sympy/sympy,1-4 hours,1,84,169,combinatorics.Permutation can't be subclassed properly
+swe_bench_verified,sympy__sympy-13031,sympy/sympy,15 min - 1 hour,1,12,108,Behavior of Matrix hstack and vstack changed in sympy 1.1
+swe_bench_verified,sympy__sympy-13091,sympy/sympy,15 min - 1 hour,21,112,242,"Return NotImplemented, not False, upon rich comparison with unknown type"
+swe_bench_verified,sympy__sympy-13372,sympy/sympy,<15 min fix,1,4,159,UnboundLocalError in evalf
+swe_bench_verified,sympy__sympy-13480,sympy/sympy,<15 min fix,1,2,56,.subs on coth(log(tan(x))) errors for certain integral values
+swe_bench_verified,sympy__sympy-13551,sympy/sympy,15 min - 1 hour,1,4,67,"Product(n + 1 / 2**k, [k, 0, n-1]) is incorrect"
+swe_bench_verified,sympy__sympy-13615,sympy/sympy,15 min - 1 hour,1,12,30,Complement doesn't work when input is a mixture of Symbols and numbers
+swe_bench_verified,sympy__sympy-13647,sympy/sympy,15 min - 1 hour,1,2,211,Matrix.col_insert() no longer seems to work correctly.
+swe_bench_verified,sympy__sympy-13757,sympy/sympy,15 min - 1 hour,1,1,57,Multiplying an expression by a Poly does not evaluate when the expression is on 
+swe_bench_verified,sympy__sympy-13798,sympy/sympy,15 min - 1 hour,1,23,147,latex() and mul_symbol
+swe_bench_verified,sympy__sympy-13852,sympy/sympy,1-4 hours,1,30,261,Add evaluation for polylog
+swe_bench_verified,sympy__sympy-13877,sympy/sympy,15 min - 1 hour,2,34,328,Matrix determinant raises Invalid NaN comparison with particular symbolic entrie
+swe_bench_verified,sympy__sympy-13878,sympy/sympy,>4 hours,1,156,459,Precompute the CDF of several distributions where integration doesn't work well
+swe_bench_verified,sympy__sympy-13974,sympy/sympy,15 min - 1 hour,1,45,117,Evaluating powers of `TensorProduct`
+swe_bench_verified,sympy__sympy-14248,sympy/sympy,1-4 hours,3,65,104,The difference of MatrixSymbols prints as a sum with (-1) coefficient
+swe_bench_verified,sympy__sympy-14531,sympy/sympy,15 min - 1 hour,1,38,96,StrPrinter setting are not respected by certain subexpressions
+swe_bench_verified,sympy__sympy-14711,sympy/sympy,<15 min fix,1,2,104,vector add 0 error
+swe_bench_verified,sympy__sympy-14976,sympy/sympy,15 min - 1 hour,1,7,78,lambdify(modules='mpmath') doesn't wrap rationals
+swe_bench_verified,sympy__sympy-15017,sympy/sympy,<15 min fix,1,2,152,`len` of rank-0 arrays returns 0
+swe_bench_verified,sympy__sympy-15345,sympy/sympy,<15 min fix,1,5,41,mathematica_code gives wrong output with Max
+swe_bench_verified,sympy__sympy-15349,sympy/sympy,15 min - 1 hour,1,2,82,Incorrect result with Quaterniont.to_rotation_matrix()
+swe_bench_verified,sympy__sympy-15599,sympy/sympy,15 min - 1 hour,1,18,224,"Mod(3*i, 2) unchanged"
+swe_bench_verified,sympy__sympy-15809,sympy/sympy,<15 min fix,1,2,43,Zero-argument Min() and Max()
+swe_bench_verified,sympy__sympy-15875,sympy/sympy,<15 min fix,1,2,90,is_zero is incorrect on complex integer
+swe_bench_verified,sympy__sympy-15976,sympy/sympy,15 min - 1 hour,1,33,125,A symbol ending with a number is made invisible when printing with MathML
+swe_bench_verified,sympy__sympy-16450,sympy/sympy,<15 min fix,1,2,96,Posify ignores is_finite assmptions
+swe_bench_verified,sympy__sympy-16597,sympy/sympy,1-4 hours,6,70,43,a.is_even does not imply a.is_finite
+swe_bench_verified,sympy__sympy-16766,sympy/sympy,<15 min fix,1,5,82,PythonCodePrinter doesn't support Indexed 
+swe_bench_verified,sympy__sympy-16792,sympy/sympy,15 min - 1 hour,1,16,285,autowrap with cython backend fails when array arguments do not appear in wrapped
+swe_bench_verified,sympy__sympy-16886,sympy/sympy,<15 min fix,1,2,26,"Morse encoding for ""1"" is not correct"
+swe_bench_verified,sympy__sympy-17139,sympy/sympy,<15 min fix,1,2,206,simplify(cos(x)**I): Invalid comparison of complex I (fu.py)
+swe_bench_verified,sympy__sympy-17318,sympy/sympy,15 min - 1 hour,2,9,271,sqrtdenest raises IndexError
+swe_bench_verified,sympy__sympy-17630,sympy/sympy,1-4 hours,1,2,303,Exception when multiplying BlockMatrix containing ZeroMatrix blocks
+swe_bench_verified,sympy__sympy-17655,sympy/sympy,<15 min fix,1,4,199,Unexpected exception when multiplying geometry.Point and number
+swe_bench_verified,sympy__sympy-18189,sympy/sympy,<15 min fix,1,2,106,diophantine: incomplete results depending on syms order with permute=True
+swe_bench_verified,sympy__sympy-18199,sympy/sympy,1-4 hours,1,50,66,nthroot_mod function misses one root of x = 0 mod p.
+swe_bench_verified,sympy__sympy-18211,sympy/sympy,15 min - 1 hour,1,9,69,`solveset` raises `NotImplementedError` instead of returning `ConditionSet`
+swe_bench_verified,sympy__sympy-18698,sympy/sympy,15 min - 1 hour,1,11,106,sqf and sqf_list output is not consistant
+swe_bench_verified,sympy__sympy-18763,sympy/sympy,<15 min fix,1,2,60,Incorrect parenthesizing of Subs
+swe_bench_verified,sympy__sympy-19040,sympy/sympy,15 min - 1 hour,1,2,210,Factor with extension=True drops a factor of y-1
+swe_bench_verified,sympy__sympy-19346,sympy/sympy,15 min - 1 hour,1,10,72,srepr not printing dict and set properly
+swe_bench_verified,sympy__sympy-19495,sympy/sympy,<15 min fix,1,19,245,Strange/wrong? behaviour of subs with ConditionSet / ImageSet
+swe_bench_verified,sympy__sympy-19637,sympy/sympy,<15 min fix,1,4,29,kernS: 'kern' referenced before assignment
+swe_bench_verified,sympy__sympy-19783,sympy/sympy,15 min - 1 hour,2,13,54,Dagger() * IdentityOperator() is not simplified
+swe_bench_verified,sympy__sympy-19954,sympy/sympy,<15 min fix,1,9,100,sylow_subgroup() IndexError 
+swe_bench_verified,sympy__sympy-20154,sympy/sympy,15 min - 1 hour,1,23,88,partitions() reusing the output dictionaries
+swe_bench_verified,sympy__sympy-20428,sympy/sympy,15 min - 1 hour,1,2,392,Result from clear_denoms() prints like zero poly but behaves wierdly (due to uns
+swe_bench_verified,sympy__sympy-20438,sympy/sympy,15 min - 1 hour,3,20,123,`is_subset` gives wrong results
+swe_bench_verified,sympy__sympy-20590,sympy/sympy,15 min - 1 hour,1,5,80,Symbol instances have __dict__ since 1.7?
+swe_bench_verified,sympy__sympy-20801,sympy/sympy,15 min - 1 hour,1,4,85,S(0.0) == S.false returns True
+swe_bench_verified,sympy__sympy-20916,sympy/sympy,<15 min fix,1,4,19,pprint unicode does not format subscripts on Greek letters
+swe_bench_verified,sympy__sympy-21379,sympy/sympy,15 min - 1 hour,1,12,293,Unexpected `PolynomialError` when using simple `subs()` for particular expressio
+swe_bench_verified,sympy__sympy-21596,sympy/sympy,15 min - 1 hour,1,37,106,bug in is_subset(Reals)
+swe_bench_verified,sympy__sympy-21612,sympy/sympy,15 min - 1 hour,1,2,79,Latex parsing of fractions yields wrong expression due to missing brackets
+swe_bench_verified,sympy__sympy-21847,sympy/sympy,<15 min fix,1,4,134,itermonomials returns incorrect monomials when using min_degrees argument
+swe_bench_verified,sympy__sympy-21930,sympy/sympy,15 min - 1 hour,1,6,87,Issues with Latex printing output in second quantization module
+swe_bench_verified,sympy__sympy-22080,sympy/sympy,15 min - 1 hour,2,12,101,Mod function lambdify bug
+swe_bench_verified,sympy__sympy-22456,sympy/sympy,15 min - 1 hour,1,12,38,Argument invariance of codegen.ast String
+swe_bench_verified,sympy__sympy-22714,sympy/sympy,<15 min fix,1,2,141,simpify gives `Imaginary coordinates are not permitted.` with evaluate(False)
+swe_bench_verified,sympy__sympy-22914,sympy/sympy,15 min - 1 hour,1,2,84,PythonCodePrinter doesn't support Min and Max
+swe_bench_verified,sympy__sympy-23262,sympy/sympy,15 min - 1 hour,1,4,154,Python code printer not respecting tuple with one element
+swe_bench_verified,sympy__sympy-23413,sympy/sympy,15 min - 1 hour,1,11,59,bug with HNF removing rows
+swe_bench_verified,sympy__sympy-23534,sympy/sympy,<15 min fix,1,2,86,Using symbols to create functions doesn't work if there is an extra layer of par
+swe_bench_verified,sympy__sympy-23824,sympy/sympy,15 min - 1 hour,1,3,226,physics.hep.kahane_simplify() incorrectly reverses order of leading uncontracted
+swe_bench_verified,sympy__sympy-23950,sympy/sympy,15 min - 1 hour,1,2,87,Contains.as_set returns Contains
+swe_bench_verified,sympy__sympy-24066,sympy/sympy,15 min - 1 hour,1,7,57,SI._collect_factor_and_dimension() cannot properly detect that exponent is dimen
+swe_bench_verified,sympy__sympy-24213,sympy/sympy,15 min - 1 hour,1,2,92,collect_factor_and_dimension does not detect equivalent dimensions in addition
+swe_bench_verified,sympy__sympy-24443,sympy/sympy,15 min - 1 hour,1,55,75,`_check_homomorphism` is broken on PermutationGroups
+swe_bench_verified,sympy__sympy-24539,sympy/sympy,<15 min fix,1,9,96,`PolyElement.as_expr()` not accepting symbols
+swe_bench_verified,sympy__sympy-24562,sympy/sympy,<15 min fix,1,8,37,Rational calc value error
+swe_bench_verified,sympy__sympy-24661,sympy/sympy,15 min - 1 hour,1,23,50,The evaluate=False parameter to `parse_expr` is ignored for relationals
