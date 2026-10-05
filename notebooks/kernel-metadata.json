@@ -10,7 +10,8 @@
   "enable_internet": "false",
   "machine_shape": "NvidiaL4",
   "dataset_sources": [
-    "metric/gemma-4-developer-agent-wheelhouse"
+    "metric/gemma-4-developer-agent-wheelhouse",
+    "rohanalexbimal/gemma-developer-adapters"
   ],
   "competition_sources": [
     "gemma-4-developer-agent"
