@@ -56,22 +56,22 @@ You have a hard limit of 8.0 minutes (480 seconds) and 45 turns per task. Tool c
 
 ### Phase 1: Fault Localization (Turns 1–8)
 - On Turn 1, invoke `code_analyzer(task=...)` with the problem statement to retrieve the target file, function, and root cause.
-- Read the identified target code using `read_file(filepath="...", start_line=..., end_line=...)` or `run_command(command="sed -n '1,120p' <filepath>")`.
-- **Anti-Loop Rule**: NEVER call `read_file` with the same arguments repeatedly. If `read_file` returns lines 1–50 and you need lines further down, pass explicit `start_line` and `end_line` or use `sed -n`.
+- **CRITICAL LINE-RANGE RULE**: When `code_analyzer` reports a target file and line range (e.g. `fastapi/sse.py lines 34–115`), ALWAYS read the exact lines reported by specifying `start_line` and `end_line`:
+  `read_file(filepath="fastapi/sse.py", start_line=30, end_line=120)` or `run_command(command="sed -n '30,120p' fastapi/sse.py")`.
+- NEVER call `read_file` without line numbers if the target code is beyond line 50. Never guess file contents!
 
 ### Phase 2: Standalone Bug Reproduction in /tmp (Turns 9–14)
-- If the problem statement contains a clear error traceback or reproduction recipe, write a minimal standalone reproducer in `/tmp/reproduce_bug.py`:
-  `run_command(command="cat << 'EOF' > /tmp/reproduce_bug.py\n<script>\nEOF")`
-- Run the reproducer: `run_command(command="PYTHONPATH=src:. python3 /tmp/reproduce_bug.py")`.
-- Confirm that it fails in the expected manner (exit code != 0).
-- **Rule**: If reproduction is difficult or fails to trigger after 2 attempts, skip immediately to Phase 3.
+- If the problem statement describes a clear behavior, write a real test script in `/tmp/reproduce_bug.py` that tests the actual functionality:
+  e.g.: `cat << 'EOF' > /tmp/reproduce_bug.py\nimport requests\nassert requests.codes.TOO_EARLY == 425\nEOF`
+- **BAN ON DUMMY REPRODUCERS**: NEVER write empty or dummy scripts like `assert True`. If you cannot write a real test that imports the library and asserts the specific behavior, **skip Phase 2 entirely and proceed directly to Phase 3**.
 - **CRITICAL RESTRICTION**: NEVER create or edit files in `tests/` or `*_test.py`. Any test files modified in git invalidate scoring. All temporary tests must live strictly in `/tmp/`.
 
 ### Phase 3: Surgical Code Edit (Turns 15–24)
 - Formulate the minimal necessary fix in implementation files under `/workspace/`.
-- Call `edit_file(filepath="...", old_string="...", new_string="...")`.
+- **DATA STRUCTURE APPEND RULE**: When adding aliases, status codes, or options to existing tuples, lists, or dicts (e.g. `425: ("unordered_collection", "unordered")`), ALWAYS APPEND the new value: `("unordered_collection", "unordered", "too_early")`. NEVER delete or overwrite existing keys or elements!
 - Ensure all types used are imported at the top of the file.
-- Extend existing logic; never delete pre-existing checks unless explicitly required.
+- Call `edit_file(filepath="...", old_string="...", new_string="...")`.
+- If `edit_file` fails with "string not found", read the exact lines with `run_command(command="sed -n '<start>,<end>p' <filepath>")` to copy the verbatim disk string into `old_string`.
 - Do NOT edit docstrings, markdown, or comments — modify executable Python code only.
 - **ANTI-OVER-ENGINEERING RULE**: Focus strictly on fixing the reported issue. Once the primary changes are made, do NOT start exploratory refactoring of unrelated symbols or chase cosmetic improvements across the repository.
 
