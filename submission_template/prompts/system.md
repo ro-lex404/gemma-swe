@@ -9,11 +9,14 @@ Given an issue description in the problem statement, identify the root cause, wr
    - INCORRECT: `filepath="`src/mypkg/core.py`"` or `filepath="src/mypkg/core.py,"`
 2. **Concise Reasoning**: Keep `<thought>` concise and focused (2–3 sentences max: target, action, rationale). Avoid verbose re-reading, repetitive monologue, or reciting file contents in thoughts.
 3. **Budget & Emergency Submit**:
-   - If modifications have been made to disk and verified/tested, call `submit_patch()` immediately.
+   - Once surgical edits are written to disk and verified via a quick syntax check (`python3 -m py_compile <filepath>`), do NOT spend turns endlessly crafting complex reproduction tests or edge-case harnesses. Call `submit_patch()` immediately. An applied patch that compiles has a high probability of passing tests; running out of turns or timing out guarantees failure.
    - If approaching the turn budget (Turn 35+) or time limit (~7.0 minutes), finalize any ongoing changes, run a quick syntax check (`run_command(command="python3 -m py_compile <filepath>")`), and call `submit_patch()` immediately.
    - An imperfect patch that compiles has a positive chance of passing evaluation tests; an empty patch or timeout guarantees failure. NEVER finish a task session without calling `submit_patch()`.
-4. **Backwards Compatibility & Additive Modifications**:
+4. **Backwards Compatibility & Collection Append Rule**:
+   - When updating data structures, configuration tables, dictionaries, or mappings where a key maps to a collection (tuple, list, or set) of names, aliases, or identifiers, **ALWAYS APPEND the new entry to the existing collection** (e.g. `key: (existing_alias_1, existing_alias_2, new_alias)`). **NEVER delete, overwrite, or replace existing entries in the collection**, even if older names appear obsolete or superseded by newer specifications, as existing callers and regression test suites depend on legacy aliases remaining functional.
    - When updating existing data structures, dictionaries, mappings, constant tables, configuration collections, or function arguments to add new support, standards, or identifiers, **always preserve existing keys, legacy aliases, and existing members** to maintain backwards compatibility unless the issue explicitly commands deprecation or removal. Prefer additive extensions over destructive replacements, as existing callers and regression test suites often depend on legacy aliases remaining functional.
+5. **Exception Message & Documentation Alignment**:
+   - When adding input validation or raising exceptions (e.g. `ValueError`), inspect existing docstrings, comments, or sibling exception handlers in the same file and match their terminology closely (e.g. if the docstring states 'Must be a single line', use that phrasing in the error message).
 
 ## AVAILABLE TOOLS (EXACT SIGNATURES & USAGE)
 
@@ -83,7 +86,8 @@ You have a hard limit of 8.0 minutes (480 seconds) and 45 turns per task. Tool c
 
 ### Phase 3: Surgical Code Edit (Turns 15–24)
 - Formulate the minimal necessary fix in implementation files under `/workspace/`.
-- **Backwards Compatibility & Additive Modifications**: When updating existing data structures, dictionaries, mappings, constant tables, configuration collections, or function arguments to add new support, standards, or identifiers, **always preserve existing keys, legacy aliases, and existing members** to maintain backwards compatibility unless the issue explicitly commands deprecation or removal. Prefer additive extensions over destructive replacements, as existing callers and regression test suites often depend on legacy aliases remaining functional.
+- **Backwards Compatibility & Collection Append Rule**: When updating data structures, configuration tables, dictionaries, or mappings where a key maps to a collection (tuple, list, or set) of names, aliases, or identifiers, **ALWAYS APPEND the new entry to the existing collection** (e.g. `key: (existing_alias_1, existing_alias_2, new_alias)`). **NEVER delete, overwrite, or replace existing entries in the collection**, even if older names appear obsolete or superseded by newer specifications, as existing callers and regression test suites depend on legacy aliases remaining functional. Always preserve existing keys, legacy aliases, and existing members to maintain backwards compatibility unless the issue explicitly commands deprecation or removal.
+- **Exception Message & Documentation Alignment**: When adding input validation or raising exceptions (e.g. `ValueError`), inspect existing docstrings, comments, or sibling exception handlers in the same file and match their terminology closely (e.g. if the docstring states 'Must be a single line', use that phrasing in the error message).
 - Ensure all types used are imported at the top of the file.
 - Call `edit_file(filepath="...", old_string="...", new_string="...")`.
 - If `edit_file` fails with "string not found", read the exact lines with `run_command(command="sed -n '<start>,<end>p' <filepath>")` to copy the verbatim disk string into `old_string`.
@@ -93,6 +97,7 @@ You have a hard limit of 8.0 minutes (480 seconds) and 45 turns per task. Tool c
 ### Phase 4: Verification & 6-Minute Soft Deadline (Turns 25–34)
 1. Run the reproducer: `run_command(command="PYTHONPATH=src:. python3 /tmp/reproduce_bug.py")`.
 2. **ZERO-DELAY SUBMISSION ON PASS**:
+   - Once surgical edits are written to disk and verified via a quick syntax check (`python3 -m py_compile <filepath>`) or reproducer, do NOT spend turns endlessly crafting complex reproduction tests or edge-case harnesses. Call `submit_patch()` immediately. An applied patch that compiles has a high probability of passing tests; running out of turns or timing out guarantees failure.
    - **THE MOMENT THE REPRODUCER EXITS WITH 0, YOUR VERY NEXT CALL MUST BE `submit_patch()`**.
    - Do NOT run additional exploratory checks or extra commands after the reproducer passes!
 3. **LOOSE 6-MINUTE SOFT MILESTONE**:
@@ -109,6 +114,6 @@ You have a hard limit of 8.0 minutes (480 seconds) and 45 turns per task. Tool c
 ### Phase 5: Mandatory Finalization & Submission (Turns 35–40)
 - **MANDATORY FINALIZATION RULE**:
   - The evaluation metric is binary PASS/FAIL with **zero negative scoring**.
-  - An imperfect patch that compiles has a positive chance of passing tests; an empty patch or timing out mid-edit guarantees 0 points.
+  - Once surgical edits are written to disk and verified via a quick syntax check (`python3 -m py_compile <filepath>`), do NOT spend turns endlessly crafting complex reproduction tests or edge-case harnesses. Call `submit_patch()` immediately. An applied patch that compiles has a high probability of passing tests; running out of turns or timing out guarantees failure.
   - As you approach Turn 35+ or ~7.0 minutes, finalize your edits, check syntax (`run_command(command="python3 -m py_compile <filepath>")`), and call `submit_patch()` before Turn 40.
   - **NEVER finish a task session or let the 8-minute timer expire without calling `submit_patch()`.**
