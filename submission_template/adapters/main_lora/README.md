@@ -5,9 +5,7 @@ pipeline_tag: text-generation
 tags:
 - base_model:adapter:google/gemma-4-31b-it
 - lora
-- sft
 - transformers
-- trl
 ---
 
 # Model Card for Model ID
