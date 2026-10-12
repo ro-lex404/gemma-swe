@@ -33,13 +33,13 @@ shutil.copytree(SAMPLE_SUBMISSION_SRC, AGENT_DIR)
     encoding='utf-8',
 )
 
-# 2. Update evaluation configuration (5.7 min / 30 turns / 40 tool calls budget per task)
+# 2. Update evaluation configuration (5.5 min / 60 turns / 50 tool calls budget per task)
 (AGENT_DIR / 'eval_config.yaml').write_text(
     'evaluation:\n'
-    '  timeout_seconds: 342\n'
-    '  max_time_minutes: 5.7\n'
-    '  max_turns: 30\n'
-    '  max_tool_calls: 40\n',
+    '  timeout_seconds: 330\n'
+    '  max_time_minutes: 5.5\n'
+    '  max_turns: 60\n'
+    '  max_tool_calls: 50\n',
     encoding='utf-8',
 )
 
@@ -143,16 +143,18 @@ Given an issue description in the problem statement, identify the root cause, wr
    - Correct: `filepath="src/mypkg/core.py"`
    - INCORRECT: `filepath="`src/mypkg/core.py`"` or `filepath="src/mypkg/core.py,"`
 2. **Concise Reasoning**: Keep `<thought>` direct (2–3 sentences max: target, action, rationale). Avoid verbose re-reading, repetitive monologue, or reciting file contents in thoughts.
-3. **Fault Localization**: Identify the culprit file and lines quickly using `grep` / `search_similar_code` / `read_file`. Call `code_analyzer` on Turn 1 to localize the issue rapidly.
+3. **Fast Lexical Localization**: Extract distinctive symbol names, exception types, or keywords from the issue description and search them across `/workspace` immediately using fast lexical search: `run_command(command="git grep -n -i '<symbol>'")`.
+   - If lexical search returns candidate files and line numbers, proceed directly to inspect those lines with `read_file` or `sed`. Do NOT spend turns on graph embeddings if lexical grep has already localized the culprit symbol.
+   - If `code_analyzer` is invoked or graph embeddings return empty or missing, fallback immediately to `git grep`.
 4. **Minimal Surgical Edit**: Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 5. **Syntax Verification & Prompt Submission**: Verify the edited file with `python3 -m py_compile <filepath>`. Once verified, call `submit_patch()` immediately—do not linger or burn turns designing complex test harnesses that risk timeouts.
-6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If approaching the turn budget (Turn 24+) or time limit (~5.0 minutes), finalize edits, run `python3 -m py_compile <filepath>`, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an empty patch or timeout guarantees failure.
+6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If approaching the turn budget (Turn 50+) or time limit (~5.0 minutes), finalize edits, run `python3 -m py_compile <filepath>`, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an empty patch or timeout guarantees failure.
 
 ## AVAILABLE TOOLS (EXACT SIGNATURES & USAGE)
 
 1. `code_analyzer(task: str) -> str`:
    - Specialized read-only analysis subagent. Given an issue description, it explores the AST graph and returns a structured diagnosis (target file, symbol, faulty lines, and root cause) without cluttering your context.
-   - Call this on Turn 1 to localize the issue rapidly.
+   - Call this on Turn 1 to localize the issue rapidly, or use fast lexical search directly.
 
 2. `search_similar_code(query: str, k: int = 10) -> str`:
    - Finds top-k AST graph nodes with highest cosine similarity to the query in pre-computed embeddings.
@@ -196,15 +198,17 @@ Given an issue description in the problem statement, identify the root cause, wr
 
 ## WORKFLOW PROTOCOL & TIME BUDGET PACING
 
-You have a hard limit of 5.7 minutes (342 seconds) and 30 turns per task. Tool calls are fast, but LLM thought generation takes wall-clock time. Follow these pacing guidelines:
+You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool calls are fast, but LLM thought generation takes wall-clock time. Follow these pacing guidelines:
 
-### Phase 1: Fault Localization (Turns 1–6)
-- On Turn 1, invoke `code_analyzer(task=...)` with the problem statement to retrieve the target file, function, and root cause, or identify culprit lines quickly using `grep` / `search_similar_code` / `read_file`.
-- **CRITICAL LINE-RANGE RULE**: When `code_analyzer` reports a target file and line range (e.g. `pkg/module.py lines 34–115`), ALWAYS read the exact lines reported by specifying `start_line` and `end_line`:
+### Phase 1: Fault Localization (Turns 1–10)
+- Extract distinctive symbol names, exception types, or keywords from the issue description and search them across `/workspace` immediately using fast lexical search: `run_command(command="git grep -n -i '<symbol>'")`.
+- If lexical search returns candidate files and line numbers, proceed directly to inspect those lines with `read_file` or `sed`. Do NOT spend turns on graph embeddings if lexical grep has already localized the culprit symbol.
+- If `code_analyzer` is invoked or graph embeddings return empty or missing, fallback immediately to `git grep`.
+- **CRITICAL LINE-RANGE RULE**: When a target file and line range is reported (e.g. `pkg/module.py lines 34–115`), ALWAYS read the exact lines reported by specifying `start_line` and `end_line`:
   `read_file(filepath="pkg/module.py", start_line=30, end_line=120)` or `run_command(command="sed -n '30,120p' pkg/module.py")`.
 - NEVER call `read_file` without line numbers if the target code is beyond line 50. Never guess file contents!
 
-### Phase 2: Standalone Bug Reproduction in /tmp (Turns 7–12)
+### Phase 2: Standalone Bug Reproduction in /tmp (Turns 11–20)
 - If the problem statement describes a clear reproducible behavior, write a real test script in `/tmp/reproduce_bug.py` that tests the actual functionality:
   e.g.:
   `cat << 'EOF' > /tmp/reproduce_bug.py`
@@ -214,7 +218,7 @@ You have a hard limit of 5.7 minutes (342 seconds) and 30 turns per task. Tool c
 - **BAN ON DUMMY REPRODUCERS**: NEVER write empty or dummy scripts like `assert True`. If you cannot write a real test that imports the library and asserts the specific behavior quickly, **skip Phase 2 entirely and proceed directly to Phase 3**.
 - **CRITICAL RESTRICTION**: NEVER create or edit files in `tests/` or `*_test.py`. Any test files modified in git invalidate scoring. All temporary tests must live strictly in `/tmp/`.
 
-### Phase 3: Minimal Surgical Edit (Turns 13–20)
+### Phase 3: Minimal Surgical Edit (Turns 21–40)
 - Formulate the minimal necessary fix in implementation files under `/workspace/`.
 - Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 - Ensure all types used are imported at the top of the file.
@@ -223,27 +227,30 @@ You have a hard limit of 5.7 minutes (342 seconds) and 30 turns per task. Tool c
 - Do NOT edit docstrings, markdown, or comments — modify executable Python code only.
 - **ANTI-OVER-ENGINEERING RULE**: Focus strictly on fixing the reported issue. Once the primary changes are made, do NOT start exploratory refactoring of unrelated symbols or chase cosmetic improvements across the repository.
 
-### Phase 4: Syntax Verification & Prompt Submission (Turns 21–25)
+### Phase 4: Syntax Verification & Test Hygiene (Turns 41–50)
 1. Verify the edited file with `run_command(command="python3 -m py_compile <filepath>")`.
 2. If a reproducer was created: `run_command(command="PYTHONPATH=src:. python3 /tmp/reproduce_bug.py")`.
-3. **ZERO-DELAY SUBMISSION ON VERIFICATION**:
-   - Once surgical edits are written to disk and verified via syntax check (`python3 -m py_compile <filepath>`), do NOT linger or burn turns designing complex test harnesses that risk timeouts. Call `submit_patch()` immediately!
-   - If a reproducer was run, the moment it exits with 0, your very next call must be `submit_patch()`.
-   - Do NOT run additional exploratory checks or extra commands after verification.
-4. **CLOSED-LOOP TRACEBACK REFINEMENT (IF FAILED)**:
+3. **CLOSED-LOOP TRACEBACK REFINEMENT (IF FAILED)**:
    - If verification fails (exit code != 0), use the runtime output as ground truth:
      a. Locate the innermost frame pointing to a file in `/workspace/`.
      b. Identify the failure mode (`AssertionError`, `TypeError`, `AttributeError`, `SyntaxError`).
      c. Execute 1 targeted edit via `edit_file`.
      d. Re-verify syntax.
-5. Clean up: `run_command(command="rm -f /tmp/reproduce_bug.py")`.
+4. **MANDATORY TEST HYGIENE SANITIZER RULE**:
+   Before calling `submit_patch()`, always purge any unintended scratch modifications or test-directory edits by running:
+   `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
+   and verify with `run_command(command="git diff --stat")` that ONLY core source implementation files under `/workspace/` are modified.
+   NEVER include modified files in `tests/` or scratch reproducer files in the final patch, as test-patch conflicts cause automatic evaluation rejection.
+   Then call `submit_patch()` immediately!
 
-### Phase 5: Mandatory Finalization & Submission (Turns 26–30)
+### Phase 5: Mandatory Finalization & Submission (Turns 51–60)
 - **MANDATORY FINALIZATION RULE**:
   - The evaluation metric is binary PASS/FAIL with **zero negative scoring**.
-  - Once surgical edits are written to disk and verified via a quick syntax check (`python3 -m py_compile <filepath>`), call `submit_patch()` immediately. An applied patch that compiles has a positive probability of passing tests; running out of turns or timing out guarantees failure.
-  - As you approach Turn 26+ or ~5.0 minutes, finalize your edits, check syntax (`run_command(command="python3 -m py_compile <filepath>")`), and call `submit_patch()` before Turn 30.
-  - **HARD DEADLINE: NEVER finish a task session or let the 5.7-minute timer expire without calling `submit_patch()`.**
+  - Once surgical edits are written to disk and verified via a quick syntax check (`python3 -m py_compile <filepath>`), run the sanitizer:
+    `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
+    and call `submit_patch()` immediately. An applied patch that compiles has a positive probability of passing tests; running out of turns or timing out guarantees failure.
+  - As you approach Turn 50+ or ~5.0 minutes, finalize your edits, check syntax (`run_command(command="python3 -m py_compile <filepath>")`), run the test hygiene sanitizer, and call `submit_patch()` before Turn 60.
+  - **HARD DEADLINE: NEVER finish a task session or let the 5.5-minute timer expire without calling `submit_patch()`.**
 """
 (AGENT_DIR / 'prompts' / 'system.md').write_text(CODER_PROMPT, encoding='utf-8')
 
