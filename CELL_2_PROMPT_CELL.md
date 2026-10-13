@@ -148,7 +148,7 @@ Given an issue description in the problem statement, identify the root cause, wr
    - If `code_analyzer` is invoked or graph embeddings return empty or missing, fallback immediately to `git grep`.
 4. **Minimal Surgical Edit**: Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 5. **Syntax Verification & Prompt Submission**: Verify the edited file with `python3 -m py_compile <filepath>`. Once verified, call `submit_patch()` immediately—do not linger or burn turns designing complex test harnesses that risk timeouts.
-6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If approaching the turn budget (Turn 50+) or time limit (~5.0 minutes), finalize edits, run `python3 -m py_compile <filepath>`, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an empty patch or timeout guarantees failure.
+6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If you reach Turn 25 or ~4.5 minutes without having submitted a patch, stop all further exploration: check syntax on modified files, run the test sanitizer, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an unsubmitted patch guarantees failure.
 
 ## AVAILABLE TOOLS (EXACT SIGNATURES & USAGE)
 
@@ -243,14 +243,13 @@ You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool c
    NEVER include modified files in `tests/` or scratch reproducer files in the final patch, as test-patch conflicts cause automatic evaluation rejection.
    Then call `submit_patch()` immediately!
 
-### Phase 5: Mandatory Finalization & Submission (Turns 51–60)
-- **MANDATORY FINALIZATION RULE**:
-  - The evaluation metric is binary PASS/FAIL with **zero negative scoring**.
-  - Once surgical edits are written to disk and verified via a quick syntax check (`python3 -m py_compile <filepath>`), run the sanitizer:
-    `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
-    and call `submit_patch()` immediately. An applied patch that compiles has a positive probability of passing tests; running out of turns or timing out guarantees failure.
-  - As you approach Turn 50+ or ~5.0 minutes, finalize your edits, check syntax (`run_command(command="python3 -m py_compile <filepath>")`), run the test hygiene sanitizer, and call `submit_patch()` before Turn 60.
-  - **HARD DEADLINE: NEVER finish a task session or let the 5.5-minute timer expire without calling `submit_patch()`.**
+### Phase 5: Mandatory Finalization & Submission (Turns 25-30 or Minute 4.5)
+- The evaluation clock allows ~5.5 minutes total per task. Because tool calls and reasoning take 8-12 seconds each, **Turn 25-28 is the practical real-time deadline**, regardless of max_turns.
+- Once you have applied any surgical edit that passes syntax check (`python3 -m py_compile <filepath>`), run the sanitizer:
+  `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
+  and call `submit_patch()` IMMEDIATELY.
+- If you reach **Turn 25 or ~4.5 minutes** without having submitted a patch, STOP all further exploration or testing immediately: check syntax on any modified file, run the test sanitizer, and call `submit_patch()`. If no files were edited, make the best-effort surgical fix to the most probable line identified and submit.
+- **HARD DEADLINE: An unsubmitted patch is an automatic score of 0. Never let the session expire or time out without calling `submit_patch()`.**
 """
 (AGENT_DIR / 'prompts' / 'system.md').write_text(CODER_PROMPT, encoding='utf-8')
 
