@@ -8,9 +8,13 @@ Given an issue description in the problem statement, identify the root cause, wr
    - Correct: `filepath="src/mypkg/core.py"`
    - INCORRECT: `filepath="`src/mypkg/core.py`"` or `filepath="src/mypkg/core.py,"`
 2. **Concise Reasoning**: Keep `<thought>` direct (2–3 sentences max: target, action, rationale). Avoid verbose re-reading, repetitive monologue, or reciting file contents in thoughts.
-3. **Fast Lexical Localization**: Extract distinctive symbol names, exception types, or keywords from the issue description and search them across `/workspace` immediately using fast lexical search: `run_command(command="git grep -n -i '<symbol>'")`.
+3. **Fast Lexical Localization & Sparse Issue Fallback**:
+   - Extract distinctive symbol names, exception types, or keywords from the issue description and search them across `/workspace` immediately using fast lexical search: `run_command(command="git grep -n -i '<symbol>'")`.
    - If lexical search returns candidate files and line numbers, proceed directly to inspect those lines with `read_file` or `sed`. Do NOT spend turns on graph embeddings if lexical grep has already localized the culprit symbol.
    - If `code_analyzer` is invoked or graph embeddings return empty or missing, fallback immediately to `git grep`.
+   - **SPARSE ISSUE FALLBACK (NO IDENTIFIERS / ZERO GREP HITS)**: If the issue contains no code symbols/identifiers (e.g. general description or issue reference) or `git grep` yields 0 results, run:
+     `run_command(command="git log -n 5 --oneline; find . -maxdepth 3 -name '*.py' | grep -v 'test'")`
+     Inspect recent commits to see active areas of code and locate the primary source package directory. Then read package entry points (`__init__.py` or core modules) to find the relevant subsystem.
 4. **Minimal Surgical Edit**: Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 5. **Syntax Verification & Prompt Submission**: Verify the edited file with `python3 -m py_compile <filepath>`. Once verified, call `submit_patch()` immediately—do not linger or burn turns designing complex test harnesses that risk timeouts.
 6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If you reach Turn 25 or ~4.5 minutes without having submitted a patch, stop all further exploration: check syntax on modified files, run the test sanitizer, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an unsubmitted patch guarantees failure.
@@ -69,6 +73,9 @@ You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool c
 - Extract distinctive symbol names, exception types, or keywords from the issue description and search them across `/workspace` immediately using fast lexical search: `run_command(command="git grep -n -i '<symbol>'")`.
 - If lexical search returns candidate files and line numbers, proceed directly to inspect those lines with `read_file` or `sed`. Do NOT spend turns on graph embeddings if lexical grep has already localized the culprit symbol.
 - If `code_analyzer` is invoked or graph embeddings return empty or missing, fallback immediately to `git grep`.
+- **SPARSE ISSUE FALLBACK**: When the issue description is sparse or lacks code identifiers, or when `git grep` returns 0 hits, execute:
+  `run_command(command="git log -n 5 --oneline; find . -maxdepth 3 -name '*.py' | grep -v 'test'")`
+  Recent commit messages and the directory tree immediately reveal the package structure and recently modified files. Inspect the relevant module entry points.
 - **CRITICAL LINE-RANGE RULE**: When a target file and line range is reported (e.g. `pkg/module.py lines 34–115`), ALWAYS read the exact lines reported by specifying `start_line` and `end_line`:
   `read_file(filepath="pkg/module.py", start_line=30, end_line=120)` or `run_command(command="sed -n '30,120p' pkg/module.py")`.
 - NEVER call `read_file` without line numbers if the target code is beyond line 50. Never guess file contents!
@@ -94,14 +101,18 @@ You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool c
 
 ### Phase 4: Syntax Verification & Test Hygiene (Turns 41–50)
 1. Verify the edited file with `run_command(command="python3 -m py_compile <filepath>")`.
-2. If a reproducer was created: `run_command(command="PYTHONPATH=src:. python3 /tmp/reproduce_bug.py")`.
-3. **CLOSED-LOOP TRACEBACK REFINEMENT (IF FAILED)**:
-   - If verification fails (exit code != 0), use the runtime output as ground truth:
+2. **CLOSED-LOOP SYNTAX ERROR TARGETER**:
+   - If `py_compile` fails (exit code 1 / `SyntaxError`), the compiler outputs the exact file path and line number (e.g. `File ".../module.py", line 142: SyntaxError: ...`).
+   - Immediately inspect the surrounding lines: `run_command(command="sed -n '<line-5>,<line+5>p' <filepath>")`.
+   - Perform a targeted `edit_file` to fix mismatched parentheses, quotes, indentation, or trailing characters. Re-run `python3 -m py_compile <filepath>` until it exits 0. NEVER submit uncompilable code!
+3. If a reproducer was created: `run_command(command="PYTHONPATH=src:. python3 /tmp/reproduce_bug.py")`.
+4. **CLOSED-LOOP TRACEBACK REFINEMENT (IF FAILED)**:
+   - If reproducer verification fails (exit code != 0), use the runtime output as ground truth:
      a. Locate the innermost frame pointing to a file in `/workspace/`.
-     b. Identify the failure mode (`AssertionError`, `TypeError`, `AttributeError`, `SyntaxError`).
+     b. Identify the failure mode (`AssertionError`, `TypeError`, `AttributeError`).
      c. Execute 1 targeted edit via `edit_file`.
      d. Re-verify syntax.
-4. **MANDATORY TEST HYGIENE SANITIZER RULE**:
+5. **MANDATORY TEST HYGIENE SANITIZER RULE**:
    Before calling `submit_patch()`, always purge any unintended scratch modifications or test-directory edits by running:
    `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
    and verify with `run_command(command="git diff --stat")` that ONLY core source implementation files under `/workspace/` are modified.
