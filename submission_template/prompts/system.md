@@ -48,6 +48,7 @@ Given an issue description in the problem statement, identify the root cause, wr
    - Replaces `old_string` with `new_string` in an existing non-empty file inside /workspace.
    - `old_string` MUST match the exact unescaped file content on disk character-for-character.
    - Always include 3 to 6 lines of unique surrounding context to anchor the replacement cleanly.
+   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple quotes (`"""`), or large comment blocks in `edit_file`, as multiline quotes can corrupt tool parser delimiters. Anchor your replacement strictly on 1–3 lines of unique executable Python statements (e.g. `def ...`, `if ...`, return statements) with small unambiguous string literals.
 
 7. `write_file(filepath: str, content: str) -> str`:
    - Creates or overwrites a file strictly inside `/workspace/`.
@@ -95,7 +96,7 @@ You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool c
 - Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 - Ensure all types used are imported at the top of the file.
 - Call `edit_file(filepath="...", old_string="...", new_string="...")`.
-- If `edit_file` fails with "string not found", read the exact lines with `run_command(command="sed -n '<start>,<end>p' <filepath>")` to copy the verbatim disk string into `old_string`.
+- **VERBATIM SED ANCHOR RECOVERY**: If `edit_file` fails with "string not found", NEVER repeatedly guess indentation or character sequences. Immediately run `run_command(command="sed -n '<line-3>,<line+3>p' <filepath>")` to inspect the exact disk characters and copy the verbatim lines into `old_string` using the minimal unique anchor.
 - Do NOT edit docstrings, markdown, or comments — modify executable Python code only.
 - **ANTI-OVER-ENGINEERING RULE**: Focus strictly on fixing the reported issue. Once the primary changes are made, do NOT start exploratory refactoring of unrelated symbols or chase cosmetic improvements across the repository.
 
