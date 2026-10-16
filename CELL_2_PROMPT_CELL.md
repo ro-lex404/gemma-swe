@@ -24,7 +24,7 @@ shutil.copytree(SAMPLE_SUBMISSION_SRC, AGENT_DIR)
 # 1. Update sampling configuration (thinking budget 384 to prevent runaway reasoning while maintaining strong reasoning)
 (AGENT_DIR / 'configs' / 'sampling.yaml').write_text(
     '# Sampling configuration for Gemma 4 31B\n'
-    'temperature: 0.2\n'
+    'temperature: 0.0\n'
     'top_p: 0.95\n'
     'max_output_tokens: 4096\n'
     'thinking_config:\n'
