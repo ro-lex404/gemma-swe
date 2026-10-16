@@ -1,7 +1,6 @@
 # ADK Agent Configuration for Google - The Gemma 4 Developer Agent Competition
 name: gemma_developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
-adapter: main_lora
 description: Autonomous software engineering agent
 
 # Generation parameters (temperature 0.0, top_p 0.95, max_output_tokens 4096)

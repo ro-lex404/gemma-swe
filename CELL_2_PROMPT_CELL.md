@@ -305,10 +305,12 @@ else:
         else:
             print("No external adapter or submission archive detected in /kaggle/input.")
 
-# Ensure adapters directory structure: if main_lora was placed at AGENT_DIR / 'main_lora', move it under adapters/
-if (AGENT_DIR / 'main_lora').is_dir() and not (AGENT_DIR / 'adapters' / 'main_lora').exists():
-    (AGENT_DIR / 'adapters').mkdir(parents=True, exist_ok=True)
-    shutil.move(str(AGENT_DIR / 'main_lora'), str(AGENT_DIR / 'adapters' / 'main_lora'))
+# Purge AGENT_DIR / 'adapters' if present so discover_adapters discovers 0 adapters and vLLM runs pure base model inference
+if (AGENT_DIR / 'adapters').exists():
+    shutil.rmtree(AGENT_DIR / 'adapters')
+    print("Purged adapters directory for pure base model inference.")
+if (AGENT_DIR / 'main_lora').exists():
+    shutil.rmtree(AGENT_DIR / 'main_lora')
 
 # Purge any disallowed files (e.g. .jinja, .log, .pyc) from submission directory
 for disallowed in list(AGENT_DIR.rglob('*.jinja')) + list(AGENT_DIR.rglob('*.pyc')):
@@ -316,24 +318,9 @@ for disallowed in list(AGENT_DIR.rglob('*.jinja')) + list(AGENT_DIR.rglob('*.pyc
         disallowed.unlink()
         print(f"Purged disallowed file: {disallowed.name}")
 
-# Also remove tokenizer files from adapters directory if present to avoid adk_submission rejection
-for tok_file in (AGENT_DIR / 'adapters').rglob('tokenizer*'):
-    if tok_file.is_file():
-        tok_file.unlink()
-        print(f"Purged tokenizer file from adapters: {tok_file.name}")
-
-# Verify adapters/main_lora/adapter_config.json exists
-main_lora_config = AGENT_DIR / 'adapters' / 'main_lora' / 'adapter_config.json'
-if main_lora_config.exists():
-    print(f"Verified LoRA adapter exists at: {main_lora_config}")
-else:
-    print(f"Notice: {main_lora_config} not detected. Checking for any adapters...")
-    any_adapters = list((AGENT_DIR / 'adapters').rglob('adapter_config.json'))
-    print(f"Existing adapters: {any_adapters}")
-
 # 5. Configure agent.yaml conforming strictly to SandboxedAgentConfig schema
-has_main_lora = main_lora_config.exists() or (AGENT_DIR / 'adapters' / 'main_lora').exists()
-adapter_line = 'adapter: main_lora\n' if has_main_lora else ''
+has_main_lora = False
+adapter_line = ''
 (AGENT_DIR / 'agent.yaml').write_text(
     'name: gemma_developer_agent\n'
     'model: gemma-4-31b-it-qat-w4a16-ct\n'
