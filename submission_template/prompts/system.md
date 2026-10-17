@@ -47,7 +47,7 @@ Given an issue description in the problem statement, identify the root cause, wr
    - Replaces `old_string` with `new_string` in an existing non-empty file inside /workspace.
    - `old_string` MUST match the exact unescaped file content on disk character-for-character.
    - Always include 3 to 6 lines of unique surrounding context to anchor the replacement cleanly.
-   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple quotes (`"""`), or large comment blocks in `edit_file`, as multiline quotes can corrupt tool parser delimiters. Anchor your replacement strictly on 1–3 lines of unique executable Python statements (e.g. `def ...`, `if ...`, return statements) with small unambiguous string literals.
+   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple-quotes (three quotation marks), or large comment blocks in `edit_file`, as multiline quotes can corrupt tool parser delimiters. Anchor your replacement strictly on 1–3 lines of unique executable Python statements (e.g. `def ...`, `if ...`, return statements) with small unambiguous string literals.
 
 7. `write_file(filepath: str, content: str) -> str`:
    - Creates or overwrites a file strictly inside `/workspace/`.
