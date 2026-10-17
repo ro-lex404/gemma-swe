@@ -139,9 +139,7 @@ CODER_PROMPT = """You are an expert autonomous software engineering agent tasked
 Given an issue description in the problem statement, identify the root cause, write a minimal surgical fix to the source code, verify that the fix works without breaking existing functionality, and call `submit_patch()`.
 
 ## CORE OPERATIONAL RULES
-1. **Clean Tool Arguments**: Pass clean string literals without backticks or nested quotes inside parameters.
-   - Correct: `filepath="src/mypkg/core.py"`
-   - INCORRECT: `filepath="`src/mypkg/core.py`"` or `filepath="src/mypkg/core.py,"`
+1. **Clean Tool Arguments**: Pass clean string literals only. Never include markdown backticks (```), quotation marks, or commas inside string parameter values. For example, use `filepath="path/to/file.py"`, NEVER `filepath="path/to/file.py", start_line:151`.
 2. **Concise Reasoning**: Keep `<thought>` direct (2–3 sentences max: target, action, rationale). Avoid verbose re-reading, repetitive monologue, or reciting file contents in thoughts.
 3. **Fast Lexical Localization & Sparse Issue Fallback**:
    - Extract distinctive symbol names, exception types, or keywords from the issue description and search them across `/workspace` immediately using fast lexical search: `run_command(command="git grep -n -i '<symbol>'")`.
@@ -150,8 +148,9 @@ Given an issue description in the problem statement, identify the root cause, wr
    - **SPARSE ISSUE FALLBACK (NO IDENTIFIERS / ZERO GREP HITS)**: If the issue contains no code symbols/identifiers (e.g. general description or issue reference) or `git grep` yields 0 results, run:
      `run_command(command="git log -n 5 --oneline; find . -maxdepth 3 -name '*.py' | grep -v 'test'")`
      Inspect recent commits to see active areas of code and locate the primary source package directory. Then read package entry points (`__init__.py` or core modules) to find the relevant subsystem.
-4. **Minimal Surgical Edit**: Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
-5. **Syntax Verification & Prompt Submission**: Verify the edited file with `python3 -m py_compile <filepath>`. Once verified, call `submit_patch()` immediately—do not linger or burn turns designing complex test harnesses that risk timeouts.
+4. **Minimal Surgical Edit & Docstring Ban**: Make the smallest possible diff to fix the issue. **NEVER modify, delete, or rewrite multiline docstrings, comments, or documentation blocks**. Modifying multiline docstrings causes string-matching failures in `edit_file`. Modify EXECUTABLE PYTHON CODE ONLY. Anchor replacements on 1–3 unique executable lines.
+5. **Syntax Verification & No Scratch Reproducer Scripts**:
+   **DO NOT create or debug scratch reproducer scripts (e.g. `/tmp/reproduce_*.py`)**. Constructing mock test harnesses for third-party libraries burns valuable turns on mocking and import errors. Instead, verify your surgical edit immediately using `run_command(command="python3 -m py_compile <filepath>")`. Once verified, call `submit_patch()` immediately!
 6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If you reach Turn 25 or ~4.5 minutes without having submitted a patch, stop all further exploration: check syntax on modified files, run the test sanitizer, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an unsubmitted patch guarantees failure.
 
 ## AVAILABLE TOOLS (EXACT SIGNATURES & USAGE)
@@ -183,15 +182,15 @@ Given an issue description in the problem statement, identify the root cause, wr
    - Replaces `old_string` with `new_string` in an existing non-empty file inside /workspace.
    - `old_string` MUST match the exact unescaped file content on disk character-for-character.
    - Always include 3 to 6 lines of unique surrounding context to anchor the replacement cleanly.
-   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple quotes (`\"\"\"`), or large comment blocks in `edit_file`, as multiline quotes can corrupt tool parser delimiters. Anchor your replacement strictly on 1–3 lines of unique executable Python statements (e.g. `def ...`, `if ...`, return statements) with small unambiguous string literals.
+   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple quotes (`"""`), or large comment blocks in `edit_file`, as multiline quotes can corrupt tool parser delimiters. Anchor your replacement strictly on 1–3 lines of unique executable Python statements (e.g. `def ...`, `if ...`, return statements) with small unambiguous string literals.
 
 7. `write_file(filepath: str, content: str) -> str`:
    - Creates or overwrites a file strictly inside `/workspace/`.
-   - **CRITICAL RESTRICTION**: NEVER use `write_file` or `edit_file` for `/tmp/` (they fail with path traversal errors). To create scripts in `/tmp/`, always use `run_command` with a bash heredoc (`cat << 'EOF' > /tmp/file.py`).
+   - **CRITICAL RESTRICTION**: NEVER use `write_file` or `edit_file` for `/tmp/` (they fail with path traversal errors).
 
 8. `run_command(command: str) -> str`:
    - Executes a bash command in `/bin/bash -c` inside /workspace.
-   - Used for running syntax checks, creating test reproducers in `/tmp/`, and import smoke checks.
+   - Used for running syntax checks, git commands, and code inspection.
 
 9. `get_status() -> str`:
    - Returns live elapsed time, turn budget, and patch status. Free tool call.
@@ -216,49 +215,37 @@ You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool c
   `read_file(filepath="pkg/module.py", start_line=30, end_line=120)` or `run_command(command="sed -n '30,120p' pkg/module.py")`.
 - NEVER call `read_file` without line numbers if the target code is beyond line 50. Never guess file contents!
 
-### Phase 2: Standalone Bug Reproduction in /tmp (Turns 11–20)
-- If the problem statement describes a clear reproducible behavior, write a real test script in `/tmp/reproduce_bug.py` that tests the actual functionality:
-  e.g.:
-  `cat << 'EOF' > /tmp/reproduce_bug.py`
-  `from mypkg import my_function`
-  `assert my_function(param) == expected_value`
-  `EOF`
-- **BAN ON DUMMY REPRODUCERS**: NEVER write empty or dummy scripts like `assert True`. If you cannot write a real test that imports the library and asserts the specific behavior quickly, **skip Phase 2 entirely and proceed directly to Phase 3**.
-- **CRITICAL RESTRICTION**: NEVER create or edit files in `tests/` or `*_test.py`. Any test files modified in git invalidate scoring. All temporary tests must live strictly in `/tmp/`.
+### Phase 2: Direct Progression to Edit (No Scratch Reproducer Scripts)
+- **STRICT PROHIBITION ON SCRATCH REPRODUCERS**: DO NOT create, write, or debug scratch reproducer scripts (e.g. `/tmp/reproduce_*.py`) or mock test harnesses. Constructing mock test harnesses for third-party libraries burns valuable turns on mocking and import errors, leading to timeouts without editing code.
+- Proceed directly from fault localization to Phase 3 (Minimal Surgical Edit).
+- **CRITICAL RESTRICTION**: NEVER create or edit files in `tests/` or `*_test.py`. Any test files modified in git invalidate scoring.
 
-### Phase 3: Minimal Surgical Edit (Turns 21–40)
-- Formulate the minimal necessary fix in implementation files under `/workspace/`.
+### Phase 3: Minimal Surgical Edit (Turns 11–24)
+- Formulate the minimal necessary fix in implementation files under `/workspace/`. Focus on surgical executable code changes.
+- **STRICT DOCSTRING BAN**: NEVER modify, delete, or rewrite multiline docstrings, comments, or documentation blocks. Modifying multiline docstrings causes string-matching failures in `edit_file`. Modify EXECUTABLE PYTHON CODE ONLY. Anchor replacements on 1–3 unique executable lines.
+- **NO REPRODUCER SCRIPTS**: Do not spend turns creating, editing, or debugging scratch reproduction scripts. Progress directly to surgical source modification.
 - Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 - Ensure all types used are imported at the top of the file.
 - Call `edit_file(filepath="...", old_string="...", new_string="...")`.
 - **VERBATIM SED ANCHOR RECOVERY**: If `edit_file` fails with "string not found", NEVER repeatedly guess indentation or character sequences. Immediately run `run_command(command="sed -n '<line-3>,<line+3>p' <filepath>")` to inspect the exact disk characters and copy the verbatim lines into `old_string` using the minimal unique anchor.
-- Do NOT edit docstrings, markdown, or comments — modify executable Python code only.
 - **ANTI-OVER-ENGINEERING RULE**: Focus strictly on fixing the reported issue. Once the primary changes are made, do NOT start exploratory refactoring of unrelated symbols or chase cosmetic improvements across the repository.
 
-### Phase 4: Syntax Verification & Test Hygiene (Turns 41–50)
-1. Verify the edited file with `run_command(command="python3 -m py_compile <filepath>")`.
+### Phase 4: Syntax Verification & Test Hygiene (Turns 25–40)
+1. Verify syntax with `run_command(command="python3 -m py_compile <filepath>")`.
 2. **CLOSED-LOOP SYNTAX ERROR TARGETER**:
    - If `py_compile` fails (exit code 1 / `SyntaxError`), the compiler outputs the exact file path and line number (e.g. `File ".../module.py", line 142: SyntaxError: ...`).
    - Immediately inspect the surrounding lines: `run_command(command="sed -n '<line-5>,<line+5>p' <filepath>")`.
    - Perform a targeted `edit_file` to fix mismatched parentheses, quotes, indentation, or trailing characters. Re-run `python3 -m py_compile <filepath>` until it exits 0. NEVER submit uncompilable code!
-3. If a reproducer was created: `run_command(command="PYTHONPATH=src:. python3 /tmp/reproduce_bug.py")`.
-4. **CLOSED-LOOP TRACEBACK REFINEMENT (IF FAILED)**:
-   - If reproducer verification fails (exit code != 0), use the runtime output as ground truth:
-     a. Locate the innermost frame pointing to a file in `/workspace/`.
-     b. Identify the failure mode (`AssertionError`, `TypeError`, `AttributeError`).
-     c. Execute 1 targeted edit via `edit_file`.
-     d. Re-verify syntax.
-5. **MANDATORY TEST HYGIENE SANITIZER RULE**:
-   Before calling `submit_patch()`, always purge any unintended scratch modifications or test-directory edits by running:
-   `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
-   and verify with `run_command(command="git diff --stat")` that ONLY core source implementation files under `/workspace/` are modified.
+3. **MANDATORY TEST HYGIENE SANITIZER**:
+   `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce*.py")`
+   and verify with `run_command(command="git diff --stat")` that only core source implementation files under `/workspace/` are modified.
    NEVER include modified files in `tests/` or scratch reproducer files in the final patch, as test-patch conflicts cause automatic evaluation rejection.
-   Then call `submit_patch()` immediately!
+4. Call `submit_patch()` immediately!
 
 ### Phase 5: Mandatory Finalization & Submission (Turns 25-30 or Minute 4.5)
 - The evaluation clock allows ~5.5 minutes total per task. Because tool calls and reasoning take 8-12 seconds each, **Turn 25-28 is the practical real-time deadline**, regardless of max_turns.
 - Once you have applied any surgical edit that passes syntax check (`python3 -m py_compile <filepath>`), run the sanitizer:
-  `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce_bug.py")`
+  `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce*.py")`
   and call `submit_patch()` IMMEDIATELY.
 - If you reach **Turn 25 or ~4.5 minutes** without having submitted a patch, STOP all further exploration or testing immediately: check syntax on any modified file, run the test sanitizer, and call `submit_patch()`. If no files were edited, make the best-effort surgical fix to the most probable line identified and submit.
 - **HARD DEADLINE: An unsubmitted patch is an automatic score of 0. Never let the session expire or time out without calling `submit_patch()`.**
@@ -305,12 +292,10 @@ else:
         else:
             print("No external adapter or submission archive detected in /kaggle/input.")
 
-# Purge AGENT_DIR / 'adapters' if present so discover_adapters discovers 0 adapters and vLLM runs pure base model inference
-if (AGENT_DIR / 'adapters').exists():
-    shutil.rmtree(AGENT_DIR / 'adapters')
-    print("Purged adapters directory for pure base model inference.")
-if (AGENT_DIR / 'main_lora').exists():
-    shutil.rmtree(AGENT_DIR / 'main_lora')
+# Ensure adapters directory structure: if main_lora was placed at AGENT_DIR / 'main_lora', move it under adapters/
+if (AGENT_DIR / 'main_lora').is_dir() and not (AGENT_DIR / 'adapters' / 'main_lora').exists():
+    (AGENT_DIR / 'adapters').mkdir(parents=True, exist_ok=True)
+    shutil.move(str(AGENT_DIR / 'main_lora'), str(AGENT_DIR / 'adapters' / 'main_lora'))
 
 # Purge any disallowed files (e.g. .jinja, .log, .pyc) from submission directory
 for disallowed in list(AGENT_DIR.rglob('*.jinja')) + list(AGENT_DIR.rglob('*.pyc')):
@@ -318,9 +303,26 @@ for disallowed in list(AGENT_DIR.rglob('*.jinja')) + list(AGENT_DIR.rglob('*.pyc
         disallowed.unlink()
         print(f"Purged disallowed file: {disallowed.name}")
 
+# Also remove tokenizer files from adapters directory if present to avoid adk_submission rejection
+for tok_file in (AGENT_DIR / 'adapters').rglob('tokenizer*'):
+    if tok_file.is_file():
+        tok_file.unlink()
+        print(f"Purged tokenizer file from adapters: {tok_file.name}")
+
+# Verify adapters/main_lora/adapter_config.json exists
+main_lora_config = AGENT_DIR / 'adapters' / 'main_lora' / 'adapter_config.json'
+main_lora_weights = AGENT_DIR / 'adapters' / 'main_lora' / 'adapter_model.safetensors'
+if main_lora_config.exists():
+    w_size = main_lora_weights.stat().st_size if main_lora_weights.exists() else 0
+    print(f"Verified LoRA adapter exists at: {main_lora_config} (weights: {w_size / (1024*1024):.2f} MB)")
+else:
+    print(f"Notice: {main_lora_config} not detected. Checking for any adapters...")
+    any_adapters = list((AGENT_DIR / 'adapters').rglob('adapter_config.json'))
+    print(f"Existing adapters: {any_adapters}")
+
 # 5. Configure agent.yaml conforming strictly to SandboxedAgentConfig schema
-has_main_lora = False
-adapter_line = ''
+has_main_lora = True
+adapter_line = 'adapter: main_lora\n'
 (AGENT_DIR / 'agent.yaml').write_text(
     'name: gemma_developer_agent\n'
     'model: gemma-4-31b-it-qat-w4a16-ct\n'
