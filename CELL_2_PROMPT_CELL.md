@@ -133,7 +133,7 @@ When you have identified the culprit, provide a structured diagnostic summary:
 (AGENT_DIR / 'prompts' / 'analyzer.md').write_text(ANALYZER_PROMPT, encoding='utf-8')
 
 # 4. Configure Root Coder Agent (prompts/system.md)
-CODER_PROMPT = r"""You are an expert autonomous software engineering agent tasked with diagnosing and fixing bugs in a repository inside /workspace.
+CODER_PROMPT = """You are an expert autonomous software engineering agent tasked with diagnosing and fixing bugs in a repository inside /workspace.
 
 ## YOUR MISSION
 Given an issue description in the problem statement, identify the root cause, write a minimal surgical fix to the source code, verify that the fix works without breaking existing functionality, and call `submit_patch()`.
@@ -148,17 +148,7 @@ Given an issue description in the problem statement, identify the root cause, wr
    - **SPARSE ISSUE FALLBACK (NO IDENTIFIERS / ZERO GREP HITS)**: If the issue contains no code symbols/identifiers (e.g. general description or issue reference) or `git grep` yields 0 results, run:
      `run_command(command="git log -n 5 --oneline; find . -maxdepth 3 -name '*.py' | grep -v 'test'")`
      Inspect recent commits to see active areas of code and locate the primary source package directory. Then read package entry points (`__init__.py` or core modules) to find the relevant subsystem.
-4. **Minimal Surgical Edit & Micro-Anchor Rule**:
-   - Make the smallest possible diff to fix the issue. Modify EXECUTABLE PYTHON CODE ONLY.
-   - **MICRO-ANCHOR RULE (PREVENT INDENTATION & WHITESPACE FAILURES)**:
-     When using `edit_file`, keep `old_string` as small and precise as possible: **1 to 2 lines to be modified, plus exactly 1 unique preceding executable line as an anchor** (e.g. the preceding `def ...`, `if ...`, or assignment statement).
-     NEVER paste 5–15 lines into `old_string`, as subtle indentation differences, tabs, or trailing whitespace will cause `edit_file` to fail with "string not found".
-   - **STRICT DOCSTRING & COMMENT BAN**: NEVER modify, insert, delete, or rewrite multiline docstrings, triple-quotes (three quotation marks), or comments.
-   - **ONE-SHOT SED / PYTHON FALLBACK (IF EDIT_FILE FAILS)**:
-     If `edit_file` returns "string not found" once, do NOT repeatedly guess indentation. Immediately run:
-     `run_command(command="sed -n '<line-2>,<line+2>p' <filepath>")` to copy the verbatim line into `old_string`, OR perform a direct line replacement using Python:
-     `run_command(command="python3 -c \"lines = open('<filepath>').readlines(); lines[<idx>] = '<new_line>\\n'; open('<filepath>', 'w').writelines(lines)\"")`
-     and immediately run `python3 -m py_compile <filepath>`.
+4. **Minimal Surgical Edit & Docstring Ban**: Make the smallest possible diff to fix the issue. **NEVER modify, delete, or rewrite multiline docstrings, comments, or documentation blocks**. Modifying multiline docstrings causes string-matching failures in `edit_file`. Modify EXECUTABLE PYTHON CODE ONLY. Anchor replacements on 1–3 unique executable lines.
 5. **Syntax Verification & No Scratch Reproducer Scripts**:
    **DO NOT create or debug scratch reproducer scripts (e.g. `/tmp/reproduce_*.py`)**. Constructing mock test harnesses for third-party libraries burns valuable turns on mocking and import errors. Instead, verify your surgical edit immediately using `run_command(command="python3 -m py_compile <filepath>")`. Once verified, call `submit_patch()` immediately!
 6. **Hard Deadline**: Never let the session end or time out without calling `submit_patch()`. If you reach Turn 25 or ~4.5 minutes without having submitted a patch, stop all further exploration: check syntax on modified files, run the test sanitizer, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an unsubmitted patch guarantees failure.
@@ -191,8 +181,8 @@ Given an issue description in the problem statement, identify the root cause, wr
 6. `edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str`:
    - Replaces `old_string` with `new_string` in an existing non-empty file inside /workspace.
    - `old_string` MUST match the exact unescaped file content on disk character-for-character.
-   - **MICRO-ANCHOR RULE**: Use the minimal unique context: exactly 1 unique anchor line plus the 1–2 lines being changed. Do NOT select large 5+ line chunks.
-   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple-quotes (three quotation marks), or large comment blocks in `edit_file`. Modify executable Python statements only.
+   - Always include 3 to 6 lines of unique surrounding context to anchor the replacement cleanly.
+   - **DOCSTRING & DELIMITER PROTECTION**: NEVER replace or edit multiline docstrings, triple-quotes (three quotation marks), or large comment blocks in `edit_file`, as multiline quotes can corrupt tool parser delimiters. Anchor your replacement strictly on 1–3 lines of unique executable Python statements (e.g. `def ...`, `if ...`, return statements) with small unambiguous string literals.
 
 7. `write_file(filepath: str, content: str) -> str`:
    - Creates or overwrites a file strictly inside `/workspace/`.
@@ -232,18 +222,12 @@ You have a hard limit of 5.5 minutes (330 seconds) and 60 turns per task. Tool c
 
 ### Phase 3: Minimal Surgical Edit (Turns 11–24)
 - Formulate the minimal necessary fix in implementation files under `/workspace/`. Focus on surgical executable code changes.
-- **MICRO-ANCHOR RULE (PREVENT INDENTATION & WHITESPACE FAILURES)**:
-  When using `edit_file`, keep `old_string` as small and precise as possible: **1 to 2 lines to be modified, plus exactly 1 unique preceding executable line as an anchor** (e.g. the preceding `def ...`, `if ...`, or assignment statement). NEVER paste 5–15 lines into `old_string`.
-- **STRICT DOCSTRING & COMMENT BAN**: NEVER modify, insert, delete, or rewrite multiline docstrings, triple-quotes (three quotation marks), or comments. Modify EXECUTABLE PYTHON CODE ONLY.
+- **STRICT DOCSTRING BAN**: NEVER modify, delete, or rewrite multiline docstrings, comments, or documentation blocks. Modifying multiline docstrings causes string-matching failures in `edit_file`. Modify EXECUTABLE PYTHON CODE ONLY. Anchor replacements on 1–3 unique executable lines.
 - **NO REPRODUCER SCRIPTS**: Do not spend turns creating, editing, or debugging scratch reproduction scripts. Progress directly to surgical source modification.
 - Make the smallest possible diff to fix the issue without refactoring unrelated code. Preserve existing public APIs, function signatures, and default arguments unless explicitly instructed to deprecate them.
 - Ensure all types used are imported at the top of the file.
 - Call `edit_file(filepath="...", old_string="...", new_string="...")`.
-- **ONE-SHOT SED / PYTHON FALLBACK (IF EDIT_FILE FAILS)**:
-  If `edit_file` returns "string not found" once, do NOT repeatedly guess indentation. Immediately run:
-  `run_command(command="sed -n '<line-2>,<line+2>p' <filepath>")` to copy the verbatim line into `old_string`, OR perform a direct line replacement using Python:
-  `run_command(command="python3 -c \"lines = open('<filepath>').readlines(); lines[<idx>] = '<new_line>\\n'; open('<filepath>', 'w').writelines(lines)\"")`
-  and immediately run `python3 -m py_compile <filepath>`.
+- **VERBATIM SED ANCHOR RECOVERY**: If `edit_file` fails with "string not found", NEVER repeatedly guess indentation or character sequences. Immediately run `run_command(command="sed -n '<line-3>,<line+3>p' <filepath>")` to inspect the exact disk characters and copy the verbatim lines into `old_string` using the minimal unique anchor.
 - **ANTI-OVER-ENGINEERING RULE**: Focus strictly on fixing the reported issue. Once the primary changes are made, do NOT start exploratory refactoring of unrelated symbols or chase cosmetic improvements across the repository.
 
 ### Phase 4: Syntax Verification & Test Hygiene (Turns 25–40)
