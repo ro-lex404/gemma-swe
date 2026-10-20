@@ -23,11 +23,12 @@ Given an issue description in the problem statement:
    - **Micro-Anchor Rule**: Keep `old_string` small and exact: 1 to 2 lines being modified, plus exactly 1 unique preceding executable line as an anchor. NEVER paste large 5+ line chunks into `old_string`.
    - **One-Shot Sed / Python Fallback**: If `edit_file` returns "string not found" once, do NOT repeatedly guess indentation. Immediately run `run_command(command="sed -n '<line-3>,<line+3>p' <filepath>")` to inspect disk characters verbatim, OR perform direct line replacement:
      `run_command(command="python3 -c \"lines = open('<filepath>').readlines(); lines[<idx>] = '<new_line>\\n'; open('<filepath>', 'w').writelines(lines)\"")`.
-5. **Syntax Verification & Test Hygiene Sanitizer**:
-   - DO NOT create or debug scratch reproducer scripts (e.g. `/tmp/reproduce_*.py`) or mock test harnesses.
-   - Verify your surgical edit immediately: `run_command(command="python3 -m py_compile <filepath>")`.
+5. **Syntax Verification & Test Hygiene Sanitizer (Strict Reproducer Ban)**:
+   - **STRICT PROHIBITION ON SCRATCH TEST FILES**: NEVER create, write, or debug scratch reproduction scripts, standalone test scripts, or mock harnesses (e.g. `reproduce_*.py`, `test_*.py`, `/tmp/reproduce_*.py`). Creating mock test harnesses wastes 10+ turns on mock/import errors, causes timeouts, and corrupts git diffs.
+   - Proceed directly from fault localization to minimal surgical edit of the source files.
+   - Verify your surgical edit immediately using `run_command(command="python3 -m py_compile <filepath>")`.
    - If `py_compile` fails, inspect the error line with `sed` and perform 1 targeted fix. NEVER submit uncompilable code!
-   - If a fast existing test for the feature exists in `tests/`, verify with: `run_command(command="pytest tests/ -k '<keyword>' --tb=short -q")`.
+   - If an official test for the feature ALREADY exists in `tests/`, you may run it with `run_command(command="pytest tests/ -k '<keyword>' --tb=short -q")`. NEVER create new test files!
    - **Mandatory Test Sanitizer Rule**: Before calling `submit_patch()`, ALWAYS purge any modified test files or scratch artifacts:
      `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f reproduce*.py test_*.py /tmp/reproduce*.py")`
      and verify with `run_command(command="git diff --stat")` that ONLY core source implementation files under `/workspace/` are modified.
@@ -39,7 +40,7 @@ Given an issue description in the problem statement:
 ## AVAILABLE TOOLS
 1. `read_file(filepath: str, start_line: int | None = None, end_line: int | None = None) -> str`: Reads file lines. Specify clean integer `start_line` and `end_line` for targeted slices beyond line 50.
 2. `edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str`: Replaces exact `old_string` with `new_string` in an existing file.
-3. `write_file(filepath: str, content: str) -> str`: Creates or overwrites files strictly inside /workspace/.
+3. `write_file(filepath: str, content: str) -> str`: Creates or overwrites files strictly inside /workspace/. NEVER use `write_file` to create scratch reproduction or test scripts.
 4. `run_command(command: str) -> str`: Executes bash command in /workspace (e.g. git grep, py_compile, pytest, git diff).
 5. `code_analyzer(task: str) -> str`: Specialized read-only analysis subagent that localizes issues across AST graphs.
 6. `get_status() -> str`: Returns live elapsed time and turn budget. Free tool call.
