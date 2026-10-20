@@ -165,7 +165,7 @@ Given an issue description in the problem statement:
    - If `py_compile` fails, inspect the error line with `sed` and perform 1 targeted fix. NEVER submit uncompilable code!
    - If a fast existing test for the feature exists in `tests/`, verify with: `run_command(command="pytest tests/ -k '<keyword>' --tb=short -q")`.
    - **Mandatory Test Sanitizer Rule**: Before calling `submit_patch()`, ALWAYS purge any modified test files or scratch artifacts:
-     `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f /tmp/reproduce*.py")`
+     `run_command(command="git checkout -- tests/ 2>/dev/null; rm -f reproduce*.py test_*.py /tmp/reproduce*.py")`
      and verify with `run_command(command="git diff --stat")` that ONLY core source implementation files under `/workspace/` are modified.
    - Call `submit_patch()` immediately!
 6. **Hard Deadline (Minute 4.5 / Turn 25)**:
