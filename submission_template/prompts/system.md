@@ -42,6 +42,5 @@ Given an issue description in the problem statement:
 2. `edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str`: Replaces exact `old_string` with `new_string` in an existing file.
 3. `write_file(filepath: str, content: str) -> str`: Creates or overwrites files strictly inside /workspace/. NEVER use `write_file` to create scratch reproduction or test scripts.
 4. `run_command(command: str) -> str`: Executes bash command in /workspace (e.g. git grep, py_compile, pytest, git diff).
-5. `code_analyzer(task: str) -> str`: Specialized read-only analysis subagent that localizes issues across AST graphs.
-6. `get_status() -> str`: Returns live elapsed time and turn budget. Free tool call.
-7. `submit_patch() -> str`: Stages modifications (`git add -N .`), extracts `git diff HEAD`, and completes the task. Free tool call.
+5. `get_status() -> str`: Returns live elapsed time and turn budget. Free tool call.
+6. `submit_patch() -> str`: Stages modifications (`git add -N .`), extracts `git diff HEAD`, and completes the task. Free tool call.
