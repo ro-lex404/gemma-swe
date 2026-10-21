@@ -7,7 +7,7 @@ from pathlib import Path
 REPO_DIR = Path(__file__).resolve().parent.parent
 ZIP_FILE = str(REPO_DIR / "submission.zip")
 COMPETITION = "gemma-4-developer-agent"
-MESSAGE = "Gemma 4 31B SWE Agent - Lean Targeted Prompt + Calibrated LoRA (Alpha=16) - 44.4% Held-Out Panel"
+MESSAGE = "Gemma 4 31B SWE Agent - Ultra-Lean Toolset (6 Tools) + T=0.4 + Calibrated LoRA (Alpha=16)"
 
 def main():
     print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Initiating competition submission...")
