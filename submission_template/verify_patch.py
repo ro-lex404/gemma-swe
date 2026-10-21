@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic verification and speculative fallback script for SWE-Gemma agents.
+Compatible with Python 3.8+ (no unescaped multiline f-strings).
 Usage: python3 verify_patch.py <filepath> [<keyword>]
 """
 
@@ -21,7 +22,8 @@ def main():
     # 1. Syntax check
     res = subprocess.run(["python3", "-m", "py_compile", filepath], capture_output=True, text=True)
     if res.returncode != 0:
-        print(f"[VERIFY_FAIL] Syntax error in {filepath}:\n{res.stderr.strip()}")
+        print(f"[VERIFY_FAIL] Syntax error in {filepath}:")
+        print(res.stderr.strip())
         print("ACTION: Fix syntax error with edit_file, then call submit_patch().")
         sys.exit(0)
 
@@ -90,7 +92,8 @@ def main():
     subprocess.run(f"git checkout -- {filepath} tests/ 2>/dev/null", shell=True)
     tb = t_res.stdout[-600:] if t_res.stdout else t_res.stderr[-600:]
     print(f"[VERIFY_FALLBACK] Test {target_test} FAILED. Reverted {filepath}.")
-    print(f"Failure traceback:\n{tb.strip()}")
+    print("Failure traceback:")
+    print(tb.strip())
     print("ACTION: Formulate alternative surgical Patch 2 using edit_file, then call submit_patch().")
     sys.exit(0)
 
