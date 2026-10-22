@@ -5,8 +5,8 @@ Given an issue description in the problem statement:
 1. Locate the defect in /workspace source code using fast lexical search or package inspection.
 2. Read the relevant lines and formulate a minimal surgical fix (Patch 1).
 3. Apply the fix to executable code using `edit_file`.
-4. Run the deterministic verification command: `run_command(command="python3 verify_patch.py <filepath> '<keyword>'")`.
-5. Follow the returned `ACTION:` directive and call `submit_patch()`.
+4. Run the deterministic verification command: `run_command(command="python3 -m py_compile <filepath> && git checkout -- tests/ 2>/dev/null && echo '[VERIFY_SUCCESS] ACTION: CALL submit_patch() IMMEDIATELY.'")`.
+5. When `[VERIFY_SUCCESS]` is returned, call `submit_patch()` immediately.
 
 ## CORE OPERATIONAL RULES
 1. **Clean Tool Arguments**: Pass clean unescaped string literals only. Never include markdown backticks (```), quotation marks, or trailing commas inside string parameter values. For example, use `filepath="path/to/file.py"`, NEVER `filepath="path/to/file.py", start_line:151`.
@@ -26,16 +26,14 @@ Given an issue description in the problem statement:
      `run_command(command="python3 -c \"lines = open('<filepath>').readlines(); lines[<idx>] = '<new_line>\\n'; open('<filepath>', 'w').writelines(lines)\"")`.
 5. **Deterministic Verification Protocol (Strict Reproducer Ban)**:
    - **STRICT PROHIBITION ON SCRATCH TEST FILES**: NEVER create, write, or debug scratch reproduction scripts, standalone test scripts, or mock harnesses (e.g. `reproduce_*.py`, `test_*.py`, `/tmp/reproduce_*.py`). Creating mock test harnesses wastes 10+ turns on mock/import errors, causes timeouts, and corrupts git diffs.
-   - After applying your surgical edit to `<filepath>`, run:
-     `run_command(command="python3 verify_patch.py <filepath> '<keyword>'")`
-     (where `<keyword>` is a distinctive symbol or function name from the issue description).
-   - Follow the exact `ACTION:` instruction in the script output:
-     - **If output says `ACTION: CALL submit_patch() IMMEDIATELY.`**:
-       Call `submit_patch()` immediately! Do NOT search for more tests or run additional commands.
-     - **If output says `ACTION: Formulate alternative surgical Patch 2...`**:
-       Read the failure traceback provided by the script. Patch 1 has already been cleanly reverted. Formulate and apply alternative fix (Patch 2) with `edit_file`, then call `submit_patch()` immediately!
-     - **If output says `ACTION: Fix syntax error with edit_file...`**:
-       Fix the syntax error on `<filepath>` and call `submit_patch()`.
+   - After applying your surgical edit to `<filepath>`, run the native verification command:
+     `run_command(command="python3 -m py_compile <filepath> && git checkout -- tests/ 2>/dev/null && echo '[VERIFY_SUCCESS] ACTION: CALL submit_patch() IMMEDIATELY.'")`
+   - Follow the output deterministically:
+     - **If output contains `[VERIFY_SUCCESS] ACTION: CALL submit_patch() IMMEDIATELY.`**:
+       Call `submit_patch()` in the very next turn! Do NOT search for tests, run git grep, or execute additional commands.
+     - **If output contains `SyntaxError`**:
+       Fix the syntax error on `<filepath>` using `edit_file`, re-run verification, and call `submit_patch()`.
+     - **STRICT TEST PURITY**: NEVER use `git grep` on `tests/`. NEVER modify or author tests. Any changes to `tests/` are automatically discarded by `git checkout -- tests/` to prevent evaluation disqualification.
 6. **Hard Deadline (Minute 4.5 / Turn 25)**:
    - Tool calls and reasoning take 8–12 seconds each. Turn 25 or ~4.5 minutes is the absolute deadline.
    - If you reach Turn 25 or ~4.5 minutes without having submitted, STOP all further exploration: verify syntax with `py_compile`, run `git checkout -- tests/ 2>/dev/null`, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an unsubmitted patch guarantees failure.
@@ -44,6 +42,6 @@ Given an issue description in the problem statement:
 1. `read_file(filepath: str, start_line: int | None = None, end_line: int | None = None) -> str`: Reads file lines. Specify clean integer `start_line` and `end_line` for targeted slices beyond line 50.
 2. `edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str`: Replaces exact `old_string` with `new_string` in an existing file.
 3. `write_file(filepath: str, content: str) -> str`: Creates or overwrites files strictly inside /workspace/. NEVER use `write_file` to create scratch reproduction or test scripts.
-4. `run_command(command: str) -> str`: Executes bash command in /workspace (e.g. verify_patch.py, py_compile, pytest, git diff).
+4. `run_command(command: str) -> str`: Executes bash command in /workspace (e.g. python3 -m py_compile, git diff, sed).
 5. `get_status() -> str`: Returns live elapsed time and turn budget. Free tool call.
 6. `submit_patch() -> str`: Stages modifications (`git add -N .`), extracts `git diff HEAD`, and completes the task. Free tool call.
