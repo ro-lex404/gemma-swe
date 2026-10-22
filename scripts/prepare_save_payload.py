@@ -1,6 +1,8 @@
+from pathlib import Path
 import json
 
-nb_text = open("notebooks/getting-started-gemma-4-developer-agent.ipynb", encoding="utf-8").read()
+base_dir = Path(__file__).resolve().parent.parent
+nb_text = (base_dir / "notebooks" / "getting-started-gemma-4-developer-agent.ipynb").read_text(encoding="utf-8")
 
 req = {
     "id": 136763635,
@@ -33,7 +35,7 @@ req = {
     "categoryIds": ["gpu"]
 }
 
-with open("scripts/save_payload.json", "w", encoding="utf-8") as f:
+with open(base_dir / "scripts" / "save_payload.json", "w", encoding="utf-8") as f:
     json.dump({"request": req}, f)
 
 print("Saved payload successfully.")
