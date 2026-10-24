@@ -1,0 +1,12 @@
+name: gemma_developer_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Autonomous software engineering agent
+generate_content_config: !include configs/sampling.yaml
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - submit_patch
+  - get_status
+  - read_file
+  - edit_file
+  - write_file

@@ -1,0 +1,174 @@
+[{"stream_name":"stderr","time":10.342660565,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.342702215,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.342706042,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.342708247000001,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.087898677,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.087922824,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.087925799,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.087928743,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.924326006,"data":"Resolved wheelhouse directory: /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse\n"}
+,{"stream_name":"stdout","time":12.924348205,"data":"Installing 41 wheels from /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse...\n"}
+,{"stream_name":"stdout","time":81.52794399,"data":"Wheelhouse installation complete.\n"}
+,{"stream_name":"stdout","time":118.727620051,"data":"Copied README.md (5196 bytes) to /kaggle/working/sample_submission/adapters/main_lora\n"}
+,{"stream_name":"stdout","time":118.727646874,"data":"Copied adapter_config.json (1139 bytes) to /kaggle/working/sample_submission/adapters/main_lora\n"}
+,{"stream_name":"stdout","time":121.459951762,"data":"Copied adapter_model.safetensors (180129488 bytes) to /kaggle/working/sample_submission/adapters/main_lora\n"}
+,{"stream_name":"stdout","time":121.459978861,"data":"Purged dummy tool_lora from submission adapters.\n"}
+,{"stream_name":"stdout","time":121.459982397,"data":"Calibrated main_lora lora_alpha to 16 (scaling factor 1.0).\n"}
+,{"stream_name":"stdout","time":121.459985111,"data":"Verified LoRA adapter exists at: /kaggle/working/sample_submission/adapters/main_lora/adapter_config.json (weights: 171.78 MB)\n"}
+,{"stream_name":"stdout","time":121.459987835,"data":"Configured robust agent and subagent architecture successfully!\n"}
+,{"stream_name":"stdout","time":121.705643775,"data":"Data directory: /kaggle/input/competitions/gemma-4-developer-agent\n"}
+,{"stream_name":"stdout","time":121.705664154,"data":"Agent directory: /kaggle/working/sample_submission\n"}
+,{"stream_name":"stdout","time":121.705667634,"data":"Loaded 129 tasks from tasks.jsonl\n"}
+,{"stream_name":"stdout","time":121.705670162,"data":"  - fastapi_15661 (fastapi/fastapi @ ee22a4b8)\n"}
+,{"stream_name":"stdout","time":121.705672682,"data":"  - fastapi_15588 (fastapi/fastapi @ cb83b83d)\n"}
+,{"stream_name":"stdout","time":121.705675059,"data":"  - fastapi_15589 (fastapi/fastapi @ 22b02e26)\n"}
+,{"stream_name":"stdout","time":121.70567734,"data":"  - fastapi_15030 (fastapi/fastapi @ 48d58ae3)\n"}
+,{"stream_name":"stdout","time":121.705679734,"data":"  - fastapi_14962 (fastapi/fastapi @ 1e78a36b)\n"}
+,{"stream_name":"stdout","time":124.708778108,"data":"Graph for fastapi/fastapi (fastapi_15661):\n"}
+,{"stream_name":"stdout","time":124.708808771,"data":"  Nodes: 4263, Edges: 2430\n"}
+,{"stream_name":"stdout","time":124.70881319,"data":"\n"}
+,{"stream_name":"stdout","time":124.70881699,"data":"Neighbors of 'custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute.get_route_handler' (showing up to 5):\n"}
+,{"stream_name":"stdout","time":124.708833457,"data":"  - fastapi/fastapi;custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute\n"}
+,{"stream_name":"stdout","time":124.70883678,"data":"  - fastapi/fastapi;fastapi.exceptions.HTTPException\n"}
+,{"stream_name":"stdout","time":124.708839913,"data":"  - fastapi/fastapi;fastapi.exceptions.RequestValidationError\n"}
+,{"stream_name":"stdout","time":124.708842987,"data":"\n"}
+,{"stream_name":"stdout","time":124.708845844,"data":"Top similar nodes to 'custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute.get_route_handler':\n"}
+,{"stream_name":"stdout","time":124.708849054,"data":"  - custom_request_and_route.tutorial002_an_py310.ValidationErrorLoggingRoute.get_route_handler (similarity=1.0000)\n"}
+,{"stream_name":"stdout","time":124.708852307,"data":"  - fastapi.routing.APIRouter.__init__ (similarity=0.9996)\n"}
+,{"stream_name":"stdout","time":124.708855267,"data":"  - fastapi.applications.FastAPI.setup (similarity=0.9993)\n"}
+,{"stream_name":"stdout","time":124.708858308,"data":"  - custom_request_and_route.tutorial002_an_py310.ValidationErrorLoggingRoute (similarity=0.9991)\n"}
+,{"stream_name":"stdout","time":124.708861476,"data":"  - custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute (similarity=0.9991)\n"}
+,{"stream_name":"stdout","time":124.708864789,"data":"\n"}
+,{"stream_name":"stdout","time":124.708867571,"data":"Induced subgraph over 4 focal nodes: 4 nodes, 6 edges\n"}
+,{"stream_name":"stdout","time":138.522942924,"data":"Resolved model path: /kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2\n"}
+,{"stream_name":"stdout","time":1506.265132272,"data":"vLLM server started on http://127.0.0.1:8000/v1 (tp=4)\n"}
+,{"stream_name":"stderr","time":1506.427147914,"data":"/usr/local/lib/python3.12/dist-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.AGENT_CONFIG is enabled.\n"}
+,{"stream_name":"stderr","time":1506.427169288,"data":"  check_feature_enabled()\n"}
+,{"stream_name":"stderr","time":1506.427172743,"data":"/tmp/ipykernel_65/1301920787.py:83: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n"}
+,{"stream_name":"stderr","time":1506.427176736,"data":"  events_compaction_config=EventsCompactionConfig(\n"}
+,{"stream_name":"stderr","time":1506.427179396,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e356dee2-2f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_e356dee2-2f2_dptvnr2b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1506.427182595,"data":"\n"}
+,{"stream_name":"stderr","time":1506.427184824,"data":"/usr/local/lib/python3.12/dist-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.AGENT_CONFIG is enabled.\n"}
+,{"stream_name":"stderr","time":1506.427187424,"data":"  check_feature_enabled()\n"}
+,{"stream_name":"stderr","time":1506.427189734,"data":"/tmp/ipykernel_65/1301920787.py:83: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n"}
+,{"stream_name":"stderr","time":1506.427192363,"data":"  events_compaction_config=EventsCompactionConfig(\n"}
+,{"stream_name":"stderr","time":1506.427194805,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e356dee2-2f2, creating venv without pip: Command '['/tmp/swegemma_sandbox_e356dee2-2f2_dptvnr2b/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1506.462342262,"data":"Selected 9 tasks across repositories:\n"}
+,{"stream_name":"stdout","time":1506.462356645,"data":"  - rich_4077 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462359071,"data":"  - rich_4079 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462360931,"data":"  - rich_4076 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462362798,"data":"  - rich_3718 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462364689,"data":"  - rich_3944 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462366434,"data":"  - rich_3882 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.46236814,"data":"  - rich_3894 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462369837,"data":"  - requests_6592 (psf/requests)\n"}
+,{"stream_name":"stdout","time":1506.462371639,"data":"  - rich_3472 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":1506.462373368,"data":"[1/9] Evaluating rich_4077 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":1853.847116083,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4077 agent timed out.\n"}
+,{"stream_name":"stderr","time":1853.847151256,"data":"\n"}
+,{"stream_name":"stderr","time":1853.847154746,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4077 agent timed out.\n"}
+,{"stream_name":"stderr","time":1854.016216403,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2abaf51a-d32, creating venv without pip: Command '['/tmp/swegemma_sandbox_2abaf51a-d32_qhahc6v0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1854.016237976,"data":"\n"}
+,{"stream_name":"stderr","time":1854.016241115,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 2abaf51a-d32, creating venv without pip: Command '['/tmp/swegemma_sandbox_2abaf51a-d32_qhahc6v0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1856.696974452,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d1238839-f2f, creating venv without pip: Command '['/tmp/swegemma_sandbox_d1238839-f2f_2hdx387g/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1856.696999056,"data":"\n"}
+,{"stream_name":"stderr","time":1856.697002546,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d1238839-f2f, creating venv without pip: Command '['/tmp/swegemma_sandbox_d1238839-f2f_2hdx387g/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1856.772210304,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=1460, tool_calls=17, duration=350.2s\n"}
+,{"stream_name":"stdout","time":1856.772229624,"data":"[2/9] Evaluating rich_4079 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":2204.184753753,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 agent timed out.\n"}
+,{"stream_name":"stderr","time":2204.184792543,"data":"\n"}
+,{"stream_name":"stderr","time":2204.184796105,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 agent timed out.\n"}
+,{"stream_name":"stderr","time":2204.197982407,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":2204.198002818,"data":"\n"}
+,{"stream_name":"stderr","time":2204.198006276,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":2204.361383148,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e16401f4-568, creating venv without pip: Command '['/tmp/swegemma_sandbox_e16401f4-568_1qfl5cu_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2204.361404885,"data":"\n"}
+,{"stream_name":"stderr","time":2204.361407603,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e16401f4-568, creating venv without pip: Command '['/tmp/swegemma_sandbox_e16401f4-568_1qfl5cu_/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":2204.431265375,"data":"  -\u003e resolved=False, exit_code=-1, patch_chars=0, tool_calls=28, duration=347.7s\n"}
+,{"stream_name":"stdout","time":2204.43128446,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":2204.431287894,"data":"[3/9] Evaluating rich_4076 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":2551.9415873,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4076 agent timed out.\n"}
+,{"stream_name":"stderr","time":2551.94161786,"data":"\n"}
+,{"stream_name":"stderr","time":2551.941621327,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4076 agent timed out.\n"}
+,{"stream_name":"stderr","time":2551.948093032,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4076 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":2551.948111384,"data":"\n"}
+,{"stream_name":"stderr","time":2551.948114556,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4076 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":2552.107936406,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ff7f4583-59d, creating venv without pip: Command '['/tmp/swegemma_sandbox_ff7f4583-59d_7ibjyoc1/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2552.107955704,"data":"\n"}
+,{"stream_name":"stderr","time":2552.107958778,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ff7f4583-59d, creating venv without pip: Command '['/tmp/swegemma_sandbox_ff7f4583-59d_7ibjyoc1/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":2552.179496454,"data":"  -\u003e resolved=False, exit_code=-1, patch_chars=0, tool_calls=25, duration=347.7s\n"}
+,{"stream_name":"stdout","time":2552.179512521,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":2552.179515592,"data":"[4/9] Evaluating rich_3718 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":2864.804142681,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 65f38db2-f7b, creating venv without pip: Command '['/tmp/swegemma_sandbox_65f38db2-f7b_e76a6_as/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2864.804174605,"data":"\n"}
+,{"stream_name":"stderr","time":2864.804178288,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 65f38db2-f7b, creating venv without pip: Command '['/tmp/swegemma_sandbox_65f38db2-f7b_e76a6_as/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2867.217188102,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 51d9edd6-f9d, creating venv without pip: Command '['/tmp/swegemma_sandbox_51d9edd6-f9d_t0p5aies/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2867.217221683,"data":"\n"}
+,{"stream_name":"stderr","time":2867.217224751,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 51d9edd6-f9d, creating venv without pip: Command '['/tmp/swegemma_sandbox_51d9edd6-f9d_t0p5aies/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":2867.290675349,"data":"  -\u003e resolved=False, exit_code=1, patch_chars=398, tool_calls=17, duration=315.1s\n"}
+,{"stream_name":"stdout","time":2867.29069368,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":2867.29069639,"data":"[5/9] Evaluating rich_3944 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":3066.248212899,"data":"WARNING:adk_eval_core.plugins.retry_plugin:Non-retryable model error: ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":3066.248261052,"data":"\n"}
+,{"stream_name":"stderr","time":3066.248267116,"data":"WARNING:adk_eval_core.plugins.retry_plugin:Non-retryable model error: ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":3066.248834891,"data":"WARNING:swegemma.harness.agent_runner:Tool 'code_analyzer' raised ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":3066.248855481,"data":"\n"}
+,{"stream_name":"stderr","time":3066.248858809,"data":"WARNING:swegemma.harness.agent_runner:Tool 'code_analyzer' raised ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":3214.177647895,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3944 agent timed out.\n"}
+,{"stream_name":"stderr","time":3214.177678435,"data":"\n"}
+,{"stream_name":"stderr","time":3214.177681996,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3944 agent timed out.\n"}
+,{"stream_name":"stderr","time":3214.180580983,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3944 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":3214.180601554,"data":"\n"}
+,{"stream_name":"stderr","time":3214.180605071,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3944 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":3214.343131891,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f76c9d36-cc3, creating venv without pip: Command '['/tmp/swegemma_sandbox_f76c9d36-cc3_wcxudld8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3214.343152239,"data":"\n"}
+,{"stream_name":"stderr","time":3214.343154729,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f76c9d36-cc3, creating venv without pip: Command '['/tmp/swegemma_sandbox_f76c9d36-cc3_wcxudld8/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":3214.413794927,"data":"  -\u003e resolved=False, exit_code=-1, patch_chars=0, tool_calls=31, duration=347.1s\n"}
+,{"stream_name":"stdout","time":3214.413813434,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":3214.413815972,"data":"[6/9] Evaluating rich_3882 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":3308.043047195,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 61fea659-3ac, creating venv without pip: Command '['/tmp/swegemma_sandbox_61fea659-3ac_p639_hyq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3308.043079669,"data":"\n"}
+,{"stream_name":"stderr","time":3308.043083237,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 61fea659-3ac, creating venv without pip: Command '['/tmp/swegemma_sandbox_61fea659-3ac_p639_hyq/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3310.387458229,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ec97e0d7-902, creating venv without pip: Command '['/tmp/swegemma_sandbox_ec97e0d7-902_17lqnn0v/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3310.387481173,"data":"\n"}
+,{"stream_name":"stderr","time":3310.38748439,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox ec97e0d7-902, creating venv without pip: Command '['/tmp/swegemma_sandbox_ec97e0d7-902_17lqnn0v/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":3310.453814425,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=503, tool_calls=8, duration=96.0s\n"}
+,{"stream_name":"stdout","time":3310.453832855,"data":"[7/9] Evaluating rich_3894 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":3607.869427718,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3bea866e-0e4, creating venv without pip: Command '['/tmp/swegemma_sandbox_3bea866e-0e4_b9450o01/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3607.869465196,"data":"\n"}
+,{"stream_name":"stderr","time":3607.869468868,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 3bea866e-0e4, creating venv without pip: Command '['/tmp/swegemma_sandbox_3bea866e-0e4_b9450o01/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3610.32322892,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d032ee42-fbd, creating venv without pip: Command '['/tmp/swegemma_sandbox_d032ee42-fbd_9njr2prb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3610.323252396,"data":"\n"}
+,{"stream_name":"stderr","time":3610.323266961,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox d032ee42-fbd, creating venv without pip: Command '['/tmp/swegemma_sandbox_d032ee42-fbd_9njr2prb/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":3610.393719704,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=599, tool_calls=10, duration=299.9s\n"}
+,{"stream_name":"stdout","time":3610.393743851,"data":"[8/9] Evaluating requests_6592 (psf/requests)...\n"}
+,{"stream_name":"stderr","time":3734.567412136,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0b57d1cd-4a1, creating venv without pip: Command '['/tmp/swegemma_sandbox_0b57d1cd-4a1_rr1_svrm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3734.567443227,"data":"\n"}
+,{"stream_name":"stderr","time":3734.567446527,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 0b57d1cd-4a1, creating venv without pip: Command '['/tmp/swegemma_sandbox_0b57d1cd-4a1_rr1_svrm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3801.640193764,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6546db87-ed9, creating venv without pip: Command '['/tmp/swegemma_sandbox_6546db87-ed9_8pebt5ug/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":3801.640222338,"data":"\n"}
+,{"stream_name":"stderr","time":3801.640225939,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 6546db87-ed9, creating venv without pip: Command '['/tmp/swegemma_sandbox_6546db87-ed9_8pebt5ug/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":3801.694558876,"data":"  -\u003e resolved=False, exit_code=1, patch_chars=579, tool_calls=8, duration=191.3s\n"}
+,{"stream_name":"stdout","time":3801.69458445,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":3801.694590088,"data":"[9/9] Evaluating rich_3472 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":4056.572245636,"data":"WARNING:adk_eval_core.plugins.retry_plugin:Non-retryable model error: ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":4056.572282162,"data":"\n"}
+,{"stream_name":"stderr","time":4056.572286213,"data":"WARNING:adk_eval_core.plugins.retry_plugin:Non-retryable model error: ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":4056.572897751,"data":"WARNING:swegemma.harness.agent_runner:Tool 'code_analyzer' raised ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":4056.572930703,"data":"\n"}
+,{"stream_name":"stderr","time":4056.572933828,"data":"WARNING:swegemma.harness.agent_runner:Tool 'code_analyzer' raised ContextWindowExceededError: litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, you requested 4096 output tokens and your prompt contains at least 28673 input tokens, for a total of at least 32769 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=28673)\n"}
+,{"stream_name":"stderr","time":4079.302428562,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 63f53755-a36, creating venv without pip: Command '['/tmp/swegemma_sandbox_63f53755-a36_u923pffd/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":4079.302465987,"data":"\n"}
+,{"stream_name":"stderr","time":4079.302470347,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 63f53755-a36, creating venv without pip: Command '['/tmp/swegemma_sandbox_63f53755-a36_u923pffd/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":4082.035418484,"data":"  -\u003e resolved=False, exit_code=1, patch_chars=0, tool_calls=50, duration=280.5s\n"}
+,{"stream_name":"stdout","time":4082.035441376,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":4091.685750777,"data":"Created /kaggle/working/submission.zip (158.91 MiB)\n"}
+,{"stream_name":"stderr","time":4096.866349466,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4096.866376183,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4097.074983536,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4097.075004859,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4098.037399079,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4098.393245773,"data":"[NbConvertApp] Writing 574277 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4101.176244884,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4102.145064886,"data":"[NbConvertApp] Writing 725152 bytes to __results__.html\n"}
+]

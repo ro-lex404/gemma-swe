@@ -1,0 +1,155 @@
+[{"stream_name":"stderr","time":7.175078302,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.175123492,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.17512704,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.17512926,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.77640932,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.776432811,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.776435772,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.776437997,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.267849984,"data":"Resolved wheelhouse directory: /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse\n"}
+,{"stream_name":"stdout","time":9.26788684,"data":"Installing 41 wheels from /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse...\n"}
+,{"stream_name":"stdout","time":87.846867167,"data":"Wheelhouse installation complete.\n"}
+,{"stream_name":"stdout","time":121.68859906,"data":"Copied README.md (5196 bytes) to /kaggle/working/sample_submission/adapters/main_lora\n"}
+,{"stream_name":"stdout","time":121.688628176,"data":"Copied adapter_config.json (1139 bytes) to /kaggle/working/sample_submission/adapters/main_lora\n"}
+,{"stream_name":"stdout","time":126.830661558,"data":"Copied adapter_model.safetensors (180129488 bytes) to /kaggle/working/sample_submission/adapters/main_lora\n"}
+,{"stream_name":"stdout","time":126.830689531,"data":"Purged dummy tool_lora from submission adapters.\n"}
+,{"stream_name":"stdout","time":126.83069304200001,"data":"Calibrated main_lora lora_alpha to 16 (scaling factor 1.0).\n"}
+,{"stream_name":"stdout","time":126.830695791,"data":"Verified LoRA adapter exists at: /kaggle/working/sample_submission/adapters/main_lora/adapter_config.json (weights: 171.78 MB)\n"}
+,{"stream_name":"stdout","time":126.830698406,"data":"Configured robust agent and subagent architecture successfully!\n"}
+,{"stream_name":"stdout","time":126.830700893,"data":"Data directory: /kaggle/input/competitions/gemma-4-developer-agent\n"}
+,{"stream_name":"stdout","time":126.830703363,"data":"Agent directory: /kaggle/working/sample_submission\n"}
+,{"stream_name":"stdout","time":126.830705638,"data":"Loaded 129 tasks from tasks.jsonl\n"}
+,{"stream_name":"stdout","time":126.830707947,"data":"  - fastapi_15661 (fastapi/fastapi @ ee22a4b8)\n"}
+,{"stream_name":"stdout","time":126.830710282,"data":"  - fastapi_15588 (fastapi/fastapi @ cb83b83d)\n"}
+,{"stream_name":"stdout","time":126.830712568,"data":"  - fastapi_15589 (fastapi/fastapi @ 22b02e26)\n"}
+,{"stream_name":"stdout","time":126.830714868,"data":"  - fastapi_15030 (fastapi/fastapi @ 48d58ae3)\n"}
+,{"stream_name":"stdout","time":126.830717578,"data":"  - fastapi_14962 (fastapi/fastapi @ 1e78a36b)\n"}
+,{"stream_name":"stdout","time":129.007069094,"data":"Graph for fastapi/fastapi (fastapi_15661):\n"}
+,{"stream_name":"stdout","time":129.007099959,"data":"  Nodes: 4263, Edges: 2430\n"}
+,{"stream_name":"stdout","time":129.007104628,"data":"\n"}
+,{"stream_name":"stdout","time":129.007108444,"data":"Neighbors of 'custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute.get_route_handler' (showing up to 5):\n"}
+,{"stream_name":"stdout","time":129.00712461,"data":"  - fastapi/fastapi;custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute\n"}
+,{"stream_name":"stdout","time":129.007128074,"data":"  - fastapi/fastapi;fastapi.exceptions.HTTPException\n"}
+,{"stream_name":"stdout","time":129.007131079,"data":"  - fastapi/fastapi;fastapi.exceptions.RequestValidationError\n"}
+,{"stream_name":"stdout","time":129.007134165,"data":"\n"}
+,{"stream_name":"stdout","time":129.007137064,"data":"Top similar nodes to 'custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute.get_route_handler':\n"}
+,{"stream_name":"stdout","time":129.007140392,"data":"  - custom_request_and_route.tutorial002_an_py310.ValidationErrorLoggingRoute.get_route_handler (similarity=1.0000)\n"}
+,{"stream_name":"stdout","time":129.007143611,"data":"  - fastapi.routing.APIRouter.__init__ (similarity=0.9996)\n"}
+,{"stream_name":"stdout","time":129.007146697,"data":"  - fastapi.applications.FastAPI.setup (similarity=0.9993)\n"}
+,{"stream_name":"stdout","time":129.007150128,"data":"  - custom_request_and_route.tutorial002_an_py310.ValidationErrorLoggingRoute (similarity=0.9991)\n"}
+,{"stream_name":"stdout","time":129.007153388,"data":"  - custom_request_and_route.tutorial002_py310.ValidationErrorLoggingRoute (similarity=0.9991)\n"}
+,{"stream_name":"stdout","time":129.007156517,"data":"\n"}
+,{"stream_name":"stdout","time":129.007159363,"data":"Induced subgraph over 4 focal nodes: 4 nodes, 6 edges\n"}
+,{"stream_name":"stdout","time":137.160899781,"data":"Resolved model path: /kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2\n"}
+,{"stream_name":"stdout","time":573.808038393,"data":"vLLM server started on http://127.0.0.1:8000/v1 (tp=4)\n"}
+,{"stream_name":"stderr","time":573.969153054,"data":"/usr/local/lib/python3.12/dist-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.AGENT_CONFIG is enabled.\n"}
+,{"stream_name":"stderr","time":573.969176287,"data":"  check_feature_enabled()\n"}
+,{"stream_name":"stderr","time":573.969179993,"data":"/tmp/ipykernel_66/1301920787.py:83: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n"}
+,{"stream_name":"stderr","time":573.969184261,"data":"  events_compaction_config=EventsCompactionConfig(\n"}
+,{"stream_name":"stderr","time":573.969187024,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f69d14be-1cc, creating venv without pip: Command '['/tmp/swegemma_sandbox_f69d14be-1cc_d_999e3q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":573.969190439,"data":"\n"}
+,{"stream_name":"stderr","time":573.969192736,"data":"/usr/local/lib/python3.12/dist-packages/google/adk/features/_feature_decorator.py:72: UserWarning: [EXPERIMENTAL] feature FeatureName.AGENT_CONFIG is enabled.\n"}
+,{"stream_name":"stderr","time":573.96919555,"data":"  check_feature_enabled()\n"}
+,{"stream_name":"stderr","time":573.969197907,"data":"/tmp/ipykernel_66/1301920787.py:83: UserWarning: [EXPERIMENTAL] EventsCompactionConfig: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n"}
+,{"stream_name":"stderr","time":573.969200581,"data":"  events_compaction_config=EventsCompactionConfig(\n"}
+,{"stream_name":"stderr","time":573.969202955,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f69d14be-1cc, creating venv without pip: Command '['/tmp/swegemma_sandbox_f69d14be-1cc_d_999e3q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":574.006484862,"data":"Selected 9 tasks across repositories:\n"}
+,{"stream_name":"stdout","time":574.006505104,"data":"  - rich_4077 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006507976,"data":"  - rich_4079 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006509982,"data":"  - rich_4076 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006512006,"data":"  - rich_3718 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006513911,"data":"  - rich_3944 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006515734,"data":"  - rich_3882 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.00651752,"data":"  - rich_3894 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006519302,"data":"  - requests_6592 (psf/requests)\n"}
+,{"stream_name":"stdout","time":574.006521075,"data":"  - rich_3472 (Textualize/rich)\n"}
+,{"stream_name":"stdout","time":574.006523018,"data":"[1/9] Evaluating rich_4077 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":753.690175254,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8d875864-241, creating venv without pip: Command '['/tmp/swegemma_sandbox_8d875864-241_x1ayb6xg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":753.690232154,"data":"\n"}
+,{"stream_name":"stderr","time":753.690235775,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 8d875864-241, creating venv without pip: Command '['/tmp/swegemma_sandbox_8d875864-241_x1ayb6xg/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":756.030526112,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cc9bf04f-64b, creating venv without pip: Command '['/tmp/swegemma_sandbox_cc9bf04f-64b_iy_hw55w/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":756.030552413,"data":"\n"}
+,{"stream_name":"stderr","time":756.030555777,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cc9bf04f-64b, creating venv without pip: Command '['/tmp/swegemma_sandbox_cc9bf04f-64b_iy_hw55w/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":756.077910494,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=324, tool_calls=7, duration=182.0s\n"}
+,{"stream_name":"stdout","time":756.077928789,"data":"[2/9] Evaluating rich_4079 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":1088.048717557,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 agent timed out.\n"}
+,{"stream_name":"stderr","time":1088.048754989,"data":"\n"}
+,{"stream_name":"stderr","time":1088.048758715,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 agent timed out.\n"}
+,{"stream_name":"stderr","time":1088.062586858,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":1088.062608246,"data":"\n"}
+,{"stream_name":"stderr","time":1088.062611734,"data":"WARNING:swegemma.harness.agent_runner:Task rich_4079 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":1088.222826402,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 931af618-3c9, creating venv without pip: Command '['/tmp/swegemma_sandbox_931af618-3c9_cpyqelhm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1088.222863089,"data":"\n"}
+,{"stream_name":"stderr","time":1088.222866413,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 931af618-3c9, creating venv without pip: Command '['/tmp/swegemma_sandbox_931af618-3c9_cpyqelhm/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1088.294514965,"data":"  -\u003e resolved=False, exit_code=-1, patch_chars=0, tool_calls=41, duration=332.2s\n"}
+,{"stream_name":"stdout","time":1088.294537798,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":1088.294542209,"data":"[3/9] Evaluating rich_4076 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":1405.359801244,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox dc22fbfa-86e, creating venv without pip: Command '['/tmp/swegemma_sandbox_dc22fbfa-86e_z4y4igjo/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1405.359835531,"data":"\n"}
+,{"stream_name":"stderr","time":1405.359839389,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox dc22fbfa-86e, creating venv without pip: Command '['/tmp/swegemma_sandbox_dc22fbfa-86e_z4y4igjo/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1407.777907785,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 765454af-daa, creating venv without pip: Command '['/tmp/swegemma_sandbox_765454af-daa_32n02j12/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1407.777934473,"data":"\n"}
+,{"stream_name":"stderr","time":1407.777937764,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 765454af-daa, creating venv without pip: Command '['/tmp/swegemma_sandbox_765454af-daa_32n02j12/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1407.851288777,"data":"  -\u003e resolved=False, exit_code=1, patch_chars=393, tool_calls=48, duration=319.5s\n"}
+,{"stream_name":"stdout","time":1407.851315814,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":1407.851319334,"data":"[4/9] Evaluating rich_3718 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":1518.774928271,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fbf0a771-ec1, creating venv without pip: Command '['/tmp/swegemma_sandbox_fbf0a771-ec1_n_gjma2c/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1518.774958491,"data":"\n"}
+,{"stream_name":"stderr","time":1518.774962084,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox fbf0a771-ec1, creating venv without pip: Command '['/tmp/swegemma_sandbox_fbf0a771-ec1_n_gjma2c/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1521.115732098,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f6a846a3-eb6, creating venv without pip: Command '['/tmp/swegemma_sandbox_f6a846a3-eb6_k7pd0oxs/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1521.115757147,"data":"\n"}
+,{"stream_name":"stderr","time":1521.115760476,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox f6a846a3-eb6, creating venv without pip: Command '['/tmp/swegemma_sandbox_f6a846a3-eb6_k7pd0oxs/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1521.192376267,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=767, tool_calls=14, duration=113.3s\n"}
+,{"stream_name":"stdout","time":1521.192400051,"data":"[5/9] Evaluating rich_3944 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":1808.531037872,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e8347b3a-1e9, creating venv without pip: Command '['/tmp/swegemma_sandbox_e8347b3a-1e9_n7slxyw5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1808.531078432,"data":"\n"}
+,{"stream_name":"stderr","time":1808.531082068,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox e8347b3a-1e9, creating venv without pip: Command '['/tmp/swegemma_sandbox_e8347b3a-1e9_n7slxyw5/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1810.982249566,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 447fd5dc-d6f, creating venv without pip: Command '['/tmp/swegemma_sandbox_447fd5dc-d6f_8u0hkevw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1810.982275833,"data":"\n"}
+,{"stream_name":"stderr","time":1810.982279397,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 447fd5dc-d6f, creating venv without pip: Command '['/tmp/swegemma_sandbox_447fd5dc-d6f_8u0hkevw/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1811.055805517,"data":"  -\u003e resolved=False, exit_code=1, patch_chars=313, tool_calls=24, duration=289.8s\n"}
+,{"stream_name":"stdout","time":1811.055832872,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":1811.055836339,"data":"[6/9] Evaluating rich_3882 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":1848.190470604,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 97f94371-d5a, creating venv without pip: Command '['/tmp/swegemma_sandbox_97f94371-d5a_ecvbs06m/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1848.190501709,"data":"\n"}
+,{"stream_name":"stderr","time":1848.190505362,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 97f94371-d5a, creating venv without pip: Command '['/tmp/swegemma_sandbox_97f94371-d5a_ecvbs06m/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1850.584619764,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 62ddb2c5-d83, creating venv without pip: Command '['/tmp/swegemma_sandbox_62ddb2c5-d83_08pmt8hz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":1850.584644162,"data":"\n"}
+,{"stream_name":"stderr","time":1850.584647611,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 62ddb2c5-d83, creating venv without pip: Command '['/tmp/swegemma_sandbox_62ddb2c5-d83_08pmt8hz/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":1850.613624497,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=503, tool_calls=9, duration=39.5s\n"}
+,{"stream_name":"stdout","time":1850.613648588,"data":"[7/9] Evaluating rich_3894 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":2050.355966109,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 269cf15f-df8, creating venv without pip: Command '['/tmp/swegemma_sandbox_269cf15f-df8_6kghlm5q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2050.356016747,"data":"\n"}
+,{"stream_name":"stderr","time":2050.356020293,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 269cf15f-df8, creating venv without pip: Command '['/tmp/swegemma_sandbox_269cf15f-df8_6kghlm5q/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2052.810547599,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cfd0e6c2-5f1, creating venv without pip: Command '['/tmp/swegemma_sandbox_cfd0e6c2-5f1_v4hj3uf0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2052.810574185,"data":"\n"}
+,{"stream_name":"stderr","time":2052.810576952,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox cfd0e6c2-5f1, creating venv without pip: Command '['/tmp/swegemma_sandbox_cfd0e6c2-5f1_v4hj3uf0/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":2052.883967295,"data":"  -\u003e resolved=True, exit_code=0, patch_chars=1074, tool_calls=18, duration=202.2s\n"}
+,{"stream_name":"stdout","time":2052.883991805,"data":"[8/9] Evaluating requests_6592 (psf/requests)...\n"}
+,{"stream_name":"stderr","time":2202.611506755,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 857a81cb-123, creating venv without pip: Command '['/tmp/swegemma_sandbox_857a81cb-123_h54fy2ok/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2202.611539593,"data":"\n"}
+,{"stream_name":"stderr","time":2202.611543434,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 857a81cb-123, creating venv without pip: Command '['/tmp/swegemma_sandbox_857a81cb-123_h54fy2ok/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2269.673302153,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 33810f69-50c, creating venv without pip: Command '['/tmp/swegemma_sandbox_33810f69-50c_33a66rve/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2269.673328909,"data":"\n"}
+,{"stream_name":"stderr","time":2269.673332568,"data":"WARNING:swegemma.sandbox.subprocess:ensurepip unavailable in sandbox 33810f69-50c, creating venv without pip: Command '['/tmp/swegemma_sandbox_33810f69-50c_33a66rve/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":2269.734290511,"data":"  -\u003e resolved=False, exit_code=1, patch_chars=543, tool_calls=20, duration=216.8s\n"}
+,{"stream_name":"stdout","time":2269.734304053,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":2269.734306704,"data":"[9/9] Evaluating rich_3472 (Textualize/rich)...\n"}
+,{"stream_name":"stderr","time":2601.883350302,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3472 agent timed out.\n"}
+,{"stream_name":"stderr","time":2601.883378822,"data":"\n"}
+,{"stream_name":"stderr","time":2601.883382615,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3472 agent timed out.\n"}
+,{"stream_name":"stderr","time":2601.884338415,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3472 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stderr","time":2601.884355796,"data":"\n"}
+,{"stream_name":"stderr","time":2601.884367576,"data":"WARNING:swegemma.harness.agent_runner:Task rich_3472 completed without explicit submit_patch call and no working tree modifications.\n"}
+,{"stream_name":"stdout","time":2601.969417396,"data":"  -\u003e resolved=False, exit_code=-1, patch_chars=0, tool_calls=27, duration=332.4s\n"}
+,{"stream_name":"stdout","time":2601.969442472,"data":"  [DEBUG] Log path: N/A\n"}
+,{"stream_name":"stdout","time":2611.585687928,"data":"Created /kaggle/working/submission.zip (158.91 MiB)\n"}
+,{"stream_name":"stderr","time":2616.606826653,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2616.60685746,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2616.763863965,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2616.763890579,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2617.487221926,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2617.839713443,"data":"[NbConvertApp] Writing 533744 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2620.538427341,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2621.367984835,"data":"[NbConvertApp] Writing 690404 bytes to __results__.html\n"}
+]

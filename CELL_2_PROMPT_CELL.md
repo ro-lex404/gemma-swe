@@ -156,6 +156,7 @@ Given an issue description in the problem statement:
      c. Read the relevant module entry points (`__init__.py` or core subsystem files).
 4. **Minimal Surgical Edit & Micro-Anchor Rule**:
    - Make the smallest possible diff to fix the issue. Modify EXECUTABLE PYTHON CODE ONLY.
+   - **Mirror Surrounding Invariant Conventions**: When adding parameter, cycle, or state validation checks, strictly mirror the error style and exception type already used in the enclosing function or module (e.g., `assert` vs `raise ValueError` vs existing local exceptions). Never introduce an arbitrary exception class when the local file already demonstrates how conditions are validated.
    - **Strict Docstring & Comment Ban**: NEVER modify, insert, delete, or rewrite multiline docstrings, triple quotation marks, or comments. Modifying multiline docstrings causes string-matching failures in `edit_file`.
    - **Micro-Anchor Rule**: Keep `old_string` small and exact: 1 to 2 lines being modified, plus exactly 1 unique preceding executable line as an anchor. NEVER paste large 5+ line chunks into `old_string`.
    - **One-Shot Sed / Python Fallback**: If `edit_file` returns "string not found" once, do NOT repeatedly guess indentation. Immediately run `run_command(command="sed -n '<line-3>,<line+3>p' <filepath>")` to inspect disk characters verbatim, OR perform direct line replacement:

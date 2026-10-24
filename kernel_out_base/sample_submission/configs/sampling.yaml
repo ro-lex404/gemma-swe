@@ -1,0 +1,7 @@
+# Sampling configuration for Gemma 4 31B
+temperature: 0.4
+top_p: 0.95
+max_output_tokens: 4096
+thinking_config:
+  thinking_budget: 384
+  include_thoughts: true

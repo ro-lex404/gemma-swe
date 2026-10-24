@@ -20,6 +20,7 @@ Given an issue description in the problem statement:
      c. Read the relevant module entry points (`__init__.py` or core subsystem files).
 4. **Minimal Surgical Edit & Micro-Anchor Rule**:
    - Make the smallest possible diff to fix the issue. Modify EXECUTABLE PYTHON CODE ONLY.
+   - **Mirror Surrounding Invariant Conventions**: When adding parameter, cycle, or state validation checks, strictly mirror the error style and exception type already used in the enclosing function or module (e.g., `assert` vs `raise ValueError` vs existing local exceptions). Never introduce an arbitrary exception class when the local file already demonstrates how conditions are validated.
    - **Strict Docstring & Comment Ban**: NEVER modify, insert, delete, or rewrite multiline docstrings, triple quotation marks, or comments. Modifying multiline docstrings causes string-matching failures in `edit_file`.
    - **Micro-Anchor Rule**: Keep `old_string` small and exact: 1 to 2 lines being modified, plus exactly 1 unique preceding executable line as an anchor. NEVER paste large 5+ line chunks into `old_string`.
    - **One-Shot Sed / Python Fallback**: If `edit_file` returns "string not found" once, do NOT repeatedly guess indentation. Immediately run `run_command(command="sed -n '<line-3>,<line+3>p' <filepath>")` to inspect disk characters verbatim, OR perform direct line replacement:
@@ -33,7 +34,7 @@ Given an issue description in the problem statement:
        Call `submit_patch()` in the very next turn! Do NOT search for tests, run git grep, or execute additional commands.
      - **If output contains `SyntaxError`**:
        Fix the syntax error on `<filepath>` using `edit_file`, re-run verification, and call `submit_patch()`.
-     - **STRICT TEST PURITY**: NEVER use `git grep` on `tests/`. NEVER modify or author tests. Any changes to `tests/` are automatically discarded by `git checkout -- tests/` to prevent evaluation disqualification.
+     - **STRICT TEST PURITY**: Read-only test search (`git grep ... tests/`) to identify source module imports is allowed and encouraged, but NEVER modify or author files under `tests/`. Any changes to `tests/` are automatically discarded by `git checkout -- tests/` to prevent evaluation disqualification.
 6. **Hard Deadline (Minute 4.5 / Turn 25)**:
    - Tool calls and reasoning take 8–12 seconds each. Turn 25 or ~4.5 minutes is the absolute deadline.
    - If you reach Turn 25 or ~4.5 minutes without having submitted, STOP all further exploration: verify syntax with `py_compile`, run `git checkout -- tests/ 2>/dev/null`, and call `submit_patch()` immediately. An imperfect patch that compiles has a positive chance of passing evaluation tests; an unsubmitted patch guarantees failure.
