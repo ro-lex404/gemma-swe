@@ -1,0 +1,2066 @@
+{
+  "created": "2026-10-28T17:05:11+00:00",
+  "n_competition_tasks": 129,
+  "n_contaminated": 46,
+  "n_clean": 83,
+  "n_clean_feasible": 71,
+  "short_adapter_overlap": [],
+  "clean_repo_distribution": {
+    "fastapi/fastapi": 58,
+    "Textualize/rich": 24,
+    "psf/requests": 1
+  },
+  "feasible_repo_distribution": {
+    "fastapi/fastapi": 47,
+    "psf/requests": 1,
+    "Textualize/rich": 23
+  },
+  "tasks": [
+    {
+      "instance_id": "fastapi_11194",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 7,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 101,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix validation error when `File` is declared after `Form` parameter",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 90
+    },
+    {
+      "instance_id": "fastapi_11355",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 11,
+      "num_files": 1,
+      "hunks_count": 3,
+      "problem_word_count": 41,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix evaluating stringified annotations in Python 3.10",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 26
+    },
+    {
+      "instance_id": "fastapi_12942",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 3,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 157,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix tagged discriminated union not recognized as body field",
+      "files_touched": [
+        "fastapi/_compat.py"
+      ],
+      "test_lines_added": 188
+    },
+    {
+      "instance_id": "fastapi_13207",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 14,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 39,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Fix OpenAPI schema support for computed fields when using `separate_input_output_schemas=False`",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 5
+    },
+    {
+      "instance_id": "fastapi_13537",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 3,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 273,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix support for form values with empty strings interpreted as missing (`None` if that's the defaul",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 35
+    },
+    {
+      "instance_id": "fastapi_13713",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 31,
+      "num_files": 2,
+      "hunks_count": 5,
+      "problem_word_count": 110,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "✨ Add OpenAPI `external_docs` parameter to `FastAPI`",
+      "files_touched": [
+        "fastapi/applications.py",
+        "fastapi/openapi/utils.py"
+      ],
+      "test_lines_added": 10
+    },
+    {
+      "instance_id": "fastapi_13920",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 4,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 26,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": false,
+        "122": false,
+        "123": false,
+        "124": false,
+        "base_v5": false,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "✨ Add support for PEP695 `TypeAliasType`",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 27
+    },
+    {
+      "instance_id": "fastapi_14077",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 11,
+      "num_files": 3,
+      "hunks_count": 6,
+      "problem_word_count": 79,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "⬆️ Upgrade Starlette supported version range to >=0.40.0,<0.49.0",
+      "files_touched": [
+        "fastapi/exception_handlers.py",
+        "docs_src/handling_errors/tutorial005.py",
+        "fastapi/openapi/utils.py"
+      ],
+      "test_lines_added": 1
+    },
+    {
+      "instance_id": "fastapi_14246",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 28,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 30,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "fastapi_14258"
+      ],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix separation of schemas with nested models introduced in 0.119.0",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 205
+    },
+    {
+      "instance_id": "fastapi_14266",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 18,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 30,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "fastapi_14258"
+      ],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix security schemes in OpenAPI when added at the top level app",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 60
+    },
+    {
+      "instance_id": "fastapi_14297",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 7,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 141,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix optional sequence handling in `serialize sequence value` with Pydantic V2",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 54
+    },
+    {
+      "instance_id": "fastapi_14301",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 5,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 83,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Fix `Depends(func, scope='function')` for top level (parameterless) dependencies",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 63
+    },
+    {
+      "instance_id": "fastapi_14303",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 8,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 319,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Fix parsing extra `Form` parameter list",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 47
+    },
+    {
+      "instance_id": "fastapi_14306",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 137,
+      "num_files": 2,
+      "hunks_count": 12,
+      "problem_word_count": 314,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🚸  Improve tracebacks by adding endpoint metadata",
+      "files_touched": [
+        "fastapi/routing.py",
+        "fastapi/exceptions.py"
+      ],
+      "test_lines_added": 168
+    },
+    {
+      "instance_id": "fastapi_14349",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 12,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 20,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix handling of JSON Schema attributes named \"$ref\"",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 72
+    },
+    {
+      "instance_id": "fastapi_14356",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 11,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 202,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix parsing extra non-body parameter list",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 112
+    },
+    {
+      "instance_id": "fastapi_14360",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 3,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 122,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix Query\\Header\\Cookie parameter model alias",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 76
+    },
+    {
+      "instance_id": "fastapi_14361",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 14,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Avoid accessing non-existing \"$ref\" key for Pydantic v2 compat remapping",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 92
+    },
+    {
+      "instance_id": "fastapi_14371",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 62,
+      "num_files": 4,
+      "hunks_count": 12,
+      "problem_word_count": 43,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "huge test diff (309 lines)",
+        "23 test files touched"
+      ],
+      "problem_title": "🐛 Fix parameter aliases",
+      "files_touched": [
+        "fastapi/openapi/utils.py",
+        "fastapi/params.py",
+        "fastapi/_compat/v2.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 309
+    },
+    {
+      "instance_id": "fastapi_14372",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 7,
+      "num_files": 2,
+      "hunks_count": 3,
+      "problem_word_count": 184,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "♻️ Make the result of `Depends()` and `Security()` hashable, as a workaround for other tools interac",
+      "files_touched": [
+        "fastapi/params.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 25
+    },
+    {
+      "instance_id": "fastapi_14419",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 62,
+      "num_files": 2,
+      "hunks_count": 7,
+      "problem_word_count": 81,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 2 new file(s)"
+      ],
+      "problem_title": "🐛 Cache dependencies that don't use scopes and don't have sub-dependencies with scopes",
+      "files_touched": [
+        "fastapi/dependencies/models.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 153
+    },
+    {
+      "instance_id": "fastapi_14430",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 4,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 36,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Fix optional sequence handling with new union syntax from Python 3.10",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 14
+    },
+    {
+      "instance_id": "fastapi_14448",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 106,
+      "num_files": 2,
+      "hunks_count": 3,
+      "problem_word_count": 192,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "huge test diff (376 lines)"
+      ],
+      "problem_title": "🐛 Fix support for functools wraps and partial combined, for async and regular functions and classes ",
+      "files_touched": [
+        "fastapi/dependencies/models.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 376
+    },
+    {
+      "instance_id": "fastapi_14455",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 13,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 32,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix OpenAPI security scheme OAuth2 scopes declaration, deduplicate security schemes with different",
+      "files_touched": [
+        "fastapi/openapi/utils.py"
+      ],
+      "test_lines_added": 131
+    },
+    {
+      "instance_id": "fastapi_14458",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 7,
+      "num_files": 1,
+      "hunks_count": 4,
+      "problem_word_count": 78,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Fix using class (not instance) dependency that has `__call__` method",
+      "files_touched": [
+        "fastapi/dependencies/models.py"
+      ],
+      "test_lines_added": 32
+    },
+    {
+      "instance_id": "fastapi_14459",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 71,
+      "num_files": 3,
+      "hunks_count": 8,
+      "problem_word_count": 115,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix OAuth2 scopes in OpenAPI in extra corner cases, parent dependency with scopes, sub-dependency ",
+      "files_touched": [
+        "fastapi/openapi/utils.py",
+        "fastapi/dependencies/models.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 149
+    },
+    {
+      "instance_id": "fastapi_14463",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 3,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 772,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix OpenAPI duplication of `anyOf` refs for app-level responses with specified `content` and `mode",
+      "files_touched": [
+        "fastapi/openapi/utils.py"
+      ],
+      "test_lines_added": 123
+    },
+    {
+      "instance_id": "fastapi_14479",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 226,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": false,
+        "122": false,
+        "123": false,
+        "124": false,
+        "base_v5": false,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🚸 Improve error message for invalid query parameter type annotations",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 16
+    },
+    {
+      "instance_id": "fastapi_14482",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 32,
+      "num_files": 1,
+      "hunks_count": 5,
+      "problem_word_count": 20,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix handling arbitrary types when using `arbitrary_types_allowed=True`",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 141
+    },
+    {
+      "instance_id": "fastapi_14485",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 19,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 23,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix support for `if TYPE_CHECKING`,  non-evaluated stringified annotations",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 80
+    },
+    {
+      "instance_id": "fastapi_14487",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 7,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 34,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "📝 Update docs about re-raising validation errors, do not include string as is to not leak informatio",
+      "files_touched": [
+        "docs_src/handling_errors/tutorial004.py"
+      ],
+      "test_lines_added": 2
+    },
+    {
+      "instance_id": "fastapi_14492",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 26,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {
+        "118": true,
+        "119": true,
+        "120": false,
+        "121": true,
+        "122": true,
+        "123": true,
+        "124": true,
+        "base_v5": true,
+        "lora_log": true,
+        "lora_v115": true
+      },
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "📝 Fix example of license identifier in documentation",
+      "files_touched": [
+        "docs_src/metadata/tutorial001_1_py39.py"
+      ],
+      "test_lines_added": 1
+    },
+    {
+      "instance_id": "fastapi_14512",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 52,
+      "num_files": 1,
+      "hunks_count": 3,
+      "problem_word_count": 30,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix support for tagged union with discriminator inside of `Annotated` with `Body()`",
+      "files_touched": [
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 207
+    },
+    {
+      "instance_id": "fastapi_14616",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 12,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 164,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix using `Json[list[str]]` type (issue #10997)",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 63
+    },
+    {
+      "instance_id": "fastapi_14786",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 259,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {
+        "118": true,
+        "119": true,
+        "120": true,
+        "121": true,
+        "122": true,
+        "123": true,
+        "124": true,
+        "base": true,
+        "base_v4": true,
+        "base_v5": true,
+        "lora_log": true,
+        "lora_v115": true
+      },
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Strip whitespaces from `Authorization` header credentials",
+      "files_touched": [
+        "fastapi/security/utils.py"
+      ],
+      "test_lines_added": 12
+    },
+    {
+      "instance_id": "fastapi_14791",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 81,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "29 test files touched"
+      ],
+      "problem_title": "🐛 Update `ValidationError` schema to include `input` and `ctx`",
+      "files_touched": [
+        "fastapi/openapi/utils.py"
+      ],
+      "test_lines_added": 72
+    },
+    {
+      "instance_id": "fastapi_14794",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 5,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 101,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "✨ Allow `Response` type hint as dependency annotation",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 173
+    },
+    {
+      "instance_id": "fastapi_14953",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 104,
+      "num_files": 4,
+      "hunks_count": 5,
+      "problem_word_count": 224,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "fastapi_14962",
+        "fastapi_14964"
+      ],
+      "targeted_tests": false,
+      "test_flags": [
+        "huge test diff (303 lines)",
+        "test patch creates 1 new file(s)",
+        "11 test files touched"
+      ],
+      "problem_title": "♻️ Fix JSON Schema for bytes, use `\"contentMediaType\": \"application/octet-stream\"` instead of `\"form",
+      "files_touched": [
+        "scripts/playwright/json_base64_bytes/image01.py",
+        "docs_src/json_base64_bytes/tutorial001_py310.py",
+        "fastapi/datastructures.py",
+        "fastapi/_compat/v2.py"
+      ],
+      "test_lines_added": 303
+    },
+    {
+      "instance_id": "fastapi_14978",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 82,
+      "num_files": 3,
+      "hunks_count": 14,
+      "problem_word_count": 14,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "fastapi_14962",
+        "fastapi_14964",
+        "fastapi_14986"
+      ],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 4 new file(s)",
+        "5 test files touched"
+      ],
+      "problem_title": "🔒️ Add `strict_content_type` checking for JSON requests",
+      "files_touched": [
+        "fastapi/applications.py",
+        "fastapi/routing.py",
+        "docs_src/strict_content_type/tutorial001_py310.py"
+      ],
+      "test_lines_added": 241
+    },
+    {
+      "instance_id": "fastapi_15280",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 72,
+      "num_files": 2,
+      "hunks_count": 3,
+      "problem_word_count": 10,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "✨ Add support for `@app.vibe()`",
+      "files_touched": [
+        "fastapi/applications.py",
+        "docs_src/vibe/tutorial001_py310.py"
+      ],
+      "test_lines_added": 17
+    },
+    {
+      "instance_id": "fastapi_15763",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 13,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 182,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "🐛 Fix bug, allow empty path in path operation in prefixless router",
+      "files_touched": [
+        "fastapi/routing.py"
+      ],
+      "test_lines_added": 55
+    },
+    {
+      "instance_id": "fastapi_15785",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "hard",
+      "total_lines": 81,
+      "num_files": 2,
+      "hunks_count": 6,
+      "problem_word_count": 204,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "✨ Add `iter_route_contexts()` for advanced use cases that used to use `router.routes` (e.g. Jupyvers",
+      "files_touched": [
+        "fastapi/openapi/utils.py",
+        "fastapi/routing.py"
+      ],
+      "test_lines_added": 104
+    },
+    {
+      "instance_id": "fastapi_5077",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 6,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 344,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 2 new file(s)"
+      ],
+      "problem_title": "✨ Add support for wrapped functions (e.g. `@functools.wraps()`) used with forward references",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 40
+    },
+    {
+      "instance_id": "fastapi_5624",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 4,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 9,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "🐛 Fix hierarchical security scope propagation",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 45
+    },
+    {
+      "instance_id": "fastapi_9425",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 39,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": true,
+        "122": true,
+        "123": false,
+        "124": false,
+        "base": false,
+        "base_v4": false,
+        "base_v5": true,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "✨  Allow `None` as return type for bodiless responses",
+      "files_touched": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "test_lines_added": 17
+    },
+    {
+      "instance_id": "fastapi_9555",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "medium",
+      "total_lines": 22,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 359,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "✨ Handle wrapped dependencies",
+      "files_touched": [
+        "fastapi/dependencies/models.py"
+      ],
+      "test_lines_added": 77
+    },
+    {
+      "instance_id": "fastapi_9753",
+      "repo": "fastapi/fastapi",
+      "difficulty_bucket": "small",
+      "total_lines": 7,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 91,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [
+        "test patch creates 1 new file(s)"
+      ],
+      "problem_title": "✨ Allow using dependables with `functools.partial()`",
+      "files_touched": [
+        "fastapi/dependencies/models.py"
+      ],
+      "test_lines_added": 251
+    },
+    {
+      "instance_id": "requests_6592",
+      "repo": "psf/requests",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 38,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": false,
+        "122": false,
+        "123": false,
+        "124": false,
+        "base_v5": false,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [
+        "requests_6589"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "\"TOO_EARLY\" type definition for status code 425",
+      "files_touched": [
+        "src/requests/status_codes.py"
+      ],
+      "test_lines_added": 15
+    },
+    {
+      "instance_id": "rich_2725",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 10,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 212,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": false,
+      "test_flags": [],
+      "problem_title": "fix table rendering order of box elements",
+      "files_touched": [
+        "rich/table.py"
+      ],
+      "test_lines_added": 129
+    },
+    {
+      "instance_id": "rich_2943",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 81,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Clear hashed cache when clearing meta.",
+      "files_touched": [
+        "rich/style.py"
+      ],
+      "test_lines_added": 14
+    },
+    {
+      "instance_id": "rich_3006",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 112,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fixed issue with custom classes (fixes #2875)",
+      "files_touched": [
+        "rich/repr.py"
+      ],
+      "test_lines_added": 40
+    },
+    {
+      "instance_id": "rich_3043",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 50,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fix the HTML export template",
+      "files_touched": [
+        "rich/_export_format.py"
+      ],
+      "test_lines_added": 3
+    },
+    {
+      "instance_id": "rich_3052",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 34,
+      "num_files": 1,
+      "hunks_count": 12,
+      "problem_word_count": 126,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Case insensitive prompt choices",
+      "files_touched": [
+        "rich/prompt.py"
+      ],
+      "test_lines_added": 19
+    },
+    {
+      "instance_id": "rich_3061",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "hard",
+      "total_lines": 91,
+      "num_files": 1,
+      "hunks_count": 13,
+      "problem_word_count": 50,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Extend tabs with styles",
+      "files_touched": [
+        "rich/text.py"
+      ],
+      "test_lines_added": 112
+    },
+    {
+      "instance_id": "rich_3063",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 4,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 6,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fix escaping trailing backslash",
+      "files_touched": [
+        "rich/markup.py"
+      ],
+      "test_lines_added": 13
+    },
+    {
+      "instance_id": "rich_3064",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 17,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 6,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "fix for markdown table",
+      "files_touched": [
+        "rich/markdown.py"
+      ],
+      "test_lines_added": 8
+    },
+    {
+      "instance_id": "rich_3067",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 100,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Allow tilde in URL (fixes #3057)",
+      "files_touched": [
+        "rich/highlighter.py"
+      ],
+      "test_lines_added": 10
+    },
+    {
+      "instance_id": "rich_3105",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 81,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fix #3104",
+      "files_touched": [
+        "rich/_export_format.py"
+      ],
+      "test_lines_added": 3
+    },
+    {
+      "instance_id": "rich_3130",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 12,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 147,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": false,
+      "historical": {},
+      "near_neighbour_ids": [],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fix markdown table rendering issue with inline styles/links",
+      "files_touched": [
+        "rich/markdown.py"
+      ],
+      "test_lines_added": 35
+    },
+    {
+      "instance_id": "rich_3278",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 1,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 165,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3296"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Strip problematic private escape sequences",
+      "files_touched": [
+        "rich/ansi.py"
+      ],
+      "test_lines_added": 14
+    },
+    {
+      "instance_id": "rich_3454",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 136,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": true,
+      "historical": {
+        "118": true,
+        "119": true,
+        "120": true,
+        "121": true,
+        "122": true,
+        "123": true,
+        "124": true,
+        "base_v5": true,
+        "lora_log": true,
+        "lora_v115": true
+      },
+      "near_neighbour_ids": [
+        "rich_3468"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fix [BUG] @ breaks highlighting in hyperlink #3327",
+      "files_touched": [
+        "rich/highlighter.py"
+      ],
+      "test_lines_added": 1
+    },
+    {
+      "instance_id": "rich_3469",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 5,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3468",
+        "rich_3486"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "fix superfluous space",
+      "files_touched": [
+        "rich/markdown.py"
+      ],
+      "test_lines_added": 28
+    },
+    {
+      "instance_id": "rich_3470",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 2,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 6,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3468",
+        "rich_3486"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fix record and capture",
+      "files_touched": [
+        "rich/console.py"
+      ],
+      "test_lines_added": 21
+    },
+    {
+      "instance_id": "rich_3471",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 1,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 6,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3468",
+        "rich_3486"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Fixed exception in append_tokens",
+      "files_touched": [
+        "rich/text.py"
+      ],
+      "test_lines_added": 20
+    },
+    {
+      "instance_id": "rich_3472",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 4,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 8,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": false,
+        "122": false,
+        "123": false,
+        "124": false,
+        "base_v5": false,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [
+        "rich_3468",
+        "rich_3486"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "fix for missing field in dataclass",
+      "files_touched": [
+        "rich/pretty.py"
+      ],
+      "test_lines_added": 20
+    },
+    {
+      "instance_id": "rich_3480",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "small",
+      "total_lines": 4,
+      "num_files": 1,
+      "hunks_count": 2,
+      "problem_word_count": 7,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": false,
+        "122": false,
+        "123": false,
+        "124": false,
+        "base_v5": false,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [
+        "rich_3468",
+        "rich_3486"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "fix infinite loop in append",
+      "files_touched": [
+        "rich/text.py"
+      ],
+      "test_lines_added": 11
+    },
+    {
+      "instance_id": "rich_3506",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 17,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 9,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3486",
+        "rich_3518"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "fix split cells",
+      "files_touched": [
+        "rich/segment.py"
+      ],
+      "test_lines_added": 29
+    },
+    {
+      "instance_id": "rich_3521",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 35,
+      "num_files": 1,
+      "hunks_count": 1,
+      "problem_word_count": 4,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3518"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Segment.split_cells fix",
+      "files_touched": [
+        "rich/segment.py"
+      ],
+      "test_lines_added": 21
+    },
+    {
+      "instance_id": "rich_3535",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 8,
+      "num_files": 2,
+      "hunks_count": 2,
+      "problem_word_count": 31,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {
+        "118": false,
+        "119": false,
+        "120": false,
+        "121": false,
+        "122": false,
+        "123": false,
+        "124": false,
+        "base_v5": false,
+        "lora_log": false,
+        "lora_v115": false
+      },
+      "near_neighbour_ids": [
+        "rich_3518"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Regex error",
+      "files_touched": [
+        "rich/cells.py",
+        "rich/segment.py"
+      ],
+      "test_lines_added": 21
+    },
+    {
+      "instance_id": "rich_3676",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 13,
+      "num_files": 2,
+      "hunks_count": 8,
+      "problem_word_count": 5,
+      "statement_quality": "sparse",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3675"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "Notes",
+      "files_touched": [
+        "rich/traceback.py",
+        "rich/default_styles.py"
+      ],
+      "test_lines_added": 15
+    },
+    {
+      "instance_id": "rich_3777",
+      "repo": "Textualize/rich",
+      "difficulty_bucket": "medium",
+      "total_lines": 13,
+      "num_files": 2,
+      "hunks_count": 3,
+      "problem_word_count": 54,
+      "statement_quality": "rich",
+      "near_neighbour_of_training": true,
+      "historical": {},
+      "near_neighbour_ids": [
+        "rich_3772",
+        "rich_3782"
+      ],
+      "targeted_tests": true,
+      "test_flags": [],
+      "problem_title": "TTY_INTERACTIVE env var",
+      "files_touched": [
+        "rich/console.py",
+        "rich/diagnose.py"
+      ],
+      "test_lines_added": 25
+    }
+  ],
+  "excluded": [
+    {
+      "instance_id": "fastapi_14258",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_14873",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_14962",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_14964",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_14986",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_15023",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_15588",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_15589",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_15661",
+      "repo": "fastapi/fastapi",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "httpx_3672",
+      "repo": "encode/httpx",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_6589",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_6629",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_6644",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_6757",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7205",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7309",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7315",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7328",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7427",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7433",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7502",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "requests_7505",
+      "repo": "psf/requests",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3180",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3296",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3468",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3486",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3518",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3675",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3718",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3772",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3782",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3882",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3894",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3905",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3930",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3934",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3935",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3938",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3942",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3944",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_3953",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_4006",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_4075",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_4076",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_4077",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "rich_4079",
+      "repo": "Textualize/rich",
+      "reason": "contaminated",
+      "detail": "instance_id in long-adapter training traces"
+    },
+    {
+      "instance_id": "fastapi_13786",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 259 lines > 150; 11 files touched > 4",
+      "total_lines": 259,
+      "num_files": 11
+    },
+    {
+      "instance_id": "fastapi_14099",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 477 lines > 150; 5 files touched > 4",
+      "total_lines": 477,
+      "num_files": 5
+    },
+    {
+      "instance_id": "fastapi_14186",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 364 lines > 150; 10 files touched > 4",
+      "total_lines": 364,
+      "num_files": 10
+    },
+    {
+      "instance_id": "fastapi_14262",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 266 lines > 150; 10 files touched > 4",
+      "total_lines": 266,
+      "num_files": 10
+    },
+    {
+      "instance_id": "fastapi_14583",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "test patch 778 lines (very brittle)",
+      "total_lines": 24,
+      "num_files": 2
+    },
+    {
+      "instance_id": "fastapi_14605",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "7 files touched > 4",
+      "total_lines": 44,
+      "num_files": 7
+    },
+    {
+      "instance_id": "fastapi_14609",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 2047 lines > 150; 20 files touched > 4",
+      "total_lines": 2047,
+      "num_files": 20
+    },
+    {
+      "instance_id": "fastapi_14851",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 157 lines > 150",
+      "total_lines": 157,
+      "num_files": 1
+    },
+    {
+      "instance_id": "fastapi_15030",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 560 lines > 150; 9 files touched > 4; test patch 970 lines (very brittle)",
+      "total_lines": 560,
+      "num_files": 9
+    },
+    {
+      "instance_id": "fastapi_15745",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 1230 lines > 150; test patch 858 lines (very brittle)",
+      "total_lines": 1230,
+      "num_files": 4
+    },
+    {
+      "instance_id": "fastapi_15800",
+      "repo": "fastapi/fastapi",
+      "reason": "infeasible",
+      "detail": "gold patch 654 lines > 150; 8 files touched > 4; test patch 858 lines (very brittle)",
+      "total_lines": 654,
+      "num_files": 8
+    },
+    {
+      "instance_id": "rich_4070",
+      "repo": "Textualize/rich",
+      "reason": "infeasible",
+      "detail": "9 files touched > 4",
+      "total_lines": 128,
+      "num_files": 9
+    }
+  ]
+}

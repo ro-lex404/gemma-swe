@@ -15,7 +15,7 @@ DEST_DIR.mkdir(parents=True, exist_ok=True)
 nb_text = SRC_NB.read_text(encoding="utf-8")
 nb = json.loads(nb_text)
 
-# 2. Modify Cell 4 (index 4) for Pure Base model
+# 2. Modify Cell 4 (index 4) for Pure Base model + Tool Schema Pruning
 cell_4_src = "".join(nb["cells"][4]["source"])
 
 # Locate start of 4b and end before (AGENT_DIR / 'agent.yaml').write_text(
@@ -27,6 +27,46 @@ assert old_block_end in cell_4_src, f"Could not find '{old_block_end}' in Cell 4
 
 prefix = cell_4_src.split(old_block_start)[0]
 suffix = cell_4_src.split(old_block_end)[1]
+
+# Tool Schema Pruning: Prune write_file and get_status from CODER_PROMPT
+old_prompt_tools = """## AVAILABLE TOOLS
+1. `read_file(filepath: str, start_line: int | None = None, end_line: int | None = None) -> str`: Reads file lines. Specify clean integer `start_line` and `end_line` for targeted slices beyond line 50.
+2. `edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str`: Replaces exact `old_string` with `new_string` in an existing file.
+3. `write_file(filepath: str, content: str) -> str`: Creates or overwrites files strictly inside /workspace/. NEVER use `write_file` to create scratch reproduction or test scripts.
+4. `run_command(command: str) -> str`: Executes bash command in /workspace (e.g. python3 -m py_compile, git diff, sed).
+5. `get_status() -> str`: Returns live elapsed time and turn budget. Free tool call.
+6. `submit_patch() -> str`: Stages modifications (`git add -N .`), extracts `git diff HEAD`, and completes the task. Free tool call."""
+
+new_prompt_tools = """## AVAILABLE TOOLS (LEAN 4-TOOL SUITE)
+1. `read_file(filepath: str, start_line: int | None = None, end_line: int | None = None) -> str`: Reads file lines. Specify clean integer `start_line` and `end_line` for targeted slices beyond line 50.
+2. `edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str`: Replaces exact `old_string` with `new_string` in an existing file.
+3. `run_command(command: str) -> str`: Executes bash command in /workspace (e.g. python3 -m py_compile, git diff, sed).
+4. `submit_patch() -> str`: Stages modifications (`git add -N .`), extracts `git diff HEAD`, and completes the task. Free tool call."""
+
+assert old_prompt_tools in prefix, "Could not find old_prompt_tools in prefix"
+prefix = prefix.replace(old_prompt_tools, new_prompt_tools)
+
+# Tool Schema Pruning: Prune write_file and get_status from agent.yaml
+old_yaml_tools = (
+    "    'tools:\\n'\n"
+    "    '  - run_command\\n'\n"
+    "    '  - submit_patch\\n'\n"
+    "    '  - get_status\\n'\n"
+    "    '  - read_file\\n'\n"
+    "    '  - edit_file\\n'\n"
+    "    '  - write_file\\n',"
+)
+
+new_yaml_tools = (
+    "    'tools:\\n'\n"
+    "    '  - run_command\\n'\n"
+    "    '  - submit_patch\\n'\n"
+    "    '  - read_file\\n'\n"
+    "    '  - edit_file\\n',"
+)
+
+assert old_yaml_tools in suffix, "Could not find old_yaml_tools in suffix"
+suffix = suffix.replace(old_yaml_tools, new_yaml_tools)
 
 new_block = """# 4b. Pure Base Gemma 4 31B Mode: Ensure NO adapters are used
 adapters_dir = AGENT_DIR / 'adapters'
@@ -40,7 +80,7 @@ if tool_lora_dir.exists():
     shutil.rmtree(tool_lora_dir)
 print("Pure Base Configuration: Verified zero adapters in AGENT_DIR.")
 
-# 5. Configure agent.yaml conforming strictly to SandboxedAgentConfig schema (Pure Base)
+# 5. Configure agent.yaml conforming strictly to SandboxedAgentConfig schema (Pure Base + Pruned 4 Tools)
 has_main_lora = False
 adapter_line = ""
 (AGENT_DIR / 'agent.yaml').write_text("""
@@ -57,7 +97,7 @@ nb["cells"][12]["source"] = cell_12_src.splitlines(keepends=True)
 
 # 4. Save modified notebook
 DEST_NB.write_text(json.dumps(nb, indent=1), encoding="utf-8")
-print(f"Created pure base benchmark notebook: {DEST_NB}")
+print(f"Created pure base benchmark notebook with pruned 4 tools: {DEST_NB}")
 
 # 5. Create kernel-metadata.json
 metadata = {

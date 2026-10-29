@@ -8,3 +8,10 @@ results_latest/
 .ipynb_checkpoints/
 scratch/
 adapters_backup/
+kernel_out_*/
+experiments/phase1_out/
+experiments/phase2_out/
+experiments/phase2_kernel_log.txt
+*.log
+*.zip
+*.safetensors
