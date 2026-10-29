@@ -20,6 +20,9 @@ def canonicalize_path(p: str) -> str:
     p = p.replace("\\", "/")
     # Strip workspace prefix if present: e.g. C:/Users/.../workspaces/<task_id>/
     p = re.sub(r"^.*?workspaces/[^/]+/", "", p)
+    # If path still starts with a drive letter or points to system directories, reject it
+    if re.match(r"^[A-Za-z]:", p) or ".gemini" in p or "antigravity" in p or ".system_generated" in p:
+        return ""
     return p
 
 def canonicalize_command(cmd: str) -> str:
@@ -28,6 +31,8 @@ def canonicalize_command(cmd: str) -> str:
     cmd = cmd.strip()
     # Strip cd C:/Users/.../workspaces/<task_id>; or cd C:\...;
     cmd = re.sub(r"^cd\s+[A-Za-z]:[\\/][^;]+;\s*", "", cmd)
+    # Replace absolute python executable paths with python
+    cmd = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;]+[\\/]python(?:\.exe)?", "python", cmd)
     return cmd
 
 def convert_transcript_to_gemma_trajectory(
@@ -98,6 +103,8 @@ def convert_transcript_to_gemma_trajectory(
             elif fn in ("view_file", "read_file"):
                 p = args.get("AbsolutePath") or args.get("Path") or args.get("filepath") or ""
                 p = canonicalize_path(p)
+                if not p:
+                    continue
                 s = args.get("StartLine")
                 e = args.get("EndLine")
                 arg_str = f"filepath={repr(p)}"
@@ -116,6 +123,8 @@ def convert_transcript_to_gemma_trajectory(
             elif fn == "edit_file":
                 p = args.get("Path") or args.get("filepath") or ""
                 p = canonicalize_path(p)
+                if not p:
+                    continue
                 target = args.get("Target") or args.get("old_string") or ""
                 repl = args.get("Replacement") or args.get("new_string") or ""
                 formatted_content += f"```python\nedit_file(filepath={repr(p)}, old_string={repr(target)}, new_string={repr(repl)})\n```\n"
