@@ -15,3 +15,6 @@ experiments/phase2_kernel_log.txt
 *.log
 *.zip
 *.safetensors
+workspaces/
+experiments/phase3_out/
+experiments/phase3_kernel_log.txt
