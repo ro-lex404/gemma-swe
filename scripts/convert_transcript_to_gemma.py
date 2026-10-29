@@ -35,6 +35,38 @@ def canonicalize_command(cmd: str) -> str:
     cmd = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;]+[\\/]python(?:\.exe)?", "python", cmd)
     return cmd
 
+def is_windows_probe_command(cmd: str) -> bool:
+    """Detects Windows PowerShell specific discovery commands that are invalid in Linux bash."""
+    cmd_lower = cmd.lower()
+    if any(cmd_lower.startswith(prefix) for prefix in ("get-command", "get-childitem", "get-item", "where.exe", "dir c:", "dir /", "ls c:")):
+        return True
+    if "powershell" in cmd_lower or "microsoft.powershell" in cmd_lower:
+        return True
+    return False
+
+def sanitize_observation(obs_text: str) -> str:
+    if not obs_text:
+        return ""
+    # Strip timestamp headers
+    text = re.sub(r"^Created At: [^\n]+\nCompleted At: [^\n]+\n(?:File Path: [^\n]+\n)?", "", obs_text).strip()
+    # Strip Antigravity output truncation message
+    text = re.sub(r"The tool's output was truncated due to being too long\. You can find the full output in a file at [^\r\n]+", "[Output truncated]", text)
+    # Replace workspace directory paths with /workspace
+    text = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;\"'`]+[\\/]workspaces[\\/][^ \r\n\t;\"'`\\/]+", "/workspace", text)
+    text = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;\"'`]+[\\/]google-gemma4developer", "/workspace", text)
+    # Replace Python site-packages in AppData with Linux standard path
+    text = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;\"'`]+[\\/]AppData[\\/]Local[\\/]Programs[\\/]Python[\\/]Python\d+[\\/]Lib[\\/]site-packages", "/usr/local/lib/python3.11/site-packages", text)
+    text = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;\"'`]+[\\/]AppData[\\/]Local[\\/]Programs[\\/]Python[\\/]Python\d+", "/usr/local/bin", text)
+    # Replace any other user directory path like C:\Users\<name> with /root
+    text = re.sub(r"[A-Za-z]:[\\/]Users[\\/][A-Za-z0-9_.-]+", "/root", text)
+    # Replace remaining Windows drive letter prefixes (e.g. C:\ or C:/)
+    text = re.sub(r"[A-Za-z]:[\\/]", "/", text)
+    # Replace Windows backslashes in paths with forward slashes
+    text = re.sub(r"\\([a-zA-Z0-9_.-]+)", r"/\1", text)
+    # Normalize CRLF
+    text = text.replace("\r\n", "\n")
+    return text.strip()
+
 def convert_transcript_to_gemma_trajectory(
     transcript_path: Path,
     instance_id: str,
@@ -77,8 +109,7 @@ def convert_transcript_to_gemma_trajectory(
             obs_rec = records[i + 1]
             raw_obs = obs_rec.get("content", "") or ""
 
-        clean_obs = re.sub(r"^Created At: [^\n]+\nCompleted At: [^\n]+\n(?:File Path: [^\n]+\n)?", "", raw_obs).strip()
-        clean_obs = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t]+[\\/]workspaces[\\/][^ \r\n\t\\/]+[\\/]", "", clean_obs)
+        clean_obs = sanitize_observation(raw_obs)
 
         # Skip background task dispatch turns
         if "Tool is running as a background task" in clean_obs:
@@ -88,6 +119,8 @@ def convert_transcript_to_gemma_trajectory(
         formatted_content = ""
         if thinking:
             clean_thought = thinking.strip()
+            # Sanitize thoughts as well
+            clean_thought = sanitize_observation(clean_thought)
             formatted_content += f"<thought>\n{clean_thought}\n</thought>\n\n"
 
         for tc in env_tcs:
@@ -98,6 +131,8 @@ def convert_transcript_to_gemma_trajectory(
             if fn == "run_command":
                 cmd = args.get("CommandLine") or args.get("command") or ""
                 cmd = canonicalize_command(cmd)
+                if is_windows_probe_command(cmd):
+                    continue
                 formatted_content += f"```python\nrun_command(command={repr(cmd)})\n```\n"
 
             elif fn in ("view_file", "read_file"):
