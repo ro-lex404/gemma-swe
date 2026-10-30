@@ -40,19 +40,24 @@ def build_multirepo_dataset():
     root = Path(__file__).resolve().parent.parent
     gemini_path = root / "data" / "gemini_distilled_traces.jsonl"
     princeton_path = Path(r"C:\Users\alexe\Downloads\2510-shortqlora\trajectories_short_surgical_66.jsonl")
+    new_synthesized_path = root / "data" / "new_synthesized_diverse_traces.jsonl"
     output_path = root / "data" / "gemini_distilled_traces_multirepo.jsonl"
 
     all_traces = []
+    seen_ids = set()
 
-    # 1. Ingest verified Gemini 3.8 Flash distilled traces
+    # 1. Ingest verified Gemini 3.8 Flash distilled traces (highest priority: authentic exploratory debugging)
     if gemini_path.exists():
         with open(gemini_path, "r", encoding="utf-8") as f:
             for line in f:
                 if line.strip():
                     item = json.loads(line)
-                    item["source"] = "gemini_3.8_flash_distilled"
-                    all_traces.append(item)
-        print(f"Loaded {len(all_traces)} Gemini Flash distilled traces")
+                    iid = item.get("instance_id")
+                    if iid not in seen_ids:
+                        item["source"] = "gemini_3.8_flash_distilled"
+                        all_traces.append(item)
+                        seen_ids.add(iid)
+        print(f"[+] Loaded {len(all_traces)} Gemini Flash distilled traces")
 
     # 2. Ingest & canonicalize Princeton SWE-bench short surgical traces
     if princeton_path.exists():
@@ -62,6 +67,10 @@ def build_multirepo_dataset():
                 if not line.strip():
                     continue
                 tr = json.loads(line)
+                iid = tr.get("instance_id")
+                if iid in seen_ids:
+                    continue
+
                 msgs = tr.get("messages", [])
                 clean_msgs = []
                 for m in msgs:
@@ -81,31 +90,60 @@ def build_multirepo_dataset():
                 # Verify alternation
                 roles = [m["role"] for m in clean_msgs]
                 if not all(roles[i] != roles[i+1] for i in range(len(roles)-1)):
-                    print(f"Warning: Trace {tr.get('instance_id')} failed strict alternation, skipping")
+                    print(f"Warning: Trace {iid} failed strict alternation, skipping")
                     continue
 
                 all_traces.append({
-                    "instance_id": tr.get("instance_id"),
+                    "instance_id": iid,
                     "repo": tr.get("repo"),
                     "resolved": True,
                     "source": "princeton_swe_short_surgical",
                     "turns": len(clean_msgs),
                     "messages": clean_msgs
                 })
+                seen_ids.add(iid)
                 princeton_added += 1
 
-        print(f"Added {princeton_added} canonicalized Princeton SWE traces")
+        print(f"[+] Added {princeton_added} canonicalized Princeton SWE traces")
 
-    # 3. Write unified multi-repo dataset
+    # 3. Ingest newly synthesized diverse traces
+    if new_synthesized_path.exists():
+        new_added = 0
+        with open(new_synthesized_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                tr = json.loads(line)
+                iid = tr.get("instance_id")
+                if iid in seen_ids:
+                    continue
+
+                msgs = tr.get("messages", [])
+                # Ensure trace terminates with model calling submit_patch
+                if msgs and msgs[-1]["role"] == "user":
+                    msgs.pop()
+
+                roles = [m["role"] for m in msgs]
+                if not all(roles[i] != roles[i+1] for i in range(len(roles)-1)):
+                    print(f"Warning: Trace {iid} failed strict alternation, skipping")
+                    continue
+
+                all_traces.append(tr)
+                seen_ids.add(iid)
+                new_added += 1
+
+        print(f"[+] Added {new_added} newly synthesized diverse traces")
+
+    # 4. Write unified multi-repo dataset
     with open(output_path, "w", encoding="utf-8") as f_out:
         for item in all_traces:
             f_out.write(json.dumps(item) + "\n")
 
-    print(f"\n[+] Total Unified Dataset: {len(all_traces)} trajectories written to {output_path}")
+    print(f"\n[SUCCESS] Total Unified Dataset: {len(all_traces)} trajectories written to {output_path}")
 
     # Summary Audit
     repos = Counter(t["repo"] for t in all_traces)
-    print("\n--- REPOSITORY COVERAGE ---")
+    print("\n--- FINAL REPOSITORY COVERAGE ---")
     for r, c in repos.most_common():
         print(f"  {r:30s}: {c:3d} trajectories")
 
