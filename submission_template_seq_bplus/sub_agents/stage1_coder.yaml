@@ -1,0 +1,12 @@
+name: stage1_coder
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Stage 1 primary software engineer that locates the defect, applies a minimal surgical fix to source files, runs a quick verification check, and hands off to Stage 2 Reviewer.
+generate_content_config: !include ../configs/sampling_coder.yaml
+instruction: !include ../prompts/coder.md
+output_key: coder_report
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status

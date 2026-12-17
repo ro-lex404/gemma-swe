@@ -1,0 +1,88 @@
+# ==============================================================================
+# [COMMENTED OUT FOR TRAINING-ONLY RUN - PRESERVED FOR FUTURE ROLLOUT RUNS]
+# ==============================================================================
+# # ==============================================================================
+# # Step 3: Zero-Clone Pre-Fetched Git Sandbox & Strict 4-Tool Execution Engine
+# # Executes real git grep, read_file, edit_file, py_compile, and submit_patch!
+# # ==============================================================================
+# import json
+# import re
+# import shutil
+# import subprocess
+# from pathlib import Path
+# 
+# REPOS_DIR = Path("/content/repos_surgical")
+# REPOS_DIR.mkdir(parents=True, exist_ok=True)
+# 
+# def setup_task_repo(task: dict, base_dir: Path = REPOS_DIR) -> Path:
+#     """Create a real git repository at base_commit containing the target file in 0.02s."""
+#     repo_dir = base_dir / task["instance_id"]
+#     if repo_dir.exists():
+#         shutil.rmtree(repo_dir)
+#     repo_dir.mkdir(parents=True, exist_ok=True)
+# 
+#     target_path = repo_dir / task["target_file"]
+#     target_path.parent.mkdir(parents=True, exist_ok=True)
+#     target_path.write_text(task["file_content"], encoding="utf-8")
+# 
+#     tests_keep = repo_dir / "tests" / "__init__.py"
+#     tests_keep.parent.mkdir(parents=True, exist_ok=True)
+#     if not tests_keep.exists():
+#         tests_keep.write_text("", encoding="utf-8")
+# 
+#     subprocess.run(["git", "init", "-q"], cwd=str(repo_dir), check=True)
+#     subprocess.run(["git", "config", "user.email", "agent@swe.bench"], cwd=str(repo_dir), check=True)
+#     subprocess.run(["git", "config", "user.name", "SWE Agent"], cwd=str(repo_dir), check=True)
+#     subprocess.run(["git", "add", "-A"], cwd=str(repo_dir), check=True)
+#     subprocess.run(["git", "commit", "-q", "-m", f"base {task['base_commit']}"], cwd=str(repo_dir), check=True)
+#     return repo_dir
+# 
+# def tool_read_file(filepath: str, repo_dir: Path, start_line: int = None, end_line: int = None) -> dict:
+#     full_path = repo_dir / filepath
+#     if not full_path.exists():
+#         return {"status": "error", "error_type": "FileNotFoundError", "error_message": f"File '{filepath}' not found in repo."}
+#     try:
+#         lines = full_path.read_text(encoding="utf-8", errors="replace").splitlines()
+#         total_lines = len(lines)
+#         s = max(1, start_line or 1)
+#         e = min(total_lines, end_line or min(50, total_lines))
+#         content = "\n".join(lines[s - 1:e])
+#         return {
+#             "status": "ok",
+#             "filepath": filepath,
+#             "start_line": s,
+#             "end_line": e,
+#             "total_lines": total_lines,
+#             "content": content,
+#         }
+#     except Exception as ex:
+#         return {"status": "error", "error_type": "FileReadError", "error_message": str(ex)}
+# 
+# def tool_edit_file(filepath: str, old_string: str, new_string: str, repo_dir: Path) -> dict:
+#     full_path = repo_dir / filepath
+#     if not full_path.exists():
+#         return {"status": "error", "error_type": "FileNotFoundError", "error_message": f"File '{filepath}' does not exist."}
+#     content = full_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+#     old_norm = old_string.replace("\r\n", "\n")
+#     new_norm = new_string.replace("\r\n", "\n")
+#     count = content.count(old_norm)
+#     if count == 0:
+#         return {"status": "error", "error_type": "FileEditError", "error_message": "old_string not found."}
+#     new_content = content.replace(old_norm, new_norm, 1)
+#     full_path.write_text(new_content, encoding="utf-8")
+#     return {"status": "ok", "filepath": filepath, "occurrences": 1}
+# 
+# def tool_run_command(command: str, repo_dir: Path) -> dict:
+#     try:
+#         res = subprocess.run(command, shell=True, cwd=str(repo_dir), capture_output=True, text=True, timeout=30)
+#         return {"status": "ok", "stdout": res.stdout[:2000], "stderr": res.stderr[:2000], "exit_code": res.returncode}
+#     except Exception as ex:
+#         return {"status": "error", "error_type": "ExecutionError", "error_message": str(ex)}
+# 
+# def tool_submit_patch(repo_dir: Path) -> dict:
+#     subprocess.run(["git", "add", "-N", "."], cwd=str(repo_dir), capture_output=True)
+#     res = subprocess.run(["git", "diff", "HEAD"], cwd=str(repo_dir), capture_output=True, text=True)
+#     diff = res.stdout
+#     return {"status": "ok", "patch_size": len(diff), "diff": diff}
+# 
+# print("[SUCCESS] Step 3: Strict 4-Tool Pre-Fetched Git Sandbox initialized!")

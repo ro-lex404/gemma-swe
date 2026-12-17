@@ -29,11 +29,14 @@ def canonicalize_command(cmd: str) -> str:
     if not cmd:
         return ""
     cmd = cmd.strip()
-    # Strip cd C:/Users/.../workspaces/<task_id>; or cd C:\...;
-    cmd = re.sub(r"^cd\s+[A-Za-z]:[\\/][^;]+;\s*", "", cmd)
+    # Strip cd C:/Users/.../workspaces/<task_id>; or cd "C:\...";
+    cmd = re.sub(r'^cd\s+["\']?[A-Za-z]:[\\/][^;]+["\']?;\s*', "", cmd)
     # Replace absolute python executable paths with python
-    cmd = re.sub(r"[A-Za-z]:[\\/][^ \r\n\t;]+[\\/]python(?:\.exe)?", "python", cmd)
-    return cmd
+    cmd = re.sub(r'[A-Za-z]:[\\/][^ \r\n\t;]+[\\/]python(?:\.exe)?', "python", cmd)
+    # Strip any remaining drive letters or host path references
+    cmd = re.sub(r'[A-Za-z]:[\\/][^ \r\n\t;\"\']+[\\/]workspaces[\\/][^ \r\n\t;\"\'\\/]+[\\/]?', "", cmd)
+    cmd = re.sub(r'[A-Za-z]:[\\/][^ \r\n\t;\"\']+', "", cmd)
+    return cmd.strip()
 
 def is_windows_probe_command(cmd: str) -> bool:
     """Detects Windows PowerShell specific discovery commands that are invalid in Linux bash."""

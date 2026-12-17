@@ -1,0 +1,7 @@
+# ADK SequentialAgent Configuration: Track 1 (Stage 1 Coder -> Stage 2 Diff Reviewer & Repairer)
+agent_class: SequentialAgent
+name: gemma_developer_agent
+description: Two-stage autonomous SWE pipeline (Stage 1 Coder -> Stage 2 Diff Reviewer & Repairer)
+sub_agents:
+  - config_path: sub_agents/stage1_coder.yaml
+  - config_path: sub_agents/stage2_reviewer.yaml

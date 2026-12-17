@@ -1,0 +1,37 @@
+# ==============================================================================
+# [COMMENTED OUT FOR TRAINING-ONLY RUN - PRESERVED FOR FUTURE ROLLOUT RUNS]
+# ==============================================================================
+# # ==============================================================================
+# # Step 5: Execute On-Policy 5-Turn Surgical Rollouts on All 66 Complementary Tasks
+# # ==============================================================================
+# import time
+# import json
+# from pathlib import Path
+# from collections import Counter
+# 
+# output_jsonl = Path("/content/trajectories_short_surgical_66.jsonl")
+# if output_jsonl.exists():
+#     output_jsonl.unlink()
+# 
+# pool_path = Path("/content/short_surgical_prefetched.jsonl")
+# surgical_tasks = [json.loads(line) for line in pool_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+# 
+# verified_trajectories = []
+# t0 = time.time()
+# 
+# print(f"[RUN] Generating {len(surgical_tasks)} on-policy 5-turn surgical trajectories on A100...")
+# for idx, task in enumerate(surgical_tasks, 1):
+#     ts = time.time()
+#     traj = generate_surgical_trajectory(task, model, tokenizer)
+#     if traj and traj.get("resolved"):
+#         verified_trajectories.append(traj)
+#         with open(output_jsonl, "a", encoding="utf-8") as f:
+#             f.write(json.dumps(traj) + "\n")
+#         if idx % 5 == 0 or idx == len(surgical_tasks) or idx == 1:
+#             elapsed = time.time() - t0
+#             print(f"  [{len(verified_trajectories):02d}/{len(surgical_tasks)}] VERIFIED {task['instance_id']:28s} ({task['repo']:24s}) | msgs={traj['turns']} | {time.time()-ts:.1f}s (total {elapsed:.1f}s)")
+#     else:
+#         print(f"  [REJECTED] {task['instance_id']}")
+# 
+# print(f"\n[COMPLETE] Generated {len(verified_trajectories)}/{len(surgical_tasks)} 100% verified surgical trajectories in {time.time()-t0:.1f}s!")
+# print("Repo breakdown:", dict(Counter(t["repo"] for t in verified_trajectories)))

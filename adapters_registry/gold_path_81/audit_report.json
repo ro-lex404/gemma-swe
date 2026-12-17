@@ -1,0 +1,20 @@
+{
+  "total_trajectories": 81,
+  "resolved_100_pct": 81,
+  "min_messages": 8,
+  "max_messages": 100,
+  "avg_messages": 33.09,
+  "repo_distribution": {
+    "Textualize/rich": 8,
+    "psf/requests": 8,
+    "fastapi/fastapi": 8,
+    "sympy/sympy": 7,
+    "django/django": 8,
+    "pytest-dev/pytest": 7,
+    "sphinx-doc/sphinx": 7,
+    "pydata/xarray": 7,
+    "astropy/astropy": 7,
+    "scikit-learn/scikit-learn": 7,
+    "matplotlib/matplotlib": 7
+  }
+}

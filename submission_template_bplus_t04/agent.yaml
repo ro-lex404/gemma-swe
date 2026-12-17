@@ -1,0 +1,19 @@
+# ADK Agent Configuration for Google - The Gemma 4 Developer Agent Competition
+name: gemma_developer_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Autonomous software engineering agent
+
+# Generation parameters (Pure Base B+: T=0.2, top_p=0.95, thinking_budget=4096)
+generate_content_config: !include configs/sampling.yaml
+
+# System instructions
+instruction: !include prompts/system.md
+
+# Full 6 core execution tools
+tools:
+  - run_command
+  - submit_patch
+  - get_status
+  - read_file
+  - edit_file
+  - write_file

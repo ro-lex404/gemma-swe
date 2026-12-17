@@ -1,0 +1,124 @@
+{
+  "description": "Strictly held-out benchmark panel for Gemma 4 Developer evaluation",
+  "audit_status": "PASSED_ZERO_OVERLAP",
+  "num_training_tasks_cross_checked": 90,
+  "panel_summary": {
+    "django": 4,
+    "sympy": 2,
+    "scikit-learn": 1,
+    "matplotlib": 1,
+    "backups": 3,
+    "alternates": 4
+  },
+  "primary_panel": [
+    {
+      "instance_id": "django__django-11815",
+      "repo": "django/django",
+      "target_file": "django/db/migrations/serializer.py",
+      "patch_lines": "+4/-3 (7 lines)",
+      "brief": "Enum object default value serialized by name instead of value in migrations."
+    },
+    {
+      "instance_id": "django__django-11095",
+      "repo": "django/django",
+      "target_file": "django/contrib/admin/options.py",
+      "patch_lines": "+5/-1 (6 lines)",
+      "brief": "Add ModelAdmin.get_inlines() hook to allow dynamic inline classes based on request or obj."
+    },
+    {
+      "instance_id": "django__django-11206",
+      "repo": "django/django",
+      "target_file": "django/utils/numberformat.py",
+      "patch_lines": "+8/-0 (8 lines)",
+      "brief": "Format small decimals in non-exponential notation when decimal_pos is specified."
+    },
+    {
+      "instance_id": "django__django-10999",
+      "repo": "django/django",
+      "target_file": "django/utils/dateparse.py",
+      "patch_lines": "+4/-3 (7 lines)",
+      "brief": "Fix parse_duration() regex lookahead for negative durations."
+    },
+    {
+      "instance_id": "sympy__sympy-15345",
+      "repo": "sympy/sympy",
+      "target_file": "sympy/printing/mathematica.py",
+      "patch_lines": "+4/-1 (5 lines)",
+      "brief": "mathematica_code formatting for Max and Min functions."
+    },
+    {
+      "instance_id": "sympy__sympy-14976",
+      "repo": "sympy/sympy",
+      "target_file": "sympy/printing/pycode.py",
+      "patch_lines": "+7/-0 (7 lines)",
+      "brief": "lambdify(modules='mpmath') wrap Rationals in mpmath.mpf for high-precision nsolve."
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "repo": "scikit-learn/scikit-learn",
+      "target_file": "sklearn/pipeline.py",
+      "patch_lines": "+6/-0 (6 lines)",
+      "brief": "Pipeline class implements __len__ to return len(self.steps)."
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-22865",
+      "repo": "matplotlib/matplotlib",
+      "target_file": "lib/matplotlib/colorbar.py",
+      "patch_lines": "+6/-2 (8 lines)",
+      "brief": "Colorbar with drawedges=True and extend='both' correctly draws divider segments at extremities."
+    }
+  ],
+  "backup_panel": [
+    {
+      "instance_id": "pytest-dev__pytest-5262",
+      "repo": "pytest-dev/pytest",
+      "target_file": "src/_pytest/capture.py",
+      "patch_lines": "+4/-0 (4 lines)",
+      "brief": "_pytest.capture.EncodedFile mode property strips binary 'b' mode indicator."
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10466",
+      "repo": "sphinx-doc/sphinx",
+      "target_file": "sphinx/builders/gettext.py",
+      "patch_lines": "+2/-1 (3 lines)",
+      "brief": "Deduplicate message locations in gettext builder via sorted(set(...))."
+    },
+    {
+      "instance_id": "astropy__astropy-14309",
+      "repo": "astropy/astropy",
+      "target_file": "astropy/io/fits/connect.py",
+      "patch_lines": "+2/-3 (5 lines)",
+      "brief": "IndexError guard in identify_format when filepath args tuple is empty."
+    }
+  ],
+  "alternates": [
+    {
+      "instance_id": "django__django-11400",
+      "repo": "django/django",
+      "target_file": "django/db/models/fields/reverse_related.py",
+      "patch_lines": "+19/-7 (26 lines)",
+      "brief": "RelatedFieldListFilter respects model ordering."
+    },
+    {
+      "instance_id": "sympy__sympy-13031",
+      "repo": "sympy/sympy",
+      "target_file": "sympy/matrices/sparse.py",
+      "patch_lines": "+8/-4 (12 lines)",
+      "brief": "Matrix hstack and vstack compatibility when stacking empty/null matrices."
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14087",
+      "repo": "scikit-learn/scikit-learn",
+      "target_file": "sklearn/linear_model/logistic.py",
+      "patch_lines": "+6/-3 (9 lines)",
+      "brief": "IndexError in LogisticRegressionCV when refit=False."
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-22719",
+      "repo": "matplotlib/matplotlib",
+      "target_file": "lib/matplotlib/category.py",
+      "patch_lines": "+2/-2 (4 lines)",
+      "brief": "Deprecation warning on empty data with category units."
+    }
+  ]
+}

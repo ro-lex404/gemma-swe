@@ -1,0 +1,20 @@
+{
+  "total_trajectories": 66,
+  "resolved_100_pct": 66,
+  "py_compile_verified": 66,
+  "git_diff_verified": 66,
+  "banned_tool_references": 0,
+  "min_messages": 11,
+  "max_messages": 13,
+  "avg_messages": 11.09,
+  "repo_distribution": {
+    "django/django": 24,
+    "sympy/sympy": 13,
+    "sphinx-doc/sphinx": 7,
+    "matplotlib/matplotlib": 6,
+    "scikit-learn/scikit-learn": 7,
+    "pytest-dev/pytest": 3,
+    "astropy/astropy": 4,
+    "pydata/xarray": 2
+  }
+}

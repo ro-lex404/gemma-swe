@@ -22,7 +22,7 @@ FORBIDDEN_PATTERNS = [
 ]
 
 ALLOWED_LLM_AGENT_KEYS = {
-    "name", "model", "adapter", "description", "instruction",
+    "agent_class", "name", "model", "adapter", "description", "instruction",
     "tools", "skills", "sub_agents", "output_key", "include_contents",
     "disallow_transfer_to_parent", "disallow_transfer_to_peers",
     "generate_content_config"
@@ -65,10 +65,30 @@ def validate_and_package(source_dir: Path, output_zip: Path):
         if "compaction_config" in data:
             raise ValueError(f"[SCHEMA ERROR] {yf.name} contains 'compaction_config'. Compaction is managed by swegemma App instance!")
 
-    # 3. Check agent.yaml model name
-    agent_yaml_content = (source_dir / "agent.yaml").read_text(encoding="utf-8")
-    if "gemma-4-31b-it-qat-w4a16-ct" not in agent_yaml_content:
-        print("[WARNING] 'gemma-4-31b-it-qat-w4a16-ct' was not explicitly found in agent.yaml. Verify model name.")
+    # 3. Check model name across all LlmAgent YAML files
+    import re
+    llm_missing_model = []
+    for yf in yaml_files:
+        if not yf.exists():
+            continue
+        text = yf.read_text(encoding="utf-8")
+        ydata = yaml.load(text, Loader=CustomSafeLoader)
+        if isinstance(ydata, dict) and ydata.get("agent_class", "LlmAgent") == "LlmAgent":
+            if "gemma-4-31b-it-qat-w4a16-ct" not in text:
+                llm_missing_model.append(yf.name)
+    if llm_missing_model:
+        print(f"[WARNING] 'gemma-4-31b-it-qat-w4a16-ct' was not explicitly found in LlmAgent YAMLs: {llm_missing_model}. Verify model name.")
+
+    # 4. Lint prompt templates for unsafe ADK curly-brace state substitutions
+    allowed_template_vars = {"{analysis_report?}", "{coder_report?}", "{problem_description}", "{hints?}"}
+    for pf in sorted((source_dir / "prompts").glob("*.md")):
+        ptext = pf.read_text(encoding="utf-8")
+        found_braces = set(re.findall(r"\{[^{}]*\}", ptext))
+        if pf.name == "analyzer.md" and found_braces:
+            raise ValueError(f"[TEMPLATE ERROR] {pf.name} must contain zero curly-brace expressions, found: {found_braces}")
+        unexpected = found_braces - allowed_template_vars
+        if unexpected:
+            raise ValueError(f"[TEMPLATE ERROR] {pf.name} contains unexpected curly-brace expressions: {unexpected}")
 
     # 4. Create zip file without enclosing root directory
     print(f"Creating submission zip: {output_zip}")

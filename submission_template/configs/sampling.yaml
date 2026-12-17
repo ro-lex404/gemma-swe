@@ -1,5 +1,5 @@
-# Sampling configuration for Gemma 4 31B (Calibrated Low-Jitter T=0.2)
-temperature: 0.2
+# Sampling configuration for Gemma 4 31B (Greedy T=0.0 + thinking_budget=384)
+temperature: 0.0
 top_p: 0.95
 max_output_tokens: 4096
 thinking_config:

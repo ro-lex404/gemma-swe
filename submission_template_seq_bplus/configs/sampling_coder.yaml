@@ -1,0 +1,7 @@
+# Sampling configuration for Stage 1 Coder (Pure Base T=0.4, thinking_budget=4096)
+temperature: 0.4
+top_p: 0.95
+max_output_tokens: 8192
+thinking_config:
+  thinking_budget: 4096
+  include_thoughts: true
